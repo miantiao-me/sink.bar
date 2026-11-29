@@ -4,6 +4,10 @@ English | [简体中文](README.zh-CN.md)
 
 Track short-link visits, visitors, and top referrers from your [Sink](https://github.com/miantiao-me/Sink) or [Slite](https://github.com/miantiao-me/Slite) deployment, and shorten clipboard URLs in one click from [Metrix.Bar](https://metrix.bar/).
 
+|                                  Light                                  |                                 Dark                                  |
+| :---------------------------------------------------------------------: | :-------------------------------------------------------------------: |
+| <img alt="Sink dashboard light theme" src="docs/overview-light.webp" /> | <img alt="Sink dashboard dark theme" src="docs/overview-dark.webp" /> |
+
 ## What You Can Do
 
 - **Keep 24-hour visits in your menu bar**: See your last 24 hours of short-link visits at a glance, with quick menu actions to open the panel or refresh.

@@ -4,6 +4,10 @@
 
 在 [Metrix.Bar](https://metrix.bar/) 菜单栏与桌面小组件中随时查看 [Sink](https://github.com/miantiao-me/Sink) 或 [Slite](https://github.com/miantiao-me/Slite) 短链的访问与流量数据，并一键缩短剪贴板中的链接。
 
+|                             浅色外观                              |                             深色外观                             |
+| :---------------------------------------------------------------: | :--------------------------------------------------------------: |
+| <img alt="Sink 看板浅色外观" src="docs/overview-zh-light.webp" /> | <img alt="Sink 看板深色外观" src="docs/overview-zh-dark.webp" /> |
+
 ## 可以帮你做什么
 
 - **菜单栏常驻 24 小时访问量**：随时查看过去 24 小时的短链访问总数，右键快速打开面板或刷新。
