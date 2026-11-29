@@ -1,0 +1,1721 @@
+<bar protocol-version="0" min-app-version="0.2.0"
+     widget="true"
+     category="analytics"
+     version="1.2.0"
+     icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22192%22%20height%3D%22192%22%20viewBox%3D%220%200%20192%20192%22%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.2%22%20d%3D%22M101%2045h1v1H101zM99%2048h1v1H99zM98%2050h1v1H98zM106%2053h1v1H106zM95%2055h1v1H95zM94%2057h1v1H94zM105%2059h1v1H105zM90%2064h1v1H90zM104%2066h1v1H104zM104%2067h1v1H104zM87%2069h1v1H87zM86%2071h1v1H86zM103%2073h1v1H103zM83%2076h1v1H83zM82%2078h1v1H82zM102%2079h1v1H102zM102%2080h1v1H102zM102%2084h20v1H102zM78%2085h1v1H78zM77%2087h1v1H77zM74%2092h1v1H74zM121%2092h1v1H121zM120%2094h1v1H120zM71%2097h1v1H71zM117%2099h1v1H117zM116%20101h1v1H116zM68%20103h1v1H68zM70%20107h20v1H70zM89%20111h1v1H89zM89%20112h1v1H89zM109%20113h1v1H109zM108%20115h1v1H108zM88%20118h1v1H88zM105%20120h1v1H105zM104%20122h1v1H104zM87%20124h1v1H87zM87%20125h1v1H87zM99%20131h1v1H99zM86%20132h1v1H86zM96%20136h1v1H96zM85%20138h1v1H85zM93%20141h1v1H93zM92%20143h1v1H92zM90%20146h1v1H90z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.37647%22%20d%3D%22M102%2045h5v1H102zM106%2051h1v1H106zM97%2052h1v1H97zM106%2052h1v1H106zM105%2058h1v1H105zM93%2059h1v1H93zM104%2064h1v1H104zM104%2065h1v1H104zM89%2066h1v1H89zM103%2072h1v1H103zM85%2073h1v1H85zM84%2075h1v1H84zM102%2078h1v1H102zM81%2080h1v1H81zM80%2082h1v1H80zM123%2085h1v1H123zM123%2088h1v1H123zM122%2090h1v1H122zM73%2094h1v1H73zM72%2096h1v1H72zM118%2097h1v1H118zM69%20101h1v1H69zM114%20104h1v1H114zM113%20106h1v1H113zM110%20111h1v1H110zM89%20113h1v1H89zM106%20118h1v1H106zM88%20119h1v1H88zM102%20125h1v1H102zM87%20126h1v1H87zM87%20127h1v1H87zM101%20127h1v1H101zM98%20132h1v1H98zM86%20133h1v1H86zM97%20134h1v1H97zM85%20139h1v1H85zM94%20139h1v1H94zM85%20140h1v1H85zM85%20146h5v1H85z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.84706%22%20d%3D%22M101%2046h1v1H101zM106%2047h1v1H106zM98%2051h1v1H98zM97%2053h1v1H97zM104%2061h1v1H104zM92%2062h1v1H92zM89%2067h1v1H89zM103%2068h1v1H103zM88%2069h1v1H88zM103%2069h1v1H103zM86%2072h1v1H86zM102%2075h1v1H102zM81%2081h1v1H81zM101%2081h1v1H101zM80%2083h1v1H80zM123%2086h1v1H123zM77%2088h1v1H77zM122%2089h1v1H122zM76%2090h1v1H76zM121%2091h1v1H121zM118%2096h1v1H118zM117%2098h1v1H117zM115%20101h1v1H115zM90%20110h1v1H90zM110%20110h1v1H110zM109%20112h1v1H109zM89%20116h1v1H89zM106%20117h1v1H106zM105%20119h1v1H105zM88%20122h1v1H88zM88%20123h1v1H88zM87%20130h1v1H87zM94%20138h1v1H94zM93%20140h1v1H93zM85%20144h1v1H85zM90%20145h1v1H90z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M102%2046h4v1H102zM101%2047h5v1H101zM101%2048h5v1H101zM100%2049h6v1H100zM100%2050h6v1H100zM99%2051h7v1H99zM98%2052h8v1H98zM98%2053h7v1H98zM97%2054h8v1H97zM97%2055h8v1H97zM96%2056h9v1H96zM96%2057h9v1H96zM95%2058h10v1H95zM94%2059h11v1H94zM94%2060h11v1H94zM93%2061h11v1H93zM93%2062h11v1H93zM92%2063h12v1H92zM91%2064h13v1H91zM91%2065h13v1H91zM91%2066h12v1H91zM90%2067h13v1H90zM89%2068h14v1H89zM89%2069h14v1H89zM88%2070h15v1H88zM88%2071h15v1H88zM87%2072h16v1H87zM86%2073h17v1H86zM86%2074h17v1H86zM85%2075h17v1H85zM85%2076h17v1H85zM84%2077h18v1H84zM84%2078h18v1H84zM83%2079h19v1H83zM82%2080h19v1H82zM82%2081h19v1H82zM81%2082h20v1H81zM81%2083h20v1H81zM80%2084h21v1H80zM80%2085h42v1H80zM79%2086h44v1H79zM79%2087h44v1H79zM78%2088h45v1H78zM77%2089h45v1H77zM77%2090h45v1H77zM76%2091h45v1H76zM76%2092h44v1H76zM75%2093h45v1H75zM75%2094h44v1H75zM74%2095h45v1H74zM73%2096h45v1H73zM73%2097h44v1H73zM72%2098h45v1H72zM72%2099h45v1H72zM71%20100h45v1H71zM70%20101h45v1H70zM70%20102h45v1H70zM70%20103h44v1H70zM69%20104h45v1H69zM69%20105h44v1H69zM70%20106h43v1H70zM91%20107h21v1H91zM91%20108h20v1H91zM91%20109h20v1H91zM91%20110h19v1H91zM91%20111h19v1H91zM90%20112h19v1H90zM90%20113h18v1H90zM90%20114h18v1H90zM90%20115h17v1H90zM90%20116h17v1H90zM89%20117h17v1H89zM89%20118h17v1H89zM89%20119h16v1H89zM89%20120h15v1H89zM89%20121h15v1H89zM89%20122h14v1H89zM89%20123h14v1H89zM89%20124h13v1H89zM89%20125h12v1H89zM88%20126h13v1H88zM88%20127h13v1H88zM88%20128h12v1H88zM88%20129h11v1H88zM88%20130h11v1H88zM87%20131h11v1H87zM87%20132h11v1H87zM87%20133h10v1H87zM87%20134h9v1H87zM87%20135h9v1H87zM87%20136h8v1H87zM87%20137h8v1H87zM87%20138h7v1H87zM86%20139h8v1H86zM86%20140h7v1H86zM86%20141h6v1H86zM86%20142h6v1H86zM86%20143h5v1H86zM86%20144h5v1H86zM86%20145h4v1H86z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.93725%22%20d%3D%22M106%2046h1v1H106zM100%2048h1v1H100zM99%2050h1v1H99zM105%2053h1v1H105zM105%2054h1v1H105zM96%2055h1v1H96zM105%2055h1v1H105zM95%2057h1v1H95zM93%2060h1v1H93zM90%2066h1v1H90zM103%2066h1v1H103zM103%2067h1v1H103zM87%2071h1v1H87zM84%2076h1v1H84zM83%2078h1v1H83zM101%2080h1v1H101zM79%2085h1v1H79zM122%2085h1v1H122zM78%2087h1v1H78zM75%2092h1v1H75zM120%2092h1v1H120zM74%2094h1v1H74zM119%2094h1v1H119zM72%2097h1v1H72zM117%2097h1v1H117zM71%2099h1v1H71zM69%20103h1v1H69zM114%20103h1v1H114zM68%20105h1v1H68zM69%20106h1v1H69zM111%20108h1v1H111zM90%20111h1v1H90zM108%20113h1v1H108zM107%20115h1v1H107zM104%20120h1v1H104zM103%20122h1v1H103zM88%20124h1v1H88zM102%20124h1v1H102zM88%20125h1v1H88zM101%20125h1v1H101zM99%20129h1v1H99zM98%20131h1v1H98zM96%20134h1v1H96zM86%20136h1v1H86zM95%20136h1v1H95zM86%20137h1v1H86zM86%20138h1v1H86zM92%20141h1v1H92zM91%20143h1v1H91zM85%20145h1v1H85z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.09412%22%20d%3D%22M107%2046h1v1H107zM96%2053h1v1H96zM106%2054h1v1H106zM92%2060h1v1H92zM91%2062h1v1H91zM89%2065h1v1H89zM104%2068h1v1H104zM80%2081h1v1H80zM102%2081h1v1H102zM102%2082h1v1H102zM79%2083h1v1H79zM122%2084h1v1H122zM123%2089h1v1H123zM75%2090h1v1H75zM118%2098h1v1H118zM70%2099h1v1H70zM68%20102h1v1H68zM115%20103h1v1H115zM69%20107h1v1H69zM112%20108h1v1H112zM89%20109h1v1H89zM89%20110h1v1H89zM111%20110h1v1H111zM106%20119h1v1H106zM87%20123h1v1H87zM103%20124h1v1H103zM102%20126h1v1H102zM100%20129h1v1H100zM85%20137h1v1H85zM95%20138h1v1H95zM84%20145h1v1H84z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.55294%22%20d%3D%22M100%2047h1v1H100zM106%2050h1v1H106zM96%2054h1v1H96zM105%2057h1v1H105zM92%2061h1v1H92zM91%2063h1v1H91zM104%2063h1v1H104zM88%2068h1v1H88zM87%2070h1v1H87zM103%2071h1v1H103zM83%2077h1v1H83zM102%2077h1v1H102zM79%2084h1v1H79zM76%2089h1v1H76zM75%2091h1v1H75zM120%2093h1v1H120zM119%2095h1v1H119zM71%2098h1v1H71zM116%20100h1v1H116zM115%20102h1v1H115zM68%20106h1v1H68zM111%20109h1v1H111zM89%20114h1v1H89zM107%20116h1v1H107zM88%20120h1v1H88zM104%20121h1v1H104zM103%20123h1v1H103zM87%20128h1v1H87zM99%20130h1v1H99zM86%20134h1v1H86zM95%20137h1v1H95zM85%20141h1v1H85zM91%20144h1v1H91z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.71765%22%20d%3D%22M106%2048h1v1H106zM99%2049h1v1H99zM106%2049h1v1H106zM95%2056h1v1H95zM105%2056h1v1H105zM94%2058h1v1H94zM104%2062h1v1H104zM90%2065h1v1H90zM103%2070h1v1H103zM85%2074h1v1H85zM102%2076h1v1H102zM82%2079h1v1H82zM101%2082h1v1H101zM101%2083h1v1H101zM101%2084h1v1H101zM78%2086h1v1H78zM123%2087h1v1H123zM74%2093h1v1H74zM73%2095h1v1H73zM70%20100h1v1H70zM69%20102h1v1H69zM68%20104h1v1H68zM113%20105h1v1H113zM90%20107h1v1H90zM112%20107h1v1H112zM90%20108h1v1H90zM90%20109h1v1H90zM108%20114h1v1H108zM89%20115h1v1H89zM88%20121h1v1H88zM101%20126h1v1H101zM100%20128h1v1H100zM87%20129h1v1H87zM97%20133h1v1H97zM86%20135h1v1H86zM96%20135h1v1H96zM85%20142h1v1H85zM92%20142h1v1H92zM85%20143h1v1H85z%22%2F%3E%3C%2Fsvg%3E"
+     description="Track Sink short link visits and traffic."
+     license="Apache-2.0"
+     homepage="https://github.com/miantiao-me/sink.bar"
+     id="sink"
+     title="Sink"
+     refresh="10m"
+     material="solid">
+
+  <locale lang="zh-Hans" description="跟踪 Sink 短链接的访问与流量数据。" />
+  <locale lang="zh-Hant" description="追蹤 Sink 短連結的造訪與流量資料。" />
+  <locale lang="ja" description="Sink 短縮リンクの訪問数とトラフィックを追跡します。" />
+  <locale lang="ko" description="Sink 단축 링크의 방문과 트래픽을 추적합니다." />
+
+  <permissions>
+    <network origin="{{ inputs.baseURL }}" />
+    <network origin="https://esm.sh" />
+  </permissions>
+
+  <inputs>
+    <input name="baseURL"
+           type="string"
+           label="Instance URL"
+           default="https://sink.cool"
+           required="true"
+           help="Your [Sink](https://github.com/miantiao-me/Sink) or [Slite](https://github.com/miantiao-me/Slite) deployment URL, e.g. `https://sink.cool`.">
+      <locale lang="zh-Hans" label="实例 URL" help="你的 [Sink](https://github.com/miantiao-me/Sink) 或 [Slite](https://github.com/miantiao-me/Slite) 部署 URL，例如 `https://sink.cool`。" />
+      <locale lang="zh-Hant" label="執行個體 URL" help="你的 [Sink](https://github.com/miantiao-me/Sink) 或 [Slite](https://github.com/miantiao-me/Slite) 部署 URL，例如 `https://sink.cool`。" />
+      <locale lang="ja" label="インスタンス URL" help="[Sink](https://github.com/miantiao-me/Sink) または [Slite](https://github.com/miantiao-me/Slite) のデプロイ先 URL（例：`https://sink.cool`）。" />
+      <locale lang="ko" label="인스턴스 URL" help="[Sink](https://github.com/miantiao-me/Sink) 또는 [Slite](https://github.com/miantiao-me/Slite)의 배포 URL입니다(예: `https://sink.cool`)." />
+    </input>
+    <input name="token"
+           type="secret"
+           label="Site Token"
+           required="true"
+           help="The `NUXT_SITE_TOKEN` configured on your instance. See the [Sink docs](https://docs.sink.cool).">
+      <locale lang="zh-Hans" label="站点令牌" help="实例上配置的 `NUXT_SITE_TOKEN`。参阅 [Sink 文档](https://docs.sink.cool)。" />
+      <locale lang="zh-Hant" label="網站權杖" help="執行個體上設定的 `NUXT_SITE_TOKEN`。請參閱 [Sink 文件](https://docs.sink.cool)。" />
+      <locale lang="ja" label="サイトトークン" help="インスタンスに設定した `NUXT_SITE_TOKEN`。[Sink のドキュメント](https://docs.sink.cool)を参照してください。" />
+      <locale lang="ko" label="사이트 토큰" help="인스턴스에 설정한 `NUXT_SITE_TOKEN`입니다. [Sink 문서](https://docs.sink.cool)를 참고하세요." />
+    </input>
+  </inputs>
+
+  <docs><![CDATA[Requires the NUXT_SITE_TOKEN configured on your Sink or Slite deployment. Enter your deployment origin in Instance URL and paste the site token into Site Token.]]>
+    <locale lang="zh-Hans"><![CDATA[需要你的 Sink 或 Slite 部署中配置的 NUXT_SITE_TOKEN。请在“实例 URL”中输入部署源地址，并将站点令牌粘贴到“站点令牌”中。]]></locale>
+    <locale lang="zh-Hant"><![CDATA[需要你的 Sink 或 Slite 部署中設定的 NUXT_SITE_TOKEN。請在「執行個體 URL」中輸入部署來源網址，並將網站權杖貼到「網站權杖」中。]]></locale>
+    <locale lang="ja"><![CDATA[Sink または Slite のデプロイ先に設定された NUXT_SITE_TOKEN が必要です。「インスタンス URL」にデプロイ先のオリジンを入力し、「サイトトークン」にサイトトークンを貼り付けてください。]]></locale>
+    <locale lang="ko"><![CDATA[Sink 또는 Slite 배포에 설정된 NUXT_SITE_TOKEN이 필요합니다. "인스턴스 URL"에 배포 오리진을 입력하고 "사이트 토큰"에 사이트 토큰을 붙여넣으세요.]]></locale>
+  </docs>
+
+  <script apis="app localStorage shell clipboard"><![CDATA[
+import { batch, computed, signal } from "https://esm.sh/@preact/signals@2.11.3?deps=preact@11.0.1,@preact/signals-core@1.14.4";
+import { h, options, render as render$1 } from "https://esm.sh/preact@11.0.1";
+import undom from "https://esm.sh/undom@0.4.0";
+// src/i18n.ts
+var STRINGS = {
+	"zh-Hans": {
+		"Add the instance URL and its site token in this dashboard's inputs.": "请在此看板的输入项中填写实例 URL 和站点令牌。",
+		"Connect to Sink": "连接 Sink",
+		Copied: "已复制",
+		"Copy short link": "复制短链接",
+		"Couldn't load stats": "无法加载统计数据",
+		Countries: "国家/地区",
+		Direct: "直接访问",
+		"Enter an HTTP or HTTPS URL.": "请输入 HTTP 或 HTTPS 链接。",
+		"Invalid Sink link response.": "Sink 链接响应无效。",
+		"Invalid Sink response.": "Sink 响应无效。",
+		"Link created. Couldn't copy it. Click to copy again.": "链接已创建，但无法复制。点击再次复制。",
+		Links: "链接",
+		"Loading Sink…": "正在加载 Sink…",
+		"Loading statistics…": "正在加载统计数据…",
+		"Open Sink": "打开 Sink",
+		"Open Sink to configure your account.": "打开 Sink 看板以配置账户。",
+		"Open in Sink": "在 Sink 中打开",
+		"Paste a URL": "粘贴链接",
+		Range: "时间范围",
+		Referrers: "引荐来源",
+		Refresh: "刷新",
+		"Shorten URL": "缩短链接",
+		"Shorten and copy": "缩短并复制",
+		"Sink API not found. Check the instance URL.": "找不到 Sink API，请检查实例 URL。",
+		"Sink rate limit reached. Try again later.": "已达到 Sink 速率限制，请稍后重试。",
+		"Sink request failed: HTTP {status}": "Sink 请求失败：HTTP {status}",
+		"The request timed out.": "请求超时。",
+		"The request timed out. Try again.": "请求超时，请重试。",
+		"The site token was rejected.": "站点令牌被拒绝。",
+		"Top links": "热门链接",
+		"Try again": "重试",
+		"URL to shorten": "要缩短的链接",
+		Unknown: "未知",
+		Visitors: "访客",
+		"Visitors and visits by day": "按天统计的访客和访问",
+		"Visitors and visits by hour": "按小时统计的访客和访问",
+		Visits: "访问",
+		"down {p}": "下降 {p}",
+		new: "新增",
+		"up {p}": "上升 {p}",
+		"{n} visit in 24 hours": "24 小时内 {n} 次访问",
+		"{n} visits in 24 hours": "24 小时内 {n} 次访问"
+	},
+	"zh-Hant": {
+		"Add the instance URL and its site token in this dashboard's inputs.": "請在此看板的輸入項中填寫實例 URL 和網站權杖。",
+		"Connect to Sink": "連接 Sink",
+		Copied: "已拷貝",
+		"Copy short link": "拷貝短網址",
+		"Couldn't load stats": "無法載入統計資料",
+		Countries: "國家/地區",
+		Direct: "直接造訪",
+		"Enter an HTTP or HTTPS URL.": "請輸入 HTTP 或 HTTPS 網址。",
+		"Invalid Sink link response.": "Sink 連結回應無效。",
+		"Invalid Sink response.": "Sink 回應無效。",
+		"Link created. Couldn't copy it. Click to copy again.": "連結已建立，但無法拷貝。按一下再次拷貝。",
+		Links: "連結",
+		"Loading Sink…": "正在載入 Sink…",
+		"Loading statistics…": "正在載入統計資料…",
+		"Open Sink": "開啟 Sink",
+		"Open Sink to configure your account.": "開啟 Sink 看板以設定帳號。",
+		"Open in Sink": "在 Sink 中開啟",
+		"Paste a URL": "貼上網址",
+		Range: "時間範圍",
+		Referrers: "參照來源",
+		Refresh: "重新整理",
+		"Shorten URL": "縮短網址",
+		"Shorten and copy": "縮短並拷貝",
+		"Sink API not found. Check the instance URL.": "找不到 Sink API，請檢查實例 URL。",
+		"Sink rate limit reached. Try again later.": "已達到 Sink 速率限制，請稍後再試。",
+		"Sink request failed: HTTP {status}": "Sink 請求失敗：HTTP {status}",
+		"The request timed out.": "請求逾時。",
+		"The request timed out. Try again.": "請求逾時，請再試一次。",
+		"The site token was rejected.": "網站權杖遭拒。",
+		"Top links": "熱門連結",
+		"Try again": "重試",
+		"URL to shorten": "要縮短的網址",
+		Unknown: "未知",
+		Visitors: "訪客",
+		"Visitors and visits by day": "按天統計的訪客和造訪",
+		"Visitors and visits by hour": "按小時統計的訪客和造訪",
+		Visits: "造訪",
+		"down {p}": "下降 {p}",
+		new: "新增",
+		"up {p}": "上升 {p}",
+		"{n} visit in 24 hours": "24 小時內 {n} 次造訪",
+		"{n} visits in 24 hours": "24 小時內 {n} 次造訪"
+	},
+	ja: {
+		"Add the instance URL and its site token in this dashboard's inputs.": "このダッシュボードの入力項目にインスタンスの URL とサイトトークンを追加してください。",
+		"Connect to Sink": "Sink に接続",
+		Copied: "コピーしました",
+		"Copy short link": "短縮リンクをコピー",
+		"Couldn't load stats": "統計を読み込めません",
+		Countries: "国/地域",
+		Direct: "直接",
+		"Enter an HTTP or HTTPS URL.": "HTTP または HTTPS の URL を入力してください。",
+		"Invalid Sink link response.": "Sink のリンク応答が無効です。",
+		"Invalid Sink response.": "Sink の応答が無効です。",
+		"Link created. Couldn't copy it. Click to copy again.": "リンクを作成しましたが、コピーできませんでした。クリックしてもう一度コピーしてください。",
+		Links: "リンク",
+		"Loading Sink…": "Sink を読み込み中…",
+		"Loading statistics…": "統計を読み込み中…",
+		"Open Sink": "Sink を開く",
+		"Open Sink to configure your account.": "Sink を開いてアカウントを設定してください。",
+		"Open in Sink": "Sink で開く",
+		"Paste a URL": "URL を貼り付け",
+		Range: "期間",
+		Referrers: "参照元",
+		Refresh: "更新",
+		"Shorten URL": "URL を短縮",
+		"Shorten and copy": "短縮してコピー",
+		"Sink API not found. Check the instance URL.": "Sink API が見つかりません。インスタンスの URL を確認してください。",
+		"Sink rate limit reached. Try again later.": "Sink のレート制限に達しました。しばらくしてから再試行してください。",
+		"Sink request failed: HTTP {status}": "Sink のリクエストに失敗しました：HTTP {status}",
+		"The request timed out.": "リクエストがタイムアウトしました。",
+		"The request timed out. Try again.": "リクエストがタイムアウトしました。もう一度お試しください。",
+		"The site token was rejected.": "サイトトークンが拒否されました。",
+		"Top links": "上位のリンク",
+		"Try again": "再試行",
+		"URL to shorten": "短縮する URL",
+		Unknown: "不明",
+		Visitors: "訪問者",
+		"Visitors and visits by day": "日ごとの訪問者と訪問",
+		"Visitors and visits by hour": "時間ごとの訪問者と訪問",
+		Visits: "訪問",
+		"down {p}": "{p} 減少",
+		new: "新規",
+		"up {p}": "{p} 増加",
+		"{n} visit in 24 hours": "24 時間で {n} 回の訪問",
+		"{n} visits in 24 hours": "24 時間で {n} 回の訪問"
+	},
+	ko: {
+		"Add the instance URL and its site token in this dashboard's inputs.": "이 대시보드의 입력 항목에 인스턴스 URL과 사이트 토큰을 추가하세요.",
+		"Connect to Sink": "Sink 연결",
+		Copied: "복사됨",
+		"Copy short link": "짧은 링크 복사",
+		"Couldn't load stats": "통계를 불러올 수 없습니다",
+		Countries: "국가/지역",
+		Direct: "직접",
+		"Enter an HTTP or HTTPS URL.": "HTTP 또는 HTTPS URL을 입력하세요.",
+		"Invalid Sink link response.": "Sink 링크 응답이 올바르지 않습니다.",
+		"Invalid Sink response.": "Sink 응답이 올바르지 않습니다.",
+		"Link created. Couldn't copy it. Click to copy again.": "링크를 만들었지만 복사하지 못했습니다. 클릭해 다시 복사하세요.",
+		Links: "링크",
+		"Loading Sink…": "Sink를 불러오는 중…",
+		"Loading statistics…": "통계를 불러오는 중…",
+		"Open Sink": "Sink 열기",
+		"Open Sink to configure your account.": "Sink를 열어 계정을 설정하세요.",
+		"Open in Sink": "Sink에서 열기",
+		"Paste a URL": "URL 붙여넣기",
+		Range: "기간",
+		Referrers: "리퍼러",
+		Refresh: "새로 고침",
+		"Shorten URL": "URL 줄이기",
+		"Shorten and copy": "줄이고 복사",
+		"Sink API not found. Check the instance URL.": "Sink API를 찾을 수 없습니다. 인스턴스 URL을 확인하세요.",
+		"Sink rate limit reached. Try again later.": "Sink 요청 한도에 도달했습니다. 나중에 다시 시도하세요.",
+		"Sink request failed: HTTP {status}": "Sink 요청 실패: HTTP {status}",
+		"The request timed out.": "요청 시간이 초과되었습니다.",
+		"The request timed out. Try again.": "요청 시간이 초과되었습니다. 다시 시도하세요.",
+		"The site token was rejected.": "사이트 토큰이 거부되었습니다.",
+		"Top links": "인기 링크",
+		"Try again": "다시 시도",
+		"URL to shorten": "줄일 URL",
+		Unknown: "알 수 없음",
+		Visitors: "방문자",
+		"Visitors and visits by day": "일별 방문자 및 방문",
+		"Visitors and visits by hour": "시간별 방문자 및 방문",
+		Visits: "방문",
+		"down {p}": "{p} 감소",
+		new: "신규",
+		"up {p}": "{p} 증가",
+		"{n} visit in 24 hours": "24시간 동안 방문 {n}회",
+		"{n} visits in 24 hours": "24시간 동안 방문 {n}회"
+	}
+};
+function matchLocale(tag) {
+	const lower = tag.trim().toLowerCase().replaceAll("_", "-");
+	if (/^zh-(hant|tw|hk|mo)(?:-|$)/.test(lower)) return "zh-Hant";
+	if (/^zh(?:-|$)/.test(lower)) return "zh-Hans";
+	if (/^ja(?:-|$)/.test(lower)) return "ja";
+	if (/^ko(?:-|$)/.test(lower)) return "ko";
+	if (/^en(?:-|$)/.test(lower)) return "en";
+	return null;
+}
+function detectLanguage() {
+	if (typeof navigator === "undefined") return "en";
+	const tags = Array.isArray(navigator.languages) ? navigator.languages : typeof navigator.language === "string" ? [navigator.language] : [];
+	for (const tag of tags) {
+		const matched = matchLocale(String(tag));
+		if (matched) return matched;
+	}
+	return "en";
+}
+var currentLocale = signal(detectLanguage());
+async function initLocale() {
+	if (typeof $metrix === "undefined" || !await $metrix.caniuse?.("app.locale")) return;
+	const raw = await $metrix.system?.("app.locale");
+	if (!raw) return;
+	const next = matchLocale(raw) ?? "en";
+	if (next !== currentLocale.value) {
+		currentLocale.value = next;
+		$metrix.invalidate();
+	}
+}
+function tr(source) {
+	const lang = currentLocale.value;
+	if (lang === "en") return source;
+	return STRINGS[lang][source] ?? source;
+}
+function fill(template, values) {
+	return template.replace(/\{(\w+)\}/g, (_, key) => values[key] === void 0 ? "" : String(values[key]));
+}
+// src/format.ts
+var SPANS = [
+	{
+		label: "24H",
+		hours: true,
+		n: 24
+	},
+	{
+		label: "7D",
+		hours: false,
+		n: 7
+	},
+	{
+		label: "30D",
+		hours: false,
+		n: 30
+	},
+	{
+		label: "90D",
+		hours: false,
+		n: 90
+	}
+];
+function count(value) {
+	const v = Math.round(Number(value) || 0);
+	const a = Math.abs(v);
+	const short = (x) => {
+		if (Math.abs(x) >= 100) return String(Math.floor(x));
+		return (Math.floor(x * 10) / 10).toFixed(1).replace(/\.0$/, "");
+	};
+	if (a < 1e4) return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	if (a < 1e6) return `${short(v / 1e3)}k`;
+	if (a < 1e9) return `${short(v / 1e6)}M`;
+	return `${short(v / 1e9)}B`;
+}
+function percent(fraction) {
+	const p = Math.abs(fraction * 100);
+	if (p >= 10 || p === 0) return `${Math.round(p)}%`;
+	if (p >= .1) {
+		const s = p.toFixed(1);
+		return `${s.endsWith(".0") ? s.slice(0, -2) : s}%`;
+	}
+	return "<0.1%";
+}
+function change(cur, prev) {
+	if (prev === 0 || Number.isNaN(prev)) return [0, false];
+	return [(cur - prev) / prev, true];
+}
+var COUNTRIES = {
+	US: "United States",
+	GB: "United Kingdom",
+	DE: "Germany",
+	FR: "France",
+	CN: "China",
+	JP: "Japan",
+	IN: "India",
+	CA: "Canada",
+	AU: "Australia",
+	BR: "Brazil",
+	NL: "Netherlands",
+	ES: "Spain",
+	IT: "Italy",
+	SE: "Sweden",
+	KR: "South Korea",
+	TW: "Taiwan",
+	HK: "Hong Kong",
+	SG: "Singapore",
+	RU: "Russia",
+	PL: "Poland",
+	CH: "Switzerland",
+	AT: "Austria",
+	BE: "Belgium",
+	DK: "Denmark",
+	NO: "Norway",
+	FI: "Finland",
+	IE: "Ireland",
+	PT: "Portugal",
+	MX: "Mexico",
+	AR: "Argentina",
+	ID: "Indonesia",
+	VN: "Vietnam",
+	TH: "Thailand",
+	PH: "Philippines",
+	MY: "Malaysia",
+	TR: "Türkiye",
+	UA: "Ukraine",
+	IL: "Israel",
+	ZA: "South Africa",
+	NZ: "New Zealand",
+	CZ: "Czechia",
+	RO: "Romania",
+	HU: "Hungary",
+	GR: "Greece",
+	EG: "Egypt",
+	NG: "Nigeria",
+	PK: "Pakistan",
+	BD: "Bangladesh",
+	AE: "United Arab Emirates",
+	SA: "Saudi Arabia",
+	CL: "Chile",
+	CO: "Colombia",
+	PE: "Peru"
+};
+function countryName(code) {
+	if (code === "") return tr("Unknown");
+	return COUNTRIES[code.toUpperCase()] ?? code;
+}
+function spanWindow(sp, now) {
+	const from = new Date(now);
+	const buckets = [];
+	if (sp.hours) {
+		from.setMinutes(0, 0, 0);
+		from.setHours(from.getHours() - (sp.n - 1));
+	} else {
+		from.setHours(0, 0, 0, 0);
+		from.setDate(from.getDate() - (sp.n - 1));
+	}
+	for (let i = 0; i < sp.n; i++) {
+		const bucket = new Date(from);
+		if (sp.hours) bucket.setHours(from.getHours() + i);
+		else bucket.setDate(from.getDate() + i);
+		buckets.push(bucket);
+	}
+	return [
+		from.getTime(),
+		now.getTime(),
+		buckets
+	];
+}
+function parseTime(raw) {
+	if (raw == null) return null;
+	if (typeof raw === "number") return new Date(raw);
+	const s = String(raw).trim();
+	const parsed = new Date(s);
+	if (!Number.isNaN(parsed.getTime()) && (s.includes("T") || s.includes("Z"))) return parsed;
+	const wall = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+	if (wall) return new Date(+wall[1], +wall[2] - 1, +wall[3], +wall[4], +wall[5], +(wall[6] || 0));
+	const dateOnly = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+	if (dateOnly) return new Date(+dateOnly[1], +dateOnly[2] - 1, +dateOnly[3]);
+	return null;
+}
+function bucketize(points, buckets, hours) {
+	const out = Array.from({ length: buckets.length }, () => 0);
+	const key = (d) => hours ? `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${d.getHours()}` : `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+	const idx = new Map(buckets.map((bucket, i) => [key(bucket), i]));
+	for (const point of points ?? []) {
+		const time = parseTime(point.x);
+		if (!time) continue;
+		const i = idx.get(key(time));
+		if (i !== void 0) out[i] += Number(point.y) || 0;
+	}
+	return out;
+}
+// src/state.ts
+var EMPTY_COUNTERS = {
+	visits: 0,
+	visitors: 0,
+	referers: 0
+};
+function loadConfig() {
+	const base = { range: 0 };
+	try {
+		const parsed = JSON.parse(localStorage.getItem("sink.cfg") || "{}");
+		Object.assign(base, parsed);
+	} catch {}
+	base.range = Math.min(Math.max(base.range | 0, 0), SPANS.length - 1);
+	return base;
+}
+var cfg = signal(loadConfig());
+function patchCfg(patch) {
+	cfg.value = {
+		...cfg.value,
+		...patch
+	};
+	try {
+		localStorage.setItem("sink.cfg", JSON.stringify(cfg.value));
+	} catch {}
+}
+function optionalSecret(name) {
+	try {
+		return $metrix.secret(name) || "";
+	} catch {
+		return "";
+	}
+}
+function emptySite() {
+	return {
+		cur: { ...EMPTY_COUNTERS },
+		prev: { ...EMPTY_COUNTERS },
+		visits: [],
+		visitors: [],
+		day: null,
+		links: null,
+		referrers: null,
+		countries: null,
+		loaded: false,
+		statsAvailable: false,
+		seriesAvailable: false,
+		err: ""
+	};
+}
+var session = {
+	key: null,
+	base: "",
+	token: ""
+};
+var site = signal(emptySite());
+var loading = signal(0);
+var loadedAt = signal(0);
+var buckets = signal([]);
+var gen = 0;
+var controller = null;
+var rangeCache = /* @__PURE__ */ new Map();
+var configured = () => Boolean(session.base && session.token);
+var sessionBase = () => session.base;
+var dashboardURL = () => configured() ? `${session.base}/dashboard` : "";
+var linkDraft = signal("");
+var IDLE_LINK = {
+	phase: "idle",
+	result: "",
+	error: ""
+};
+var linkState = signal(IDLE_LINK);
+var linkController = null;
+var draftRevision = 0;
+var clipboardEpoch = 0;
+function bumpClipboardEpoch() {
+	clipboardEpoch++;
+}
+function validURL(text) {
+	try {
+		const url = new URL(String(text).trim());
+		return (url.protocol === "https:" || url.protocol === "http:") && Boolean(url.hostname) && !url.username && !url.password ? url.href : "";
+	} catch {
+		return "";
+	}
+}
+function isServiceLink(url) {
+	const parsed = new URL(url);
+	return parsed.host === new URL(session.base).host && parsed.pathname !== "/" && !["/dashboard", "/api"].some((path) => parsed.pathname === path || parsed.pathname.startsWith(`${path}/`));
+}
+function editLink(value) {
+	if (linkState.value.phase === "busy") return;
+	draftRevision++;
+	batch(() => {
+		linkDraft.value = value;
+		linkState.value = IDLE_LINK;
+	});
+}
+function resetLink() {
+	clipboardEpoch++;
+	if (linkController) {
+		linkController.abort();
+		linkController = null;
+	}
+	draftRevision++;
+	batch(() => {
+		linkDraft.value = "";
+		linkState.value = IDLE_LINK;
+	});
+}
+function initEndpoints(env) {
+	const rawBase = (env?.inputs ?? {}).baseURL;
+	const base = (typeof rawBase === "string" ? rawBase : "").trim().replace(/\/+$/, "");
+	const token = optionalSecret("token").trim();
+	const key = `${base}\n${token}`;
+	if (key === session.key) return;
+	session = {
+		key,
+		base,
+		token
+	};
+	resetLink();
+	gen++;
+	if (controller) controller.abort();
+	controller = null;
+	rangeCache.clear();
+	batch(() => {
+		site.value = emptySite();
+		loadedAt.value = 0;
+		loading.value = 0;
+	});
+}
+function redact(msg, secret) {
+	const text = String(msg);
+	return (secret ? text.split(secret).join("•••") : text).slice(0, 200);
+}
+function httpError(status, body) {
+	if (status === 401) return tr("The site token was rejected.");
+	if (status === 404) return tr("Sink API not found. Check the instance URL.");
+	if (status === 429) return tr("Sink rate limit reached. Try again later.");
+	try {
+		const parsed = JSON.parse(body);
+		if (parsed.message) return redact(parsed.message, session.token);
+	} catch {}
+	return fill(tr("Sink request failed: HTTP {status}"), { status });
+}
+async function stats(path, params, signal) {
+	const search = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString();
+	const res = await fetch(`${session.base}/api/stats/${path}?${search}`, {
+		headers: { Authorization: `Bearer ${session.token}` },
+		signal
+	});
+	const text = await res.text();
+	if (!res.ok) throw new Error(httpError(res.status, text));
+	let data;
+	try {
+		data = JSON.parse(text);
+	} catch {
+		throw new Error(tr("Invalid Sink response."));
+	}
+	if (!data || typeof data !== "object" || !Array.isArray(data.data)) throw new Error(tr("Invalid Sink response."));
+	return data.data;
+}
+var sec = (ms) => Math.floor(ms / 1e3);
+var num = (value) => {
+	const n = Number(value);
+	return Number.isFinite(n) ? n : 0;
+};
+function metric(value) {
+	if (typeof value !== "number" && typeof value !== "string" || String(value).trim() === "" || !Number.isFinite(Number(value)) || Number(value) < 0) throw new Error(tr("Invalid Sink response."));
+	return Number(value);
+}
+async function counters(from, to, signal) {
+	const row = (await stats("counters", {
+		startAt: sec(from),
+		endAt: sec(to) - 1
+	}, signal))[0];
+	if (!row) throw new Error(tr("Invalid Sink response."));
+	return {
+		visits: metric(row.visits),
+		visitors: metric(row.visitors),
+		referers: metric(row.referers)
+	};
+}
+var textValue = (value) => typeof value === "string" || typeof value === "number" ? String(value) : "";
+async function top(type, from, now, signal) {
+	return (await stats("metrics", {
+		type,
+		startAt: sec(from),
+		endAt: sec(now),
+		limit: 6
+	}, signal)).slice(0, 6).map((row) => ({
+		x: textValue(row.name),
+		y: num(row.count)
+	}));
+}
+var wallTime = (text) => /^\d{4}-\d{2}-\d{2} \d{2}$/.test(text) ? `${text}:00` : text;
+var referrer = (raw) => raw === "" ? tr("Direct") : raw.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
+var stale = () => loadedAt.value === 0 || Date.now() - loadedAt.value > 6e4;
+function launch(task) {
+	Promise.resolve(task).catch(() => {});
+}
+function launchRefresh() {
+	launch(refresh());
+}
+async function refresh() {
+	if (!configured()) return;
+	if (controller) controller.abort();
+	const ctl = new AbortController();
+	controller = ctl;
+	const timer = setTimeout(() => ctl.abort(new Error(tr("The request timed out."))), 2e4);
+	const currentGen = ++gen;
+	const sp = SPANS[cfg.value.range];
+	const now = Date.now();
+	const [from, , bks] = spanWindow(sp, new Date(now));
+	loading.value = 1;
+	$metrix.invalidate();
+	const sig = ctl.signal;
+	const res = await Promise.allSettled([
+		counters(from, now + 1e3, sig),
+		counters(from - (now - from), from, sig),
+		stats("views", {
+			startAt: sec(from),
+			endAt: sec(now),
+			unit: sp.hours ? "hour" : "day",
+			clientTimezone: $metrix.timeZone || "UTC"
+		}, sig),
+		top("slug", from, now, sig),
+		top("referer", from, now, sig),
+		top("country", from, now, sig),
+		sp.hours ? Promise.resolve(null) : counters(now - 864e5, now + 1e3, sig)
+	]);
+	clearTimeout(timer);
+	if (currentGen !== gen) return;
+	controller = null;
+	const failed = res.find((item) => item.status === "rejected");
+	const prevSite = site.value;
+	const reason = failed?.reason;
+	const next = {
+		loaded: true,
+		err: failed ? String(reason?.message ?? failed.reason) : ""
+	};
+	if (res[0].status === "fulfilled" && res[1].status === "fulfilled") {
+		next.cur = res[0].value;
+		next.prev = res[1].value;
+		next.statsAvailable = true;
+	}
+	const nextBuckets = res[2].status === "fulfilled" ? bks : null;
+	if (res[2].status === "fulfilled") {
+		const viewRows = res[2].value;
+		const points = (key) => viewRows.map((row) => ({
+			x: wallTime(textValue(row.time)),
+			y: row[key]
+		}));
+		next.visits = bucketize(points("visits"), bks, sp.hours);
+		next.visitors = bucketize(points("visitors"), bks, sp.hours);
+		next.seriesAvailable = true;
+	}
+	if (sp.hours && res[0].status === "fulfilled") next.day = res[0].value.visits;
+	else if (!sp.hours && res[6].status === "fulfilled" && res[6].value) next.day = res[6].value.visits;
+	next.links = res[3].status === "fulfilled" ? res[3].value.map((row) => ({
+		x: `/${row.x}`,
+		y: row.y
+	})) : prevSite.links ?? [];
+	next.referrers = res[4].status === "fulfilled" ? res[4].value.map((row) => ({
+		x: referrer(row.x),
+		y: row.y
+	})) : prevSite.referrers ?? [];
+	next.countries = res[5].status === "fulfilled" ? res[5].value.map((row) => ({
+		x: countryName(row.x),
+		y: row.y
+	})) : prevSite.countries ?? [];
+	batch(() => {
+		loading.value = 0;
+		if (nextBuckets) buckets.value = nextBuckets;
+		site.value = {
+			...prevSite,
+			...next
+		};
+		if (!failed) loadedAt.value = Date.now();
+	});
+	$metrix.invalidate();
+}
+function setRange(index) {
+	if (index < 0 || index >= SPANS.length || index === cfg.value.range) return;
+	rangeCache.set(cfg.value.range, {
+		site: site.value,
+		buckets: buckets.value,
+		loadedAt: loadedAt.value
+	});
+	patchCfg({ range: index });
+	const hit = rangeCache.get(index);
+	gen++;
+	if (controller) controller.abort();
+	controller = null;
+	batch(() => {
+		loading.value = 0;
+		site.value = hit ? hit.site : emptySite();
+		buckets.value = hit ? hit.buckets : [];
+		loadedAt.value = hit ? hit.loadedAt : 0;
+	});
+	if (stale()) launchRefresh();
+	$metrix.invalidate();
+}
+async function createLink(url, signal) {
+	const res = await fetch(`${session.base}/api/link/create`, {
+		method: "POST",
+		headers: {
+			Authorization: `Bearer ${session.token}`,
+			"Content-Type": "application/json"
+		},
+		body: JSON.stringify({ url }),
+		signal
+	});
+	const text = await res.text();
+	if (!res.ok) throw new Error(httpError(res.status, text));
+	let data;
+	try {
+		data = JSON.parse(text);
+	} catch {
+		throw new Error(tr("Invalid Sink link response."));
+	}
+	const short = validURL(data?.shortLink);
+	if (!short) throw new Error(tr("Invalid Sink link response."));
+	return short;
+}
+async function prefillLink() {
+	const epoch = ++clipboardEpoch;
+	const revision = draftRevision;
+	try {
+		const url = validURL(await navigator.clipboard.readText());
+		const st = linkState.value;
+		if (epoch === clipboardEpoch && revision === draftRevision && st.phase !== "busy" && url && url !== st.result) editLink(url);
+	} catch {}
+}
+async function shortenLink() {
+	const st = linkState.value;
+	if (st.phase === "busy" || !configured()) return;
+	const url = validURL(linkDraft.value);
+	if (!url) {
+		linkState.value = {
+			...st,
+			error: tr("Enter an HTTP or HTTPS URL.")
+		};
+		return;
+	}
+	const key = session.key;
+	const revision = draftRevision;
+	const current = () => key === session.key && revision === draftRevision;
+	const ctl = new AbortController();
+	linkController = ctl;
+	const timer = setTimeout(() => ctl.abort(), 15e3);
+	linkState.value = {
+		phase: "busy",
+		result: st.result,
+		error: ""
+	};
+	try {
+		const short = st.result || (isServiceLink(url) ? url : await createLink(url, ctl.signal));
+		if (!current()) return;
+		try {
+			await navigator.clipboard.writeText(short);
+			if (current()) linkState.value = {
+				phase: "copied",
+				result: short,
+				error: ""
+			};
+		} catch {
+			if (current()) linkState.value = {
+				phase: "ready",
+				result: short,
+				error: tr("Link created. Couldn't copy it. Click to copy again.")
+			};
+		}
+	} catch (error) {
+		if (current()) {
+			const message = error instanceof Error ? error.message : String(error);
+			linkState.value = {
+				phase: "idle",
+				result: st.result,
+				error: ctl.signal.aborted ? tr("The request timed out. Try again.") : message
+			};
+		}
+	} finally {
+		clearTimeout(timer);
+		if (linkController === ctl) linkController = null;
+	}
+}
+// src/bridge.ts
+var doc = undom();
+globalThis.document = doc;
+var nodeProto = Object.getPrototypeOf(doc.body);
+if (typeof nodeProto.contains !== "function") nodeProto.contains = function contains(target) {
+	for (let node = target; node; node = node.parentNode) if (node === this) return true;
+	return false;
+};
+try {
+	const textNode = doc.createTextNode("");
+	if (!("data" in textNode)) Object.defineProperty(Object.getPrototypeOf(textNode), "data", {
+		get() {
+			return this.nodeValue;
+		},
+		set(value) {
+			this.nodeValue = value;
+		}
+	});
+} catch {}
+var root = doc.createElement("root");
+doc.body.appendChild(root);
+var pendingRender = false;
+options.debounceRendering = (cb) => {
+	if (pendingRender) return;
+	pendingRender = true;
+	Promise.resolve().then(() => {
+		pendingRender = false;
+		cb();
+		if (typeof $metrix !== "undefined") $metrix.invalidate();
+	});
+};
+var xpropSeq = 0;
+var xpropRegistry = /* @__PURE__ */ new Map();
+function C(type, props, ...children) {
+	if (typeof type === "function") return h(type, props ?? null, ...children);
+	const scalar = {};
+	const complex = {};
+	for (const key of Object.keys(props ?? {})) {
+		const value = props?.[key];
+		if (value === null || value === void 0) continue;
+		if (key === "key") {
+			scalar.xkey = value;
+			continue;
+		}
+		if (typeof value === "boolean" || typeof value === "object") complex[key] = value;
+		else scalar[key] = value;
+	}
+	if (Object.keys(complex).length > 0) {
+		const id = `xp${++xpropSeq}`;
+		xpropRegistry.set(id, complex);
+		scalar.xprops = id;
+	}
+	return h(type, {
+		...scalar,
+		xtype: type
+	}, ...children);
+}
+var EVENT_NAME = { onInput: "onChange" };
+var SKIP_OWN = /* @__PURE__ */ new Set([
+	"nodeType",
+	"nodeName",
+	"childNodes",
+	"attributes",
+	"__handlers",
+	"style",
+	"parentNode",
+	"__e",
+	"__a",
+	"namespace",
+	"xtype",
+	"xprops",
+	"xkey",
+	"ownerSVGElement",
+	"data",
+	"innerHTML"
+]);
+function domToTree(el, usedProps) {
+	if (el == null) return null;
+	if (el.nodeType === 3) return el.data != null ? el.data : el.nodeValue ?? "";
+	const props = {};
+	let key;
+	for (const prop of Object.keys(el)) {
+		if (SKIP_OWN.has(prop)) continue;
+		const value = el[prop];
+		if (value === void 0 || typeof value === "function") continue;
+		if (value !== null && typeof value === "object") continue;
+		props[prop] = value;
+	}
+	for (const attr of el.attributes) {
+		if (attr.name === "xtype" || attr.name === "xprops" || attr.name in props) continue;
+		if (attr.name === "xkey") {
+			key = attr.value;
+			continue;
+		}
+		props[attr.name] = attr.value;
+	}
+	const xid = el.getAttributeNS(null, "xprops");
+	if (xid && xpropRegistry.has(xid)) {
+		usedProps.add(xid);
+		Object.assign(props, xpropRegistry.get(xid));
+	}
+	if (el.__e) for (const eventKey of Object.keys(el.__e)) {
+		const fn = el.__e[eventKey];
+		if (typeof fn !== "function") continue;
+		props[EVENT_NAME[eventKey] ?? eventKey] = fn;
+	}
+	const node = {
+		type: el.getAttributeNS(null, "xtype") || el.nodeName.charAt(0) + el.nodeName.slice(1).toLowerCase(),
+		props,
+		children: []
+	};
+	if (key) node.key = key;
+	for (const child of el.childNodes) {
+		const rendered = domToTree(child, usedProps);
+		if (rendered === null || rendered === void 0) continue;
+		node.children.push(rendered);
+	}
+	return node;
+}
+function renderRootChildren(vnode) {
+	render$1(vnode, root);
+	const children = [];
+	const usedProps = /* @__PURE__ */ new Set();
+	for (const child of root.childNodes) {
+		const node = domToTree(child, usedProps);
+		if (node !== null && node !== void 0) children.push(node);
+	}
+	for (const id of xpropRegistry.keys()) if (!usedProps.has(id)) xpropRegistry.delete(id);
+	return children;
+}
+// src/icons.ts
+var BRAND = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"192\" height=\"192\" viewBox=\"0 0 192 192\"><path fill=\"currentColor\" opacity=\"0.2\" d=\"M101 45h1v1H101zM99 48h1v1H99zM98 50h1v1H98zM106 53h1v1H106zM95 55h1v1H95zM94 57h1v1H94zM105 59h1v1H105zM90 64h1v1H90zM104 66h1v1H104zM104 67h1v1H104zM87 69h1v1H87zM86 71h1v1H86zM103 73h1v1H103zM83 76h1v1H83zM82 78h1v1H82zM102 79h1v1H102zM102 80h1v1H102zM102 84h20v1H102zM78 85h1v1H78zM77 87h1v1H77zM74 92h1v1H74zM121 92h1v1H121zM120 94h1v1H120zM71 97h1v1H71zM117 99h1v1H117zM116 101h1v1H116zM68 103h1v1H68zM70 107h20v1H70zM89 111h1v1H89zM89 112h1v1H89zM109 113h1v1H109zM108 115h1v1H108zM88 118h1v1H88zM105 120h1v1H105zM104 122h1v1H104zM87 124h1v1H87zM87 125h1v1H87zM99 131h1v1H99zM86 132h1v1H86zM96 136h1v1H96zM85 138h1v1H85zM93 141h1v1H93zM92 143h1v1H92zM90 146h1v1H90z\"/><path fill=\"currentColor\" opacity=\"0.37647\" d=\"M102 45h5v1H102zM106 51h1v1H106zM97 52h1v1H97zM106 52h1v1H106zM105 58h1v1H105zM93 59h1v1H93zM104 64h1v1H104zM104 65h1v1H104zM89 66h1v1H89zM103 72h1v1H103zM85 73h1v1H85zM84 75h1v1H84zM102 78h1v1H102zM81 80h1v1H81zM80 82h1v1H80zM123 85h1v1H123zM123 88h1v1H123zM122 90h1v1H122zM73 94h1v1H73zM72 96h1v1H72zM118 97h1v1H118zM69 101h1v1H69zM114 104h1v1H114zM113 106h1v1H113zM110 111h1v1H110zM89 113h1v1H89zM106 118h1v1H106zM88 119h1v1H88zM102 125h1v1H102zM87 126h1v1H87zM87 127h1v1H87zM101 127h1v1H101zM98 132h1v1H98zM86 133h1v1H86zM97 134h1v1H97zM85 139h1v1H85zM94 139h1v1H94zM85 140h1v1H85zM85 146h5v1H85z\"/><path fill=\"currentColor\" opacity=\"0.84706\" d=\"M101 46h1v1H101zM106 47h1v1H106zM98 51h1v1H98zM97 53h1v1H97zM104 61h1v1H104zM92 62h1v1H92zM89 67h1v1H89zM103 68h1v1H103zM88 69h1v1H88zM103 69h1v1H103zM86 72h1v1H86zM102 75h1v1H102zM81 81h1v1H81zM101 81h1v1H101zM80 83h1v1H80zM123 86h1v1H123zM77 88h1v1H77zM122 89h1v1H122zM76 90h1v1H76zM121 91h1v1H121zM118 96h1v1H118zM117 98h1v1H117zM115 101h1v1H115zM90 110h1v1H90zM110 110h1v1H110zM109 112h1v1H109zM89 116h1v1H89zM106 117h1v1H106zM105 119h1v1H105zM88 122h1v1H88zM88 123h1v1H88zM87 130h1v1H87zM94 138h1v1H94zM93 140h1v1H93zM85 144h1v1H85zM90 145h1v1H90z\"/><path fill=\"currentColor\" d=\"M102 46h4v1H102zM101 47h5v1H101zM101 48h5v1H101zM100 49h6v1H100zM100 50h6v1H100zM99 51h7v1H99zM98 52h8v1H98zM98 53h7v1H98zM97 54h8v1H97zM97 55h8v1H97zM96 56h9v1H96zM96 57h9v1H96zM95 58h10v1H95zM94 59h11v1H94zM94 60h11v1H94zM93 61h11v1H93zM93 62h11v1H93zM92 63h12v1H92zM91 64h13v1H91zM91 65h13v1H91zM91 66h12v1H91zM90 67h13v1H90zM89 68h14v1H89zM89 69h14v1H89zM88 70h15v1H88zM88 71h15v1H88zM87 72h16v1H87zM86 73h17v1H86zM86 74h17v1H86zM85 75h17v1H85zM85 76h17v1H85zM84 77h18v1H84zM84 78h18v1H84zM83 79h19v1H83zM82 80h19v1H82zM82 81h19v1H82zM81 82h20v1H81zM81 83h20v1H81zM80 84h21v1H80zM80 85h42v1H80zM79 86h44v1H79zM79 87h44v1H79zM78 88h45v1H78zM77 89h45v1H77zM77 90h45v1H77zM76 91h45v1H76zM76 92h44v1H76zM75 93h45v1H75zM75 94h44v1H75zM74 95h45v1H74zM73 96h45v1H73zM73 97h44v1H73zM72 98h45v1H72zM72 99h45v1H72zM71 100h45v1H71zM70 101h45v1H70zM70 102h45v1H70zM70 103h44v1H70zM69 104h45v1H69zM69 105h44v1H69zM70 106h43v1H70zM91 107h21v1H91zM91 108h20v1H91zM91 109h20v1H91zM91 110h19v1H91zM91 111h19v1H91zM90 112h19v1H90zM90 113h18v1H90zM90 114h18v1H90zM90 115h17v1H90zM90 116h17v1H90zM89 117h17v1H89zM89 118h17v1H89zM89 119h16v1H89zM89 120h15v1H89zM89 121h15v1H89zM89 122h14v1H89zM89 123h14v1H89zM89 124h13v1H89zM89 125h12v1H89zM88 126h13v1H88zM88 127h13v1H88zM88 128h12v1H88zM88 129h11v1H88zM88 130h11v1H88zM87 131h11v1H87zM87 132h11v1H87zM87 133h10v1H87zM87 134h9v1H87zM87 135h9v1H87zM87 136h8v1H87zM87 137h8v1H87zM87 138h7v1H87zM86 139h8v1H86zM86 140h7v1H86zM86 141h6v1H86zM86 142h6v1H86zM86 143h5v1H86zM86 144h5v1H86zM86 145h4v1H86z\"/><path fill=\"currentColor\" opacity=\"0.93725\" d=\"M106 46h1v1H106zM100 48h1v1H100zM99 50h1v1H99zM105 53h1v1H105zM105 54h1v1H105zM96 55h1v1H96zM105 55h1v1H105zM95 57h1v1H95zM93 60h1v1H93zM90 66h1v1H90zM103 66h1v1H103zM103 67h1v1H103zM87 71h1v1H87zM84 76h1v1H84zM83 78h1v1H83zM101 80h1v1H101zM79 85h1v1H79zM122 85h1v1H122zM78 87h1v1H78zM75 92h1v1H75zM120 92h1v1H120zM74 94h1v1H74zM119 94h1v1H119zM72 97h1v1H72zM117 97h1v1H117zM71 99h1v1H71zM69 103h1v1H69zM114 103h1v1H114zM68 105h1v1H68zM69 106h1v1H69zM111 108h1v1H111zM90 111h1v1H90zM108 113h1v1H108zM107 115h1v1H107zM104 120h1v1H104zM103 122h1v1H103zM88 124h1v1H88zM102 124h1v1H102zM88 125h1v1H88zM101 125h1v1H101zM99 129h1v1H99zM98 131h1v1H98zM96 134h1v1H96zM86 136h1v1H86zM95 136h1v1H95zM86 137h1v1H86zM86 138h1v1H86zM92 141h1v1H92zM91 143h1v1H91zM85 145h1v1H85z\"/><path fill=\"currentColor\" opacity=\"0.09412\" d=\"M107 46h1v1H107zM96 53h1v1H96zM106 54h1v1H106zM92 60h1v1H92zM91 62h1v1H91zM89 65h1v1H89zM104 68h1v1H104zM80 81h1v1H80zM102 81h1v1H102zM102 82h1v1H102zM79 83h1v1H79zM122 84h1v1H122zM123 89h1v1H123zM75 90h1v1H75zM118 98h1v1H118zM70 99h1v1H70zM68 102h1v1H68zM115 103h1v1H115zM69 107h1v1H69zM112 108h1v1H112zM89 109h1v1H89zM89 110h1v1H89zM111 110h1v1H111zM106 119h1v1H106zM87 123h1v1H87zM103 124h1v1H103zM102 126h1v1H102zM100 129h1v1H100zM85 137h1v1H85zM95 138h1v1H95zM84 145h1v1H84z\"/><path fill=\"currentColor\" opacity=\"0.55294\" d=\"M100 47h1v1H100zM106 50h1v1H106zM96 54h1v1H96zM105 57h1v1H105zM92 61h1v1H92zM91 63h1v1H91zM104 63h1v1H104zM88 68h1v1H88zM87 70h1v1H87zM103 71h1v1H103zM83 77h1v1H83zM102 77h1v1H102zM79 84h1v1H79zM76 89h1v1H76zM75 91h1v1H75zM120 93h1v1H120zM119 95h1v1H119zM71 98h1v1H71zM116 100h1v1H116zM115 102h1v1H115zM68 106h1v1H68zM111 109h1v1H111zM89 114h1v1H89zM107 116h1v1H107zM88 120h1v1H88zM104 121h1v1H104zM103 123h1v1H103zM87 128h1v1H87zM99 130h1v1H99zM86 134h1v1H86zM95 137h1v1H95zM85 141h1v1H85zM91 144h1v1H91z\"/><path fill=\"currentColor\" opacity=\"0.71765\" d=\"M106 48h1v1H106zM99 49h1v1H99zM106 49h1v1H106zM95 56h1v1H95zM105 56h1v1H105zM94 58h1v1H94zM104 62h1v1H104zM90 65h1v1H90zM103 70h1v1H103zM85 74h1v1H85zM102 76h1v1H102zM82 79h1v1H82zM101 82h1v1H101zM101 83h1v1H101zM101 84h1v1H101zM78 86h1v1H78zM123 87h1v1H123zM74 93h1v1H74zM73 95h1v1H73zM70 100h1v1H70zM69 102h1v1H69zM68 104h1v1H68zM113 105h1v1H113zM90 107h1v1H90zM112 107h1v1H112zM90 108h1v1H90zM90 109h1v1H90zM108 114h1v1H108zM89 115h1v1H89zM88 121h1v1H88zM101 126h1v1H101zM100 128h1v1H100zM87 129h1v1H87zM97 133h1v1H97zM86 135h1v1H86zM96 135h1v1H96zM85 142h1v1H85zM92 142h1v1H92zM85 143h1v1H85z\"/></svg>";
+var ICON = {
+	refresh: "ri:refresh-line",
+	external: "ri:arrow-right-up-line",
+	up: "ri:arrow-up-line",
+	down: "ri:arrow-down-line",
+	alert: "ri:error-warning-line",
+	source: "ri:links-line",
+	globe: "ri:global-line",
+	link: "ri:link",
+	check: "ri:check-line"
+};
+// src/views.ts
+var K = {
+	muted: "textMuted",
+	faint: "textMuted",
+	hover: "surfaceHover",
+	press: "surfacePressed",
+	up: "success",
+	down: "danger",
+	viewsBar: "accentSubtle",
+	accent: "accent",
+	text: "text"
+};
+var GUT = 16;
+var PANEL_W = 360;
+var TX = (text, props) => C("Text", props ?? {}, String(text));
+function IconEl(props) {
+	const size = props.size || 14;
+	return C("Icon", {
+		...props.name ? { name: props.name } : { svg: props.svg },
+		fontSize: size,
+		width: size,
+		height: size,
+		shrink: 0,
+		...props.color ? { textColor: props.color } : {},
+		label: props.label,
+		tooltip: props.tip
+	});
+}
+var skeleton = (w, hgt, extra) => C("Box", {
+	width: w,
+	height: hgt,
+	radius: 4,
+	background: K.hover,
+	...extra
+});
+function IconButton(props) {
+	const icon = props.busy ? C("Icon", {
+		name: props.name,
+		fontSize: 15,
+		width: 15,
+		height: 15,
+		shrink: 0,
+		textColor: K.muted,
+		label: props.label,
+		keyframes: {
+			duration: 900,
+			repeat: -1,
+			ease: "linear",
+			frames: [{
+				at: 0,
+				rotate: 0
+			}, {
+				at: 1,
+				rotate: 360
+			}]
+		}
+	}) : C(IconEl, {
+		name: props.name,
+		size: 15,
+		color: K.muted
+	});
+	return C("Column", {
+		width: 28,
+		height: 28,
+		center: true,
+		radius: 7,
+		label: props.label,
+		tooltip: props.tip || props.label,
+		cursor: "pointer",
+		hover: { background: K.hover },
+		pressed: { background: K.press },
+		onClick: props.onClick,
+		key: props.k
+	}, icon);
+}
+function Delta(props) {
+	const [fraction, ok] = change(props.cur, props.prev);
+	const base = {
+		gap: 1,
+		alignItems: "center",
+		fontSize: props.size || 11,
+		fontWeight: 500,
+		fontFeatures: "tnum"
+	};
+	if (!ok && props.cur === 0) return C("Row", {
+		...base,
+		textColor: K.faint
+	}, TX("—"));
+	if (!ok) return C("Row", {
+		...base,
+		textColor: K.faint
+	}, TX(tr("new"), { noWrap: true }));
+	if (Math.abs(fraction) < .005) return C("Row", {
+		...base,
+		textColor: K.muted
+	}, TX("0%"));
+	const good = fraction > 0 !== Boolean(props.worse);
+	return C("Row", {
+		...base,
+		textColor: good ? K.up : K.down,
+		label: fill(tr(fraction > 0 ? "up {p}" : "down {p}"), { p: percent(fraction) })
+	}, C(IconEl, {
+		name: fraction > 0 ? ICON.up : ICON.down,
+		size: 10
+	}), TX(percent(fraction), { noWrap: true }));
+}
+function rangeChanged(value) {
+	setRange(SPANS.findIndex((span) => span.label === value));
+}
+function Header() {
+	const url = dashboardURL();
+	return C("Column", { gap: 0 }, C("Row", {
+		padding: [
+			12,
+			12,
+			8,
+			GUT
+		],
+		gap: 4
+	}, C("Segmented", {
+		key: "range",
+		options: SPANS.map((span) => span.label),
+		value: SPANS[cfg.value.range].label,
+		label: tr("Range"),
+		onChange: rangeChanged
+	}), C("Spacer"), C(IconButton, {
+		k: "refresh",
+		name: ICON.refresh,
+		label: tr("Refresh"),
+		busy: loading.value > 0,
+		onClick: launchRefresh
+	}), url ? C(IconButton, {
+		k: "open",
+		name: ICON.external,
+		label: tr("Open in Sink"),
+		tip: url,
+		onClick: () => $metrix.openURL(url)
+	}) : null), C("Divider"));
+}
+function Problem(props) {
+	return C("Column", {
+		grow: 1,
+		center: true,
+		gap: 8,
+		padding: [24, 32]
+	}, C(IconEl, {
+		name: ICON.alert,
+		size: 22,
+		color: K.down
+	}), TX(props.title, {
+		fontSize: 14,
+		fontWeight: 600,
+		textAlign: "center"
+	}), TX(props.detail, {
+		fontSize: 12,
+		textColor: K.muted,
+		textAlign: "center",
+		lineHeight: 1.35
+	}), C("Row", { margin: [
+		6,
+		0,
+		0,
+		0
+	] }, C("Button", {
+		key: "retry",
+		onClick: launchRefresh
+	}, tr("Try again"))));
+}
+function metricCells(s) {
+	const { cur, prev } = s;
+	return [
+		{
+			label: tr("Visits"),
+			value: count(cur.visits),
+			cur: cur.visits,
+			prev: prev.visits
+		},
+		{
+			label: tr("Visitors"),
+			value: count(cur.visitors),
+			cur: cur.visitors,
+			prev: prev.visitors
+		},
+		{
+			label: tr("Referrers"),
+			value: count(cur.referers),
+			cur: cur.referers,
+			prev: prev.referers
+		}
+	];
+}
+var siteMetrics = computed(() => metricCells(site.value));
+function metricsGrid(s) {
+	const cells = siteMetrics.value;
+	return C("Grid", {
+		columns: 3,
+		fillWidth: true,
+		minWidth: 0,
+		gapX: 12,
+		gapY: 18
+	}, cells.map((cell) => C("Column", {
+		gap: 3,
+		minWidth: 0,
+		fillWidth: true,
+		key: cell.label
+	}, TX(cell.label, {
+		fontSize: 11,
+		textColor: K.muted,
+		singleLine: true,
+		minWidth: 0,
+		shrink: 1
+	}), !s.loaded ? [skeleton(48, 16, { margin: [2, 0] }), skeleton(28, 9)] : [TX(cell.value, {
+		fontSize: 17,
+		fontWeight: 600,
+		fontFeatures: "tnum",
+		singleLine: true,
+		minWidth: 0,
+		letterSpacing: -.2
+	}), C(Delta, {
+		cur: cell.cur,
+		prev: cell.prev
+	})])));
+}
+var legend = (color, label) => C("Row", {
+	gap: 5,
+	alignItems: "center"
+}, C("Box", {
+	width: 8,
+	height: 8,
+	radius: 2,
+	background: color
+}), TX(label, { noWrap: true }));
+function DetailChart(props) {
+	const s = props.s;
+	const bks = buckets.value;
+	if (bks.length === 0 || props.series.some((spec) => s[spec.key].length !== bks.length)) return C("Box", {
+		height: 172,
+		radius: 8,
+		background: K.hover
+	});
+	const many = props.series.length > 1;
+	return C("Column", { gap: 8 }, many ? C("Row", {
+		gap: 12,
+		fontSize: 11,
+		textColor: K.muted
+	}, ...props.series.slice().reverse().map((spec) => legend(spec.color, spec.name)), C("Spacer")) : null, C("Chart", {
+		type: "bar",
+		xKind: "time",
+		height: many ? 150 : 172,
+		fillWidth: true,
+		minWidth: 0,
+		hover: true,
+		label: tr(SPANS[cfg.value.range].hours ? props.hourly : props.daily),
+		series: props.series.map((spec) => ({
+			name: spec.name,
+			color: spec.color,
+			points: bks.map((bucket, index) => ({
+				x: bucket.getTime(),
+				y: s[spec.key][index]
+			}))
+		}))
+	}));
+}
+function Breakdown(props) {
+	const rows = props.rows;
+	return C("Column", {
+		gap: 4,
+		key: props.k
+	}, C("Row", {
+		gap: 6,
+		alignItems: "center",
+		fontSize: 12,
+		fontWeight: 500,
+		textColor: K.faint,
+		padding: [
+			0,
+			0,
+			2,
+			0
+		]
+	}, C(IconEl, {
+		name: props.icon,
+		size: 13
+	}), TX(props.title, { grow: 1 }), TX(props.unit)), rows === null ? [
+		0,
+		1,
+		2
+	].map((i) => C("Row", {
+		key: i,
+		height: 26,
+		alignItems: "center"
+	}, skeleton(160 - i * 36, 10))) : rows.length === 0 ? TX("—", {
+		fontSize: 12,
+		textColor: K.faint,
+		padding: [4, 8]
+	}) : rows.map((row, i) => {
+		const topY = Math.max(Number(rows[0].y) || 0, 1);
+		const share = Math.max(0, Math.min(100, (Number(row.y) || 0) / topY * 100));
+		return C("Box", {
+			key: i,
+			height: 26
+		}, C("Box", {
+			absolute: true,
+			top: 0,
+			bottom: 0,
+			left: 0,
+			widthPercent: share,
+			radius: 5,
+			background: K.accent,
+			opacity: .1
+		}), C("Row", {
+			fill: true,
+			padding: [0, 8],
+			gap: 8,
+			alignItems: "center",
+			fontSize: 12
+		}, TX(String(row.x || tr("Unknown")), {
+			singleLine: true,
+			minWidth: 0,
+			grow: 1,
+			shrink: 1,
+			tooltip: String(row.x)
+		}), TX(count(row.y), {
+			fontFeatures: "tnum",
+			textColor: K.muted,
+			noWrap: true
+		})));
+	}));
+}
+function LinkComposer() {
+	const st = linkState.value;
+	const busy = st.phase === "busy";
+	const copied = st.phase === "copied";
+	const hasResult = Boolean(st.result);
+	return C("Column", {
+		gap: 6,
+		padding: [
+			12,
+			GUT,
+			0,
+			GUT
+		],
+		shrink: 0
+	}, C("Row", {
+		gap: 8,
+		alignItems: "center"
+	}, C("TextInput", {
+		key: "shorten-url",
+		label: tr("URL to shorten"),
+		placeholder: tr("Paste a URL"),
+		value: linkDraft.value,
+		grow: 1,
+		minWidth: 0,
+		disabled: busy,
+		onChange: editLink,
+		onSubmit: () => {
+			shortenLink();
+		}
+	}), C("PrimaryButton", {
+		key: "shorten-button",
+		width: 30,
+		height: 30,
+		padding: 0,
+		radius: 7,
+		center: true,
+		shrink: 0,
+		disabled: busy,
+		label: hasResult ? tr("Copy short link") : tr("Shorten URL"),
+		tooltip: copied ? tr("Copied") : hasResult ? tr("Copy short link") : tr("Shorten and copy"),
+		onClick: () => {
+			shortenLink();
+		}
+	}, C("Icon", {
+		name: busy ? ICON.refresh : copied ? ICON.check : ICON.link,
+		width: 16,
+		height: 16,
+		fontSize: 16,
+		...busy ? { keyframes: {
+			duration: 900,
+			repeat: -1,
+			ease: "linear",
+			frames: [{
+				at: 0,
+				rotate: 0
+			}, {
+				at: 1,
+				rotate: 360
+			}]
+		} } : {}
+	}))), st.error ? TX(st.error, {
+		fontSize: 11,
+		textColor: K.down,
+		wrap: true
+	}) : null);
+}
+function SitePage() {
+	const s = site.value;
+	if (s.loaded && s.err && !s.statsAvailable && !s.seriesAvailable) return [
+		C(Header),
+		C(LinkComposer),
+		C(Problem, {
+			title: tr("Couldn't load stats"),
+			detail: s.err
+		})
+	];
+	return [
+		C(Header),
+		C(LinkComposer),
+		C("Scroll", {
+			key: "detail",
+			grow: 1,
+			minHeight: 0,
+			fillWidth: true,
+			padding: [
+				14,
+				GUT,
+				GUT,
+				GUT
+			],
+			gap: 18
+		}, C("Row", {
+			gap: 8,
+			alignItems: "center"
+		}, TX(sessionBase().replace(/^https?:\/\//, ""), {
+			fontSize: 17,
+			fontWeight: 650,
+			singleLine: true,
+			minWidth: 0,
+			shrink: 1
+		})), s.err ? C("Row", {
+			gap: 6,
+			alignItems: "center",
+			fontSize: 12,
+			textColor: K.muted
+		}, C(IconEl, {
+			name: ICON.alert,
+			size: 14,
+			color: K.down
+		}), TX(s.err, {
+			grow: 1,
+			shrink: 1,
+			minWidth: 0
+		})) : null, !s.loaded || s.statsAvailable ? metricsGrid(s) : null, !s.loaded || s.seriesAvailable ? C(DetailChart, {
+			s,
+			hourly: "Visitors and visits by hour",
+			daily: "Visitors and visits by day",
+			series: [{
+				name: tr("Visits"),
+				key: "visits",
+				color: K.viewsBar
+			}, {
+				name: tr("Visitors"),
+				key: "visitors",
+				color: K.accent
+			}]
+		}) : null, C(Breakdown, {
+			k: "links",
+			title: tr("Links"),
+			unit: tr("Visits"),
+			icon: ICON.link,
+			rows: s.links
+		}), C(Breakdown, {
+			k: "referrers",
+			title: tr("Referrers"),
+			unit: tr("Visits"),
+			icon: ICON.source,
+			rows: s.referrers
+		}), C(Breakdown, {
+			k: "countries",
+			title: tr("Countries"),
+			unit: tr("Visits"),
+			icon: ICON.globe,
+			rows: s.countries
+		}))
+	];
+}
+function Mark(props) {
+	return C("Column", {
+		width: 44,
+		height: 44,
+		center: true,
+		shrink: 0,
+		alignSelf: "start",
+		...props
+	}, C(IconEl, {
+		svg: BRAND,
+		size: 44,
+		color: "text"
+	}));
+}
+function ConnectPage() {
+	return C("Column", {
+		grow: 1,
+		minHeight: 0,
+		gap: 4,
+		padding: [
+			28,
+			GUT,
+			GUT,
+			GUT
+		]
+	}, C(Mark, { margin: [
+		0,
+		0,
+		12,
+		0
+	] }), TX(tr("Connect to Sink"), {
+		fontSize: 17,
+		fontWeight: 650
+	}), TX(tr("Add the instance URL and its site token in this dashboard's inputs."), {
+		fontSize: 12,
+		textColor: K.muted,
+		lineHeight: 1.4
+	}));
+}
+function App() {
+	return configured() ? C(SitePage) : C(ConnectPage);
+}
+function panelTree() {
+	const children = renderRootChildren(h(App, null));
+	if (children.length === 0) children.push({
+		type: "Text",
+		props: { padding: 16 },
+		children: [tr("Loading Sink…")]
+	});
+	return {
+		type: "Column",
+		props: {
+			fontSize: 13,
+			textColor: K.text,
+			preferredWidth: PANEL_W,
+			fill: true,
+			minWidth: 0,
+			minHeight: 0,
+			safeArea: true,
+			gap: 0,
+			shortcuts: {
+				"CmdOrCtrl+R": () => {
+					if (configured()) launchRefresh();
+				},
+				"CmdOrCtrl+1": () => {
+					if (configured()) setRange(0);
+				},
+				"CmdOrCtrl+2": () => {
+					if (configured()) setRange(1);
+				},
+				"CmdOrCtrl+3": () => {
+					if (configured()) setRange(2);
+				},
+				"CmdOrCtrl+4": () => {
+					if (configured()) setRange(3);
+				}
+			}
+		},
+		children
+	};
+}
+function widgetNode(type, props = {}, ...children) {
+	const flat = [];
+	const push = (items) => {
+		for (const item of items) if (Array.isArray(item)) push(item);
+		else if (item !== null && item !== void 0 && item !== false) flat.push(item);
+	};
+	push(children);
+	return {
+		type,
+		props,
+		children: flat
+	};
+}
+var widgetText = (text, props = {}) => widgetNode("Text", {
+	fontSize: 12,
+	...props
+}, String(text));
+function widgetDelta(metric) {
+	const [fraction, comparable] = change(metric.cur, metric.prev);
+	if (!comparable) return widgetText(metric.cur === 0 ? "—" : tr("new"), {
+		fontSize: 11,
+		color: "secondary"
+	});
+	if (Math.abs(fraction) < .005) return widgetText("0%", {
+		fontSize: 11,
+		color: "secondary"
+	});
+	const good = fraction > 0 !== Boolean(metric.worse);
+	return widgetText(`${fraction > 0 ? "↑ " : "↓ "}${percent(Math.abs(fraction))}`, {
+		fontSize: 11,
+		fontWeight: 500,
+		color: good ? "success" : "error"
+	});
+}
+var widgetPrimary = (metric, label, size) => widgetNode("Column", { gap: 2 }, widgetText(metric.value, {
+	fontSize: size,
+	fontWeight: 700,
+	maxLines: 1
+}), widgetNode("Row", {
+	gap: 6,
+	alignItems: "center"
+}, widgetText(label, {
+	fontSize: 11,
+	color: "secondary",
+	maxLines: 1
+}), widgetDelta(metric)));
+var widgetMetric = (metric) => widgetNode("Column", { gap: 2 }, widgetText(metric.label, {
+	fontSize: 11,
+	color: "secondary",
+	maxLines: 1
+}), widgetNode("Row", {
+	gap: 5,
+	alignItems: "center"
+}, widgetText(metric.value, {
+	fontSize: 15,
+	fontWeight: 600,
+	maxLines: 1
+}), widgetDelta(metric)));
+function widgetTrend(values, type, height) {
+	if (!values || values.length < 2) return null;
+	const step = Math.ceil(values.length / 60);
+	const points = [];
+	for (let i = 0; i < values.length; i += step) points.push(values.slice(i, i + step).reduce((a, b) => a + (b || 0), 0));
+	return widgetNode("Chart", {
+		type,
+		...height ? { height } : {},
+		series: [{
+			color: Math.max(...points) > 0 ? "accent" : "secondary",
+			points
+		}]
+	});
+}
+var widgetRanks = (title, unit, rows) => widgetNode("Column", { gap: 7 }, widgetNode("Row", { gap: 6 }, widgetText(title, {
+	fontSize: 11,
+	fontWeight: 600,
+	color: "secondary"
+}), widgetNode("Spacer"), widgetText(unit, {
+	fontSize: 11,
+	color: "secondary"
+})), rows.slice(0, 3).map((row) => widgetNode("Row", { gap: 8 }, widgetText(row.x || "/", { maxLines: 1 }), widgetNode("Spacer"), widgetText(count(row.y), { fontWeight: 600 }))));
+function widgetData() {
+	const s = site.value;
+	const base = sessionBase();
+	return {
+		title: base ? base.replace(/^https?:\/\//, "") : "Sink",
+		ready: configured() && s.statsAvailable,
+		message: !configured() ? tr("Open Sink to configure your account.") : s.err || tr("Loading statistics…"),
+		metrics: siteMetrics.value,
+		values: s.visits,
+		chart: "bar",
+		ranks: s.links,
+		rankTitle: tr("Top links"),
+		rankUnit: tr("Visits")
+	};
+}
+function widgetSummary(family, d) {
+	const windows = $metrix.platform === "windows";
+	const heading = widgetNode("Row", {
+		gap: 6,
+		alignItems: "center"
+	}, widgetNode("Icon", {
+		svg: BRAND,
+		size: windows ? 14 : 22
+	}), widgetText(d.title, {
+		fontSize: 13,
+		fontWeight: 600,
+		maxLines: 1
+	}), widgetNode("Spacer"), widgetText(SPANS[cfg.value.range].label, {
+		fontSize: 11,
+		fontWeight: 600,
+		color: "secondary"
+	}));
+	if (!d.ready) return widgetNode("Column", { gap: 0 }, heading, widgetNode("Spacer"), widgetText(d.message, {
+		color: "secondary",
+		textAlign: "center"
+	}), widgetNode("Spacer"));
+	const [first, ...rest] = d.metrics;
+	const label = d.label || first.label;
+	const metrics = (list, cell) => widgetNode("Grid", {
+		columns: windows ? Math.max(1, Math.min(3, list.length)) : 3,
+		gap: 12
+	}, list.map(cell));
+	if (windows && family === "small") return widgetNode("Column", { gap: 8 }, heading, widgetNode("Row", {
+		gap: 12,
+		alignItems: "center"
+	}, widgetNode("Column", {
+		gap: 3,
+		width: 112
+	}, widgetPrimary(first, label, 28)), widgetTrend(d.values, d.chart)));
+	if (family === "small") return widgetNode("Column", { gap: 8 }, heading, widgetNode("Column", { gap: 3 }, widgetPrimary(first, label, 30)), widgetTrend(d.values, d.chart));
+	if (family === "medium" && !windows) return widgetNode("Column", { gap: 10 }, heading, widgetNode("Row", {
+		gap: 16,
+		alignItems: "end"
+	}, widgetNode("Column", {
+		gap: 3,
+		width: 124
+	}, widgetPrimary(first, label, 30)), widgetTrend(d.values, d.chart)), metrics(rest.slice(0, 3), (m) => widgetNode("Column", { gap: 1 }, widgetText(m.value, {
+		fontSize: 13,
+		fontWeight: 600,
+		maxLines: 1
+	}), widgetText(m.label, {
+		fontSize: 11,
+		color: "secondary",
+		maxLines: 1
+	}))));
+	return widgetNode("Column", { gap: 12 }, heading, widgetNode("Row", {
+		gap: 8,
+		alignItems: "end"
+	}, widgetPrimary(first, label, 34)), widgetTrend(d.values, d.chart), metrics(rest.slice(0, family === "medium" ? 3 : 6), widgetMetric), family === "large" && d.ranks && d.ranks.length > 1 ? widgetNode("Column", { gap: 10 }, widgetNode("Divider"), widgetRanks(d.rankTitle, d.rankUnit, d.ranks)) : null);
+}
+function trayTree() {
+	const day = site.value.day;
+	const on = configured() && day !== null;
+	return {
+		icon: `data:image/svg+xml,${encodeURIComponent(BRAND)}`,
+		iconTemplate: true,
+		title: on ? count(day) : "",
+		tooltip: on ? fill(tr(day === 1 ? "{n} visit in 24 hours" : "{n} visits in 24 hours"), { n: count(day) }) : "Sink",
+		error: site.value.err,
+		menu: [{
+			label: tr("Open Sink"),
+			onClick: () => $metrix.togglePanel()
+		}, {
+			label: tr("Refresh"),
+			onClick: launchRefresh
+		}]
+	};
+}
+// src/index.ts
+async function scheduled(env) {
+	initEndpoints(env);
+	if (!env.reason || env.reason === "initial") await refresh();
+	else launchRefresh();
+}
+function render(env) {
+	initEndpoints(env);
+	const data = widgetData();
+	return {
+		tray: trayTree(),
+		panel: panelTree(),
+		widget: {
+			small: widgetSummary("small", data),
+			medium: widgetSummary("medium", data),
+			large: widgetSummary("large", data)
+		}
+	};
+}
+async function event(name, payload) {
+	if (name !== "lifecycle") return;
+	if (payload?.type === "start") {
+		await initLocale();
+		return;
+	}
+	if (payload?.type === "collapse") bumpClipboardEpoch();
+	if (payload?.type === "expand") {
+		prefillLink();
+		if (configured() && stale() && loading.value === 0) launchRefresh();
+	}
+}
+var src_default = {
+	scheduled,
+	render,
+	event
+};
+export { src_default as default, event, render, scheduled };
+
+]]></script>
+</bar>
