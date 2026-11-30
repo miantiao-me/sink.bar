@@ -4,9 +4,9 @@
 
 在 [Metrix.Bar](https://metrix.bar/) 菜单栏与桌面小组件中随时查看 [Sink](https://github.com/miantiao-me/Sink) 或 [Slite](https://github.com/miantiao-me/Slite) 短链的访问与流量数据，并一键缩短剪贴板中的链接。
 
-|                             浅色外观                              |                             深色外观                             |
-| :---------------------------------------------------------------: | :--------------------------------------------------------------: |
-| <img alt="Sink 看板浅色外观" src="docs/overview-zh-light.webp" /> | <img alt="Sink 看板深色外观" src="docs/overview-zh-dark.webp" /> |
+|                                                                                                                         看板                                                                                                                         |                                                                                                                        大号小组件                                                                                                                        |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/overview-zh-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="docs/overview-zh-light.webp" /><img alt="Sink 看板" src="docs/overview-zh-light.webp" /></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/widget-zh-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="docs/widget-zh-light.webp" /><img alt="Sink 大号桌面小组件" src="docs/widget-zh-light.webp" /></picture> |
 
 ## 可以帮你做什么
 

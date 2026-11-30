@@ -4,9 +4,9 @@ English | [简体中文](README.zh-CN.md)
 
 Track short-link visits, visitors, and top referrers from your [Sink](https://github.com/miantiao-me/Sink) or [Slite](https://github.com/miantiao-me/Slite) deployment, and shorten clipboard URLs in one click from [Metrix.Bar](https://metrix.bar/).
 
-|                                  Light                                  |                                 Dark                                  |
-| :---------------------------------------------------------------------: | :-------------------------------------------------------------------: |
-| <img alt="Sink dashboard light theme" src="docs/overview-light.webp" /> | <img alt="Sink dashboard dark theme" src="docs/overview-dark.webp" /> |
+|                                                                                                                    Panel                                                                                                                     |                                                                                                                    Widget (Large)                                                                                                                     |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="docs/overview-light.webp" /><img alt="Sink panel" src="docs/overview-light.webp" /></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/widget-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="docs/widget-light.webp" /><img alt="Sink large desktop widget" src="docs/widget-light.webp" /></picture> |
 
 ## What You Can Do
 
