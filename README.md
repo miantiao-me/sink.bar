@@ -31,20 +31,9 @@ Track short-link visits, visitors, and top referrers from your [Sink](https://gi
 
 ## Privacy & Permissions
 
-- **Token stays local**: Your site token is kept in your OS Keychain, sent only to your configured Instance URL, and redacted from server error messages.
-- **Network access**: Connects only to your configured `Instance URL` and `https://esm.sh` (for cached runtime libraries).
+- **Token stays local**: Your site token is kept in your OS Keychain, sent only to your configured **Instance URL**, and redacted from server error messages.
+- **Network access**: Connects only to your configured **Instance URL**.
 - **Clipboard**: Reads the clipboard on panel expand to prefill HTTP(S) URLs and writes shortened links back when you click the button.
-
-## Development
-
-```sh
-pnpm install
-pnpm check
-pnpm test
-pnpm build
-```
-
-The build writes the importable bundle to `dist/sink.bar`.
 
 ## License
 
