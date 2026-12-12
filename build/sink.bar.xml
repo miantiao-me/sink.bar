@@ -10,7 +10,8 @@
      id="sink"
      title="Sink"
      refresh="10m"
-     material="solid">
+     open-mode="flyout" window-style="standard"
+     material="glass">
 
   <locale lang="zh-Hans" description="跟踪 Sink 短链接的访问与流量数据。" />
   <locale lang="zh-Hant" description="追蹤 Sink 短連結的造訪與流量資料。" />
@@ -80,7 +81,7 @@
     <locale lang="ko"><![CDATA[Sink 또는 Slite 배포에 설정된 NUXT_SITE_TOKEN이 필요합니다. "인스턴스 URL"에 배포 오리진을 입력하고 "사이트 토큰"에 사이트 토큰을 붙여넣으세요.]]></locale>
   </docs>
 
-  <script apis="app localStorage shell clipboard shortcut share notification"><![CDATA[
+  <script apis="app match-media localStorage shell clipboard shortcut share notification"><![CDATA[
 __WORKER__
 ]]></script>
 </bar>

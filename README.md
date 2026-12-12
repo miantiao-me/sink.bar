@@ -10,6 +10,8 @@ Track short-link visits, visitors, and top referrers from your [Sink](https://gi
 
 ## What You Can Do
 
+Drag the completed link into another app or use the copy icon to put it on the clipboard.
+
 - **Keep 24-hour visits in your menu bar**: See your last 24 hours of short-link visits at a glance, with quick menu actions to open the panel or refresh.
 - **Shorten and copy URLs without leaving your work**: Copy a long URL, open the panel, and it prefills automatically — click once or press Enter to shorten and copy it back. URLs already on your Sink host are copied directly without creating duplicates.
 - **Inspect traffic trends and top links**: Switch across `24H`, `7D`, `30D`, and `90D` (`Cmd/Ctrl+1`–`4`), compare visits, visitors, and referrers against the previous period, and browse top links, referrers, and countries.

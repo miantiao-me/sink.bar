@@ -1,3 +1,4 @@
+import { count, percent } from "../src/format.ts";
 import assert from "node:assert/strict";
 import { beforeEach, test, vi } from "vite-plus/test";
 import type { TreeNode } from "../src/bridge.ts";
@@ -100,7 +101,7 @@ test("renders connect state and follows app.locale", async () => {
 });
 
 test("loads analytics, renders Iconify panel icons, and builds widgets", async () => {
-  setupHost({ secret: "sink-secret-token" });
+  const host = setupHost({ secret: "sink-secret-token" });
   const nowHour = new Date().toISOString().slice(0, 13).replace("T", " ");
   vi.stubGlobal(
     "fetch",
@@ -147,11 +148,42 @@ test("loads analytics, renders Iconify panel icons, and builds widgets", async (
   assert.match(collectText(view.widget.small), /6,218/);
   assert.match(collectText(view.widget.large), /Top links/);
 
+  const analytics = findNode(view.panel, (n) => n.props.label === "View analytics")!;
+  (analytics.props.onClick as () => void)();
+  const detail = render(env).panel;
+  assert.match(collectText(detail), /github\.com/);
+  assert.match(collectText(detail), /United States/);
   const refreshIcon = findNode(
     view.panel,
     (n) => n.type === "Icon" && n.props.name === "ri:refresh-line",
   );
   assert.ok(refreshIcon, "expected Iconify refresh icon in panel");
+  (findNode(detail, (n) => n.props.label === "Back")!.props.onClick as () => void)();
+  const field = () => findNode(render(env).panel, (n) => n.key === "shorten-url")!.props;
+  const navigate = async (key: "Down" | "Up") => {
+    (field().shortcuts as Record<string, () => void>)[key]();
+    await Promise.resolve();
+  };
+  const selected = () =>
+    findNode(render(env).panel, (n) => n.props.current === "item")!.props.label;
+  assert.equal(selected(), "sink.cool/docs");
+  await navigate("Down");
+  assert.equal(selected(), "sink.cool/blog");
+  await navigate("Down");
+  assert.equal(selected(), "sink.cool/docs");
+  await navigate("Up");
+  assert.equal(host.getClipboardWrites(), 0);
+  const requests = vi.mocked(fetch).mock.calls.length;
+  (field().onSubmit as () => void)();
+  await vi.waitFor(() => assert.equal(host.getClipboard(), "https://sink.cool/blog"));
+  assert.equal(vi.mocked(fetch).mock.calls.length, requests);
+  await vi.waitFor(() => assert.match(collectText(render(env).panel), /Copied/));
+  const result = render(env).panel;
+  assert.match(collectText(result), /Copied[\s\S]*↑ ↓[\s\S]*↵/);
+  assert.equal(view.panel.props.preferredHeight, result.props.preferredHeight);
+  (findNode(result, (n) => n.props.label === "sink.cool/docs")!.props.onClick as () => void)();
+  await vi.waitFor(() => assert.equal(host.getClipboard(), "https://sink.cool/docs"));
+  assert.equal(vi.mocked(fetch).mock.calls.length, requests);
 });
 
 test("redacts site token from server error messages", async () => {
@@ -208,7 +240,7 @@ test("shortens URLs, skips duplicate service links, and retries copy on clipboar
   await event("lifecycle", { type: "expand" });
   await Promise.resolve();
   let view = render(env);
-  let input = findNode(view.panel, (n) => n.type === "TextInput");
+  let input = findNode(view.panel, (n) => n.key === "shorten-url");
   assert.equal(input?.props.value, "https://clipboard.example/article");
 
   // Shorten with clipboard write failure, then retry copy without a second POST.
@@ -235,12 +267,12 @@ test("shortens URLs, skips duplicate service links, and retries copy on clipboar
 
   // Existing Sink short link copies directly without POST.
   view = render(env);
-  input = findNode(view.panel, (n) => n.type === "TextInput");
+  input = findNode(view.panel, (n) => n.key === "shorten-url");
   assert.ok(input && typeof input.props.onChange === "function");
   (input.props.onChange as (v: string) => void)("https://sink.cool/existing");
   await Promise.resolve();
   view = render(env);
-  btn = findNode(view.panel, (n) => n.props.label === "Shorten URL");
+  btn = findNode(view.panel, (n) => n.props.label === "Copy short link");
   assert.ok(btn && typeof btn.props.onClick === "function");
   (btn.props.onClick as () => void)();
   await vi.waitFor(() => {
@@ -250,7 +282,7 @@ test("shortens URLs, skips duplicate service links, and retries copy on clipboar
 
   // Management path `/dashboard` is shortened normally.
   view = render(env);
-  input = findNode(view.panel, (n) => n.type === "TextInput");
+  input = findNode(view.panel, (n) => n.key === "shorten-url");
   assert.ok(input && typeof input.props.onChange === "function");
   (input.props.onChange as (v: string) => void)("https://sink.cool/dashboard");
   await Promise.resolve();
@@ -302,4 +334,44 @@ test("retries a conflicted global shortcut and unregisters only a successful bin
   assert.equal(unregisterShortcut.mock.calls.length, 0);
   render({ inputs: { shortenShortcut: "" } });
   assert.deepEqual(unregisterShortcut.mock.calls, [["Alt+Shift+K"]]);
+});
+
+test("keeps extreme counts and changes readable in compact views", () => {
+  assert.equal(count(0), "0");
+  assert.equal(count(1_200_000_000_000), "1.2T");
+  assert.equal(percent(100_000), "10M%");
+  assert.equal(percent(0.00001), "<0.1%");
+  assert.equal(count(Infinity), "—");
+  assert.equal(percent(NaN), "—");
+});
+
+test("opens settings from setup and recovers from an analytics failure with retry", async () => {
+  const open = vi.fn();
+  Object.assign($metrix, {
+    caniuse: async (name: string) => name === "settings.open",
+    settings: { open },
+  });
+  await event("lifecycle", { type: "start" });
+  const env = { inputs: { baseURL: "https://sink.cool" } };
+  const control = (key: string) => findNode(render(env).panel, (node) => node.key === key);
+  (control("connect-open-settings")!.props.onClick as () => void)();
+  assert.deepEqual(open.mock.calls, [[{ section: "inputs" }]]);
+
+  Object.assign($metrix, { secret: () => "fixture-key" });
+  vi.stubGlobal("fetch", async () => new Response("{}", { status: 401 }));
+  await scheduled(env);
+  assert.equal(control("shorten-button")!.props.disabled, true);
+  (control("open-settings")!.props.onClick as () => void)();
+  assert.equal(open.mock.calls.length, 2);
+  vi.stubGlobal("fetch", async (input: string | URL) => {
+    const url = new URL(String(input));
+    return Response.json({
+      data: url.pathname.endsWith("/counters") ? [{ visits: 12, visitors: 8, referers: 3 }] : [],
+    });
+  });
+  (control("retry")!.props.onClick as () => void)();
+  await Promise.resolve();
+  assert.equal(control("retry")!.props.disabled, true);
+  await vi.waitFor(() => assert.equal(control("retry"), null));
+  assert.equal(render(env).tray.title, "12");
 });

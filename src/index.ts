@@ -10,6 +10,7 @@ import {
   loading,
   prefillLink,
   refresh,
+  resetPanel,
   shortenExternalURL,
   stale,
 } from "./state.ts";
@@ -47,6 +48,7 @@ export async function event(name: string, payload?: MetrixEventPayload): Promise
     }
     if (payload?.type === "collapse") bumpClipboardEpoch();
     if (payload?.type === "expand") {
+      resetPanel();
       void prefillLink();
       if (configured() && stale() && loading.value === 0) launchRefresh();
     }

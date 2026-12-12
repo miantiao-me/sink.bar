@@ -4,6 +4,11 @@ export type Locale = "en" | "zh-Hans" | "zh-Hant" | "ja" | "ko";
 
 const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
   "zh-Hans": {
+    Select: "选择",
+    "View analytics": "详细统计",
+    "No links yet": "暂无链接",
+    Back: "返回",
+    Dismiss: "关闭",
     "Add the instance URL and its site token in this dashboard's inputs.":
       "请在此看板的输入项中填写实例 URL 和站点令牌。",
     "Connect to Sink": "连接 Sink",
@@ -59,6 +64,11 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "{n} visits in 24 hours": "24 小时内 {n} 次访问",
   },
   "zh-Hant": {
+    Select: "選擇",
+    "View analytics": "詳細統計",
+    "No links yet": "暫無連結",
+    Back: "返回",
+    Dismiss: "關閉",
     "Add the instance URL and its site token in this dashboard's inputs.":
       "請在此看板的輸入項中填寫實例 URL 和網站權杖。",
     "Connect to Sink": "連接 Sink",
@@ -114,6 +124,11 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "{n} visits in 24 hours": "24 小時內 {n} 次造訪",
   },
   ja: {
+    Select: "選択",
+    "View analytics": "統計の詳細",
+    "No links yet": "リンクはありません",
+    Back: "戻る",
+    Dismiss: "閉じる",
     "Add the instance URL and its site token in this dashboard's inputs.":
       "このダッシュボードの入力項目にインスタンスの URL とサイトトークンを追加してください。",
     "Connect to Sink": "Sink に接続",
@@ -172,6 +187,11 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "{n} visits in 24 hours": "24 時間で {n} 回の訪問",
   },
   ko: {
+    Select: "선택",
+    "View analytics": "상세 통계",
+    "No links yet": "링크 없음",
+    Back: "뒤로",
+    Dismiss: "닫기",
     "Add the instance URL and its site token in this dashboard's inputs.":
       "이 대시보드의 입력 항목에 인스턴스 URL과 사이트 토큰을 추가하세요.",
     "Connect to Sink": "Sink 연결",

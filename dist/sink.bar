@@ -10,7 +10,8 @@
      id="sink"
      title="Sink"
      refresh="10m"
-     material="solid">
+     open-mode="flyout" window-style="standard"
+     material="glass">
 
   <locale lang="zh-Hans" description="跟踪 Sink 短链接的访问与流量数据。" />
   <locale lang="zh-Hant" description="追蹤 Sink 短連結的造訪與流量資料。" />
@@ -80,13 +81,18 @@
     <locale lang="ko"><![CDATA[Sink 또는 Slite 배포에 설정된 NUXT_SITE_TOKEN이 필요합니다. "인스턴스 URL"에 배포 오리진을 입력하고 "사이트 토큰"에 사이트 토큰을 붙여넣으세요.]]></locale>
   </docs>
 
-  <script apis="app localStorage shell clipboard shortcut share notification"><![CDATA[
+  <script apis="app match-media localStorage shell clipboard shortcut share notification"><![CDATA[
 import { batch, computed, signal } from "https://esm.sh/@preact/signals@2.11.3?deps=preact@11.0.1,@preact/signals-core@1.14.4";
 import { h, options, render as render$1 } from "https://esm.sh/preact@11.0.1";
 import undom from "https://esm.sh/undom@0.4.0";
 // src/i18n.ts
 var STRINGS = {
 	"zh-Hans": {
+		Select: "选择",
+		"View analytics": "详细统计",
+		"No links yet": "暂无链接",
+		Back: "返回",
+		Dismiss: "关闭",
 		"Add the instance URL and its site token in this dashboard's inputs.": "请在此看板的输入项中填写实例 URL 和站点令牌。",
 		"Connect to Sink": "连接 Sink",
 		Copied: "已复制",
@@ -140,6 +146,11 @@ var STRINGS = {
 		"{n} visits in 24 hours": "24 小时内 {n} 次访问"
 	},
 	"zh-Hant": {
+		Select: "選擇",
+		"View analytics": "詳細統計",
+		"No links yet": "暫無連結",
+		Back: "返回",
+		Dismiss: "關閉",
 		"Add the instance URL and its site token in this dashboard's inputs.": "請在此看板的輸入項中填寫實例 URL 和網站權杖。",
 		"Connect to Sink": "連接 Sink",
 		Copied: "已拷貝",
@@ -193,6 +204,11 @@ var STRINGS = {
 		"{n} visits in 24 hours": "24 小時內 {n} 次造訪"
 	},
 	ja: {
+		Select: "選択",
+		"View analytics": "統計の詳細",
+		"No links yet": "リンクはありません",
+		Back: "戻る",
+		Dismiss: "閉じる",
 		"Add the instance URL and its site token in this dashboard's inputs.": "このダッシュボードの入力項目にインスタンスの URL とサイトトークンを追加してください。",
 		"Connect to Sink": "Sink に接続",
 		Copied: "コピーしました",
@@ -246,6 +262,11 @@ var STRINGS = {
 		"{n} visits in 24 hours": "24 時間で {n} 回の訪問"
 	},
 	ko: {
+		Select: "선택",
+		"View analytics": "상세 통계",
+		"No links yet": "링크 없음",
+		Back: "뒤로",
+		Dismiss: "닫기",
 		"Add the instance URL and its site token in this dashboard's inputs.": "이 대시보드의 입력 항목에 인스턴스 URL과 사이트 토큰을 추가하세요.",
 		"Connect to Sink": "Sink 연결",
 		Copied: "복사됨",
@@ -360,7 +381,8 @@ var SPANS = [
 	}
 ];
 function count(value) {
-	const v = Math.round(Number(value) || 0);
+	const v = Math.round(Number(value));
+	if (!Number.isFinite(v)) return "—";
 	const a = Math.abs(v);
 	const short = (x) => {
 		if (Math.abs(x) >= 100) return String(Math.floor(x));
@@ -369,10 +391,14 @@ function count(value) {
 	if (a < 1e4) return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 	if (a < 1e6) return `${short(v / 1e3)}k`;
 	if (a < 1e9) return `${short(v / 1e6)}M`;
-	return `${short(v / 1e9)}B`;
+	if (a < 0xe8d4a51000) return `${short(v / 1e9)}B`;
+	if (a < 0x38d7ea4c68000) return `${short(v / 0xe8d4a51000)}T`;
+	return v.toExponential(1);
 }
 function percent(fraction) {
 	const p = Math.abs(fraction * 100);
+	if (!Number.isFinite(p)) return "—";
+	if (p >= 1e4) return `${count(p)}%`;
 	if (p >= 10 || p === 0) return `${Math.round(p)}%`;
 	if (p >= .1) {
 		const s = p.toFixed(1);
@@ -654,13 +680,36 @@ function extractURL(raw) {
 	return match ? validURL(match[0]) : "";
 }
 function isServiceLink(url) {
+	if (!validURL(session.base)) return false;
 	const parsed = new URL(url);
 	return parsed.host === new URL(session.base).host && parsed.pathname !== "/" && !["/dashboard", "/api"].some((path) => parsed.pathname === path || parsed.pathname.startsWith(`${path}/`));
+}
+var selectedLink = signal("");
+var showDetails = signal(false);
+function resetPanel() {
+	selectedLink.value = "";
+	showDetails.value = false;
+}
+function draftIsShort() {
+	const url = validURL(linkDraft.value);
+	return Boolean(url && isServiceLink(url));
+}
+function chooseLink(url) {
+	if (linkState.value.phase === "busy" || !site.value.links?.some((row) => row.url === url)) return;
+	editLink(url);
+	selectedLink.value = url;
+	linkState.value = {
+		phase: "ready",
+		result: url,
+		error: ""
+	};
+	shortenLink();
 }
 function editLink(value) {
 	if (linkState.value.phase === "busy") return;
 	draftRevision++;
 	batch(() => {
+		resetPanel();
 		linkDraft.value = value;
 		linkState.value = IDLE_LINK;
 	});
@@ -673,6 +722,7 @@ function resetLink() {
 	}
 	draftRevision++;
 	batch(() => {
+		resetPanel();
 		linkDraft.value = "";
 		linkState.value = IDLE_LINK;
 	});
@@ -833,7 +883,8 @@ async function refresh() {
 	else if (!sp.hours && res[6].status === "fulfilled" && res[6].value) next.day = res[6].value.visits;
 	next.links = res[3].status === "fulfilled" ? res[3].value.map((row) => ({
 		x: `/${row.x}`,
-		y: row.y
+		y: row.y,
+		url: validURL(`${session.base}/${row.x}`)
 	})) : prevSite.links ?? [];
 	next.referrers = res[4].status === "fulfilled" ? res[4].value.map((row) => ({
 		x: referrer(row.x),
@@ -856,6 +907,7 @@ async function refresh() {
 }
 function setRange(index) {
 	if (index < 0 || index >= SPANS.length || index === cfg.value.range) return;
+	selectedLink.value = "";
 	rangeCache.set(cfg.value.range, {
 		site: site.value,
 		buckets: buckets.value,
@@ -981,6 +1033,7 @@ async function shortenExternalURL(raw) {
 		}
 		draftRevision++;
 		batch(() => {
+			resetPanel();
 			linkDraft.value = url;
 			linkState.value = {
 				phase: copied ? "copied" : "ready",
@@ -1246,19 +1299,53 @@ var ICON = {
 	share: "ri:share-forward-line"
 };
 // src/views.ts
+var appearance = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
+var dark = signal(Boolean(appearance?.matches));
+appearance?.addEventListener?.("change", () => {
+	dark.value = Boolean(appearance?.matches);
+	$metrix.invalidate();
+});
 var K = {
-	muted: "textMuted",
-	faint: "textMuted",
-	hover: "surfaceHover",
-	press: "surfacePressed",
-	up: "success",
-	down: "danger",
-	viewsBar: "accentSubtle",
-	accent: "accent",
+	get muted() {
+		return dark.value ? "#a0a0a8" : "#61616b";
+	},
+	get faint() {
+		return dark.value ? "#96969f" : "#686871";
+	},
+	get hover() {
+		return dark.value ? "#ffffff1a" : "#12121c0f";
+	},
+	get press() {
+		return dark.value ? "#ffffff2e" : "#12121c1f";
+	},
+	get up() {
+		return dark.value ? "#54ce98" : "#167551";
+	},
+	get down() {
+		return dark.value ? "#ff8079" : "#b83246";
+	},
+	get accent() {
+		return dark.value ? "#7bf1a8" : "#016630";
+	},
+	get chart() {
+		return dark.value ? "#00c950" : "#008236";
+	},
+	get viewsBar() {
+		return dark.value ? "#7bf1a8" : "#46bd74";
+	},
+	get selection() {
+		return dark.value ? "#7bf1a820" : "#00823617";
+	},
+	get tint() {
+		return dark.value ? "#7bf1a80d" : "#0082360a";
+	},
+	get surface() {
+		return dark.value ? "#ffffff08" : "#00000006";
+	},
 	text: "text"
 };
 var GUT = 16;
-var PANEL_W = 360;
+var PANEL_W = 400;
 var TX = (text, props) => C("Text", props ?? {}, String(text));
 function IconEl(props) {
 	const size = props.size || 14;
@@ -1306,17 +1393,21 @@ function IconButton(props) {
 		size: 15,
 		color: K.muted
 	});
-	return C("Column", {
+	return C("ButtonBase", {
+		focusRingColor: K.accent,
 		width: 28,
 		height: 28,
 		center: true,
 		radius: 7,
 		label: props.label,
 		tooltip: props.tip || props.label,
-		cursor: "pointer",
-		hover: { background: K.hover },
-		pressed: { background: K.press },
-		onClick: props.onClick,
+		disabled: Boolean(props.busy),
+		tw: props.busy ? "opacity-60" : "cursor-pointer",
+		...props.busy ? {} : {
+			hover: { background: K.hover },
+			pressed: { background: K.press },
+			onClick: props.onClick
+		},
 		key: props.k
 	}, icon);
 }
@@ -1351,45 +1442,64 @@ function Delta(props) {
 		size: 10
 	}), TX(percent(fraction), { noWrap: true }));
 }
-function rangeChanged(value) {
-	setRange(SPANS.findIndex((span) => span.label === value));
-}
-function Header() {
-	const url = dashboardURL();
-	return C("Column", { gap: 0 }, C("Row", {
-		padding: [
-			12,
-			12,
-			8,
-			GUT
-		],
-		gap: 4
-	}, C("Segmented", {
+function RangePicker() {
+	const value = cfg.value.range;
+	return C("SegmentedBase", {
 		key: "range",
-		options: SPANS.map((span) => span.label),
-		value: SPANS[cfg.value.range].label,
+		value,
 		label: tr("Range"),
-		onChange: rangeChanged
-	}), C("Spacer"), C(IconButton, {
-		k: "refresh",
-		name: ICON.refresh,
-		label: tr("Refresh"),
-		busy: loading.value > 0,
-		onClick: launchRefresh
-	}), url ? C(IconButton, {
-		k: "open",
-		name: ICON.external,
-		label: tr("Open in Sink"),
-		tip: url,
-		onClick: () => $metrix.openURL(url)
-	}) : null), C("Divider"));
+		onChange: setRange
+	}, C("Part", {
+		name: "track",
+		height: 30,
+		gap: 2,
+		padding: 2,
+		radius: 8,
+		background: K.hover
+	}, SPANS.map(({ label }, index) => {
+		const active = index === value;
+		return C("Part", {
+			name: "segment",
+			index,
+			label,
+			width: 42,
+			height: 26,
+			radius: 6,
+			cursor: "pointer",
+			focusRingColor: K.accent,
+			focusRingOffset: 1,
+			background: active ? K.accent : "transparent",
+			hover: active ? { opacity: .9 } : { background: K.hover },
+			pressed: active ? { opacity: .8 } : { background: K.press }
+		}, TX(label, {
+			fontSize: 12,
+			fontWeight: 600,
+			textColor: active ? dark.value ? "#101412" : "#ffffff" : K.muted
+		}));
+	})));
+}
+function SettingsButton() {
+	const label = tr("Open Settings");
+	return C("ButtonBase", {
+		key: "connect-open-settings",
+		label,
+		background: K.accent,
+		textColor: dark.value ? "#101412" : "#ffffff",
+		focusRingColor: K.accent,
+		tw: "flex-row items-center gap-1.5 h-8 rounded-lg px-3 cursor-pointer hover:opacity-90 active:opacity-80",
+		onClick: openHostSettings
+	}, C(IconEl, { name: "ri:settings-3-line" }), TX(label, {
+		fontSize: 13,
+		fontWeight: 600
+	}));
 }
 function Problem(props) {
 	return C("Column", {
 		grow: 1,
 		center: true,
-		gap: 8,
-		padding: [24, 32]
+		gap: 6,
+		padding: [10, 24],
+		minHeight: 0
 	}, C(IconEl, {
 		name: ICON.alert,
 		size: 22,
@@ -1402,7 +1512,9 @@ function Problem(props) {
 		fontSize: 12,
 		textColor: K.muted,
 		textAlign: "center",
-		lineHeight: 1.35
+		lineHeight: 1.35,
+		maxLines: 3,
+		tooltip: props.detail
 	}), C("Row", {
 		gap: 8,
 		margin: [
@@ -1411,13 +1523,18 @@ function Problem(props) {
 			0,
 			0
 		]
-	}, C("Button", {
-		key: "retry",
+	}, C(IconButton, {
+		k: "retry",
+		name: ICON.refresh,
+		label: tr("Try again"),
+		busy: loading.value > 0,
 		onClick: launchRefresh
-	}, tr("Try again")), canOpenSettings.value ? C("Button", {
-		key: "open-settings",
+	}), canOpenSettings.value ? C(IconButton, {
+		k: "open-settings",
+		name: "ri:settings-3-line",
+		label: tr("Open Settings"),
 		onClick: openHostSettings
-	}, tr("Open Settings")) : null));
+	}) : null));
 }
 function metricCells(s) {
 	const { cur, prev } = s;
@@ -1450,9 +1567,10 @@ function metricsGrid(s) {
 		fillWidth: true,
 		minWidth: 0,
 		gapX: 12,
-		gapY: 18
-	}, cells.map((cell) => C("Column", {
-		gap: 3,
+		gapY: 12
+	}, cells.map((cell, index) => C("Column", {
+		gap: 2,
+		minHeight: index < 3 ? 58 : 51,
 		minWidth: 0,
 		fillWidth: true,
 		key: cell.label
@@ -1462,9 +1580,9 @@ function metricsGrid(s) {
 		singleLine: true,
 		minWidth: 0,
 		shrink: 1
-	}), !s.loaded ? [skeleton(48, 16, { margin: [2, 0] }), skeleton(28, 9)] : [TX(cell.value, {
-		fontSize: 17,
-		fontWeight: 600,
+	}), !s.loaded ? [skeleton(48, index < 3 ? 21 : 15, { margin: [2, 0] }), skeleton(28, 9)] : [TX(cell.value, {
+		fontSize: index < 3 ? 21 : 15,
+		fontWeight: index < 3 ? 600 : 500,
 		fontFeatures: "tnum",
 		singleLine: true,
 		minWidth: 0,
@@ -1487,7 +1605,7 @@ function DetailChart(props) {
 	const s = props.s;
 	const bks = buckets.value;
 	if (bks.length === 0 || props.series.some((spec) => s[spec.key].length !== bks.length)) return C("Box", {
-		height: 172,
+		height: 144,
 		radius: 8,
 		background: K.hover
 	});
@@ -1499,7 +1617,7 @@ function DetailChart(props) {
 	}, ...props.series.slice().reverse().map((spec) => legend(spec.color, spec.name)), C("Spacer")) : null, C("Chart", {
 		type: "bar",
 		xKind: "time",
-		height: many ? 150 : 172,
+		height: many ? 122 : 144,
 		fillWidth: true,
 		minWidth: 0,
 		hover: true,
@@ -1534,13 +1652,16 @@ function Breakdown(props) {
 	}, C(IconEl, {
 		name: props.icon,
 		size: 13
-	}), TX(props.title, { grow: 1 }), TX(props.unit)), rows === null ? [
+	}), TX(props.title, {
+		grow: 1,
+		textColor: K.text
+	}), TX(props.unit)), rows === null ? [
 		0,
 		1,
 		2
 	].map((i) => C("Row", {
 		key: i,
-		height: 26,
+		height: 28,
 		alignItems: "center"
 	}, skeleton(160 - i * 36, 10))) : rows.length === 0 ? TX("—", {
 		fontSize: 12,
@@ -1551,19 +1672,24 @@ function Breakdown(props) {
 		const share = Math.max(0, Math.min(100, (Number(row.y) || 0) / topY * 100));
 		return C("Box", {
 			key: i,
-			height: 26
+			height: 28
 		}, C("Box", {
 			absolute: true,
-			top: 0,
+			height: 2,
 			bottom: 0,
 			left: 0,
 			widthPercent: share,
-			radius: 5,
+			radius: 1,
 			background: K.accent,
-			opacity: .1
+			opacity: .55
 		}), C("Row", {
 			fill: true,
-			padding: [0, 8],
+			padding: [
+				0,
+				0,
+				2,
+				0
+			],
 			gap: 8,
 			alignItems: "center",
 			fontSize: 12
@@ -1575,162 +1701,430 @@ function Breakdown(props) {
 			tooltip: String(row.x)
 		}), TX(count(row.y), {
 			fontFeatures: "tnum",
-			textColor: K.muted,
+			fontWeight: 500,
 			noWrap: true
 		})));
 	}));
 }
+function Analytics() {
+	const s = site.value;
+	return C("Scroll", {
+		key: "detail",
+		grow: 1,
+		minHeight: 0,
+		fillWidth: true,
+		padding: [
+			14,
+			GUT,
+			GUT,
+			GUT
+		],
+		gap: 18
+	}, s.err ? C("Row", {
+		gap: 6,
+		alignItems: "center",
+		fontSize: 12,
+		textColor: K.muted
+	}, C(IconEl, {
+		name: ICON.alert,
+		size: 14,
+		color: K.down
+	}), TX(s.err, {
+		grow: 1,
+		shrink: 1,
+		minWidth: 0
+	})) : null, !s.loaded || s.statsAvailable ? metricsGrid(s) : null, !s.loaded || s.seriesAvailable ? C(DetailChart, {
+		s,
+		hourly: "Visitors and visits by hour",
+		daily: "Visitors and visits by day",
+		series: [{
+			name: tr("Visits"),
+			key: "visits",
+			color: K.viewsBar
+		}, {
+			name: tr("Visitors"),
+			key: "visitors",
+			color: K.chart
+		}]
+	}) : null, C(Breakdown, {
+		k: "referrers",
+		title: tr("Referrers"),
+		unit: tr("Visits"),
+		icon: ICON.source,
+		rows: s.referrers
+	}), C(Breakdown, {
+		k: "countries",
+		title: tr("Countries"),
+		unit: tr("Visits"),
+		icon: ICON.globe,
+		rows: s.countries
+	}));
+}
+var commandLinks = computed(() => (site.value.links ?? []).filter((row) => Boolean(row.url)));
+function activeLink() {
+	if (showDetails.value) return "";
+	const rows = commandLinks.value;
+	if (selectedLink.value) return rows.find((row) => row.url === selectedLink.value)?.url ?? "";
+	return linkDraft.value.trim() ? "" : rows[0]?.url ?? "";
+}
+function moveLink(step) {
+	const rows = commandLinks.value;
+	if (!rows.length || linkState.value.phase === "busy") return;
+	const start = Math.max(0, rows.findIndex((row) => row.url === selectedLink.value));
+	showDetails.value = false;
+	selectedLink.value = rows[(start + step + rows.length) % rows.length].url;
+	bumpClipboardEpoch();
+}
+function submitCommand() {
+	const url = activeLink();
+	if (url) chooseLink(url);
+	else if (linkDraft.value.trim()) {
+		showDetails.value = false;
+		shortenLink();
+	}
+}
 function LinkComposer() {
 	const st = linkState.value;
 	const busy = st.phase === "busy";
-	const copied = st.phase === "copied";
-	const hasResult = Boolean(st.result);
-	return C("Column", {
-		gap: 6,
+	const selected = activeLink();
+	const disabled = busy || !selected && !linkDraft.value.trim();
+	const copy = Boolean(selected || st.result || draftIsShort());
+	const copied = st.phase === "copied" && (!selected || st.result === selected);
+	return C("Row", {
+		height: 56,
 		padding: [
-			12,
-			GUT,
 			0,
-			GUT
+			14,
+			0,
+			18
 		],
-		shrink: 0
-	}, C("Row", {
-		gap: 8,
-		alignItems: "center"
-	}, C("TextInput", {
+		gap: 12,
+		alignItems: "center",
+		shrink: 0,
+		background: K.tint
+	}, C(IconEl, {
+		name: ICON.link,
+		size: 19,
+		color: K.accent
+	}), C("TextInputBase", {
 		key: "shorten-url",
+		autoFocus: true,
 		label: tr("URL to shorten"),
 		placeholder: tr("Paste a URL"),
-		value: linkDraft.value,
+		placeholderColor: K.muted,
+		height: 36,
+		fontSize: 15,
 		grow: 1,
 		minWidth: 0,
+		radius: 6,
+		focusRingColor: K.accent,
+		caretColor: K.accent,
+		selectionColor: K.accent + "38",
+		tw: "px-1 disabled:opacity-60",
+		value: linkDraft.value,
 		disabled: busy,
 		onChange: editLink,
-		onSubmit: () => {
-			shortenLink();
-		}
-	}), C("PrimaryButton", {
+		shortcuts: {
+			Down: () => moveLink(1),
+			Up: () => moveLink(-1)
+		},
+		onSubmit: submitCommand
+	}), C("ButtonBase", {
 		key: "shorten-button",
-		width: 30,
-		height: 30,
-		padding: 0,
-		radius: 7,
+		width: 32,
+		height: 32,
+		radius: 8,
 		center: true,
 		shrink: 0,
-		disabled: busy,
-		label: hasResult ? tr("Copy short link") : tr("Shorten URL"),
-		tooltip: copied ? tr("Copied") : hasResult ? tr("Copy short link") : tr("Shorten and copy"),
-		onClick: () => {
-			shortenLink();
-		}
-	}, C("Icon", {
-		name: busy ? ICON.refresh : copied ? ICON.check : ICON.link,
-		width: 16,
-		height: 16,
-		fontSize: 16,
-		...busy ? { keyframes: {
-			duration: 900,
-			repeat: -1,
-			ease: "linear",
-			frames: [{
-				at: 0,
-				rotate: 0
-			}, {
-				at: 1,
-				rotate: 360
-			}]
-		} } : {}
-	})), hasResult && canShare.value ? C(IconButton, {
+		focusRingColor: K.accent,
+		disabled,
+		tw: disabled ? "opacity-50" : "cursor-pointer",
+		...disabled ? {} : {
+			hover: { background: K.hover },
+			pressed: { background: K.press },
+			onClick: submitCommand
+		},
+		label: copy ? tr("Copy short link") : tr("Shorten URL"),
+		tooltip: copied ? tr("Copied") : copy ? tr("Copy short link") : tr("Shorten and copy")
+	}, C(IconEl, {
+		name: busy ? ICON.refresh : copied ? ICON.check : copy ? "ri:file-copy-line" : "ri:arrow-right-line",
+		size: 17,
+		color: copied ? K.up : K.accent
+	})));
+}
+function LinkList() {
+	const s = site.value;
+	const rows = commandLinks.value;
+	const selected = activeLink() || rows[0]?.url;
+	const busy = linkState.value.phase === "busy";
+	return C("Scroll", {
+		key: "commands-" + cfg.value.range,
+		grow: 1,
+		minHeight: 0,
+		fillWidth: true,
+		padding: [0, 8],
+		gap: 0
+	}, !s.loaded ? [
+		160,
+		132,
+		188,
+		108
+	].map((width) => C("Row", {
+		key: width,
+		height: 40,
+		alignItems: "center",
+		gap: 10,
+		padding: [0, 10]
+	}, skeleton(15, 15), skeleton(width, 11), C("Spacer"), skeleton(28, 10))) : !rows.length ? C("Column", {
+		height: 160,
+		center: true
+	}, TX(s.err || tr("No links yet"), {
+		fontSize: 12,
+		textColor: s.err ? K.down : K.muted,
+		textAlign: "center",
+		maxLines: 3,
+		tooltip: s.err || void 0
+	})) : rows.map((row) => {
+		const url = row.url;
+		const current = url === selected;
+		const label = url.replace(/^https?:\/\//, "");
+		return C("ButtonBase", {
+			key: url,
+			label,
+			tooltip: url,
+			dragData: { text: url },
+			height: 40,
+			radius: 8,
+			shrink: 0,
+			fillWidth: true,
+			focusRingColor: K.accent,
+			focusRingOffset: -2,
+			disabled: busy,
+			tw: `flex-row items-center ${busy ? "opacity-60" : "cursor-pointer"}`,
+			padding: [0, 10],
+			gap: 10,
+			...current ? {
+				current: "item",
+				background: K.selection,
+				...selectedLink.value ? { scrollIntoView: { block: "nearest" } } : {}
+			} : {},
+			...busy ? {} : {
+				hover: { background: current ? K.selection : K.hover },
+				pressed: { background: K.press },
+				onClick: () => chooseLink(url)
+			}
+		}, C(IconEl, {
+			name: ICON.link,
+			size: 15,
+			color: current ? K.accent : K.muted
+		}), TX(label, {
+			singleLine: true,
+			truncateMiddle: true,
+			minWidth: 0,
+			grow: 1,
+			shrink: 1,
+			fontSize: 13,
+			fontWeight: 500
+		}), TX(count(row.y), {
+			shrink: 0,
+			singleLine: true,
+			fontSize: 11,
+			fontFeatures: "tnum",
+			textColor: K.muted
+		}));
+	}));
+}
+function Preview() {
+	const s = site.value;
+	const st = linkState.value;
+	const result = st.result;
+	const busy = st.phase === "busy";
+	const values = s.visits;
+	const body = busy || result || st.error ? C("Row", {
+		grow: 1,
+		gap: 10,
+		alignItems: "center"
+	}, C(IconEl, {
+		name: busy ? ICON.refresh : st.error ? ICON.alert : ICON.check,
+		size: 18,
+		color: st.error ? K.down : K.accent
+	}), C("Column", {
+		grow: 1,
+		shrink: 1,
+		minWidth: 0,
+		gap: 4
+	}, TX(busy ? result || draftIsShort() ? tr("Copy short link") : tr("Shortening…") : st.error || tr("Copied"), {
+		fontSize: 12,
+		textColor: st.error ? K.down : K.muted,
+		tooltip: st.error || void 0,
+		wrap: true
+	}), result ? TX(result, {
+		fontWeight: 600,
+		fontSize: 14,
+		singleLine: true,
+		truncateMiddle: true,
+		dragData: { text: result },
+		tooltip: result
+	}) : null), !busy && result && canShare.value ? C(IconButton, {
 		k: "share-short-link",
 		name: ICON.share,
 		label: tr("Share short link"),
-		tip: st.result,
-		onClick: () => shareShortLink(st.result)
-	}) : null), st.error ? TX(st.error, {
+		onClick: () => shareShortLink(result)
+	}) : null, !busy ? C(IconButton, {
+		k: "dismiss",
+		name: "ri:close-line",
+		label: tr("Dismiss"),
+		onClick: () => editLink(result ? "" : linkDraft.value)
+	}) : null) : [C("Grid", {
+		columns: 3,
+		gapX: 8,
+		fillWidth: true,
+		height: 40
+	}, siteMetrics.value.slice(0, 3).map((cell) => C("Column", {
+		key: cell.label,
+		gap: 1,
+		minWidth: 0
+	}, TX(cell.label, {
 		fontSize: 11,
-		textColor: K.down,
-		wrap: true
-	}) : null);
+		singleLine: true,
+		textColor: K.muted
+	}), !s.loaded ? skeleton(48, 20) : TX(s.statsAvailable ? cell.value : "—", {
+		singleLine: true,
+		fontSize: cell.value.length > 8 ? 16 : 19,
+		fontWeight: 600,
+		fontFeatures: "tnum"
+	})))), s.seriesAvailable && values.length && values.length === buckets.value.length ? C("Chart", {
+		type: "bar",
+		height: 48,
+		fillWidth: true,
+		xKind: "time",
+		axes: false,
+		grid: true,
+		gridStyle: "dashed",
+		appear: false,
+		hover: true,
+		barRadius: 1,
+		label: tr("Visits"),
+		series: [{
+			name: tr("Visits"),
+			color: K.chart,
+			points: buckets.value.map((bucket, i) => ({
+				x: bucket.getTime(),
+				y: values[i]
+			}))
+		}]
+	}) : !s.loaded ? C("Box", {
+		height: 48,
+		radius: 4,
+		background: K.hover
+	}) : null];
+	return C("Column", {
+		height: 118,
+		padding: [13, 18],
+		gap: 4,
+		background: K.surface,
+		shrink: 0
+	}, body);
+}
+function Footer() {
+	const details = showDetails.value;
+	const s = site.value;
+	const copy = activeLink() || linkState.value.result || draftIsShort();
+	const keycap = (key) => TX(key, {
+		tw: "font-mono",
+		fontSize: 11,
+		padding: [2, 6],
+		background: K.hover,
+		radius: 4
+	});
+	return C("Row", {
+		height: 42,
+		shrink: 0,
+		alignItems: "center",
+		gap: 4,
+		padding: [0, 14],
+		textColor: K.muted,
+		fontSize: 11
+	}, C("ButtonBase", {
+		label: tr("Open in Sink"),
+		tooltip: dashboardURL(),
+		height: 28,
+		radius: 6,
+		gap: 6,
+		padding: [0, 4],
+		focusRingColor: K.accent,
+		tw: "flex-row items-center cursor-pointer",
+		hover: { background: K.hover },
+		pressed: { background: K.press },
+		onClick: () => $metrix.openURL(dashboardURL())
+	}, C(IconEl, {
+		svg: BRAND,
+		size: 22,
+		color: K.muted
+	}), TX("Sink", { fontSize: 11 })), C(IconButton, {
+		k: "refresh",
+		name: s.err ? ICON.alert : ICON.refresh,
+		label: tr("Refresh"),
+		tip: s.err || tr("Refresh"),
+		busy: loading.value > 0,
+		onClick: launchRefresh
+	}), C(IconButton, {
+		k: "analytics",
+		name: details ? "ri:arrow-left-line" : "ri:bar-chart-line",
+		label: details ? tr("Back") : tr("View analytics"),
+		onClick: () => {
+			showDetails.value = !showDetails.value;
+		}
+	}), C("Spacer"), !details && commandLinks.value.length ? C("Row", {
+		gap: 4,
+		alignItems: "center",
+		margin: [
+			0,
+			8,
+			0,
+			0
+		]
+	}, keycap("↑ ↓"), TX(tr("Select"))) : null, !details ? C("Row", {
+		gap: 4,
+		alignItems: "center"
+	}, TX(copy ? tr("Copy") : tr("Shorten URL")), keycap("↵")) : null);
 }
 function SitePage() {
 	const s = site.value;
-	if (s.loaded && s.err && !s.statsAvailable && !s.seriesAvailable) return [
-		C(Header),
-		C(LinkComposer),
-		C(Problem, {
-			title: tr("Couldn't load stats"),
-			detail: s.err
-		})
-	];
+	const details = showDetails.value;
+	const failed = s.loaded && s.err && !s.statsAvailable && !s.seriesAvailable && !s.links?.length;
 	return [
-		C(Header),
 		C(LinkComposer),
-		C("Scroll", {
-			key: "detail",
-			grow: 1,
-			minHeight: 0,
-			fillWidth: true,
+		C("Divider"),
+		C("Row", {
+			height: 46,
 			padding: [
-				14,
-				GUT,
-				GUT,
-				GUT
+				4,
+				16,
+				0,
+				18
 			],
-			gap: 18
-		}, C("Row", {
-			gap: 8,
-			alignItems: "center"
-		}, TX(sessionBase().replace(/^https?:\/\//, ""), {
-			fontSize: 17,
-			fontWeight: 650,
-			singleLine: true,
-			minWidth: 0,
-			shrink: 1
-		})), s.err ? C("Row", {
-			gap: 6,
 			alignItems: "center",
+			gap: 6,
+			shrink: 0
+		}, TX(details ? sessionBase().replace(/^https?:\/\//, "") : tr("Top links"), {
+			grow: 1,
+			minWidth: 0,
+			shrink: 1,
+			singleLine: true,
 			fontSize: 12,
 			textColor: K.muted
-		}, C(IconEl, {
-			name: ICON.alert,
-			size: 14,
-			color: K.down
-		}), TX(s.err, {
-			grow: 1,
-			shrink: 1,
-			minWidth: 0
-		})) : null, !s.loaded || s.statsAvailable ? metricsGrid(s) : null, !s.loaded || s.seriesAvailable ? C(DetailChart, {
-			s,
-			hourly: "Visitors and visits by hour",
-			daily: "Visitors and visits by day",
-			series: [{
-				name: tr("Visits"),
-				key: "visits",
-				color: K.viewsBar
-			}, {
-				name: tr("Visitors"),
-				key: "visitors",
-				color: K.accent
-			}]
-		}) : null, C(Breakdown, {
-			k: "links",
-			title: tr("Links"),
-			unit: tr("Visits"),
-			icon: ICON.link,
-			rows: s.links
-		}), C(Breakdown, {
-			k: "referrers",
-			title: tr("Referrers"),
-			unit: tr("Visits"),
-			icon: ICON.source,
-			rows: s.referrers
-		}), C(Breakdown, {
-			k: "countries",
-			title: tr("Countries"),
-			unit: tr("Visits"),
-			icon: ICON.globe,
-			rows: s.countries
-		}))
+		}), C(RangePicker)),
+		failed ? C(Problem, {
+			title: tr("Couldn't load stats"),
+			detail: s.err
+		}) : details ? C(Analytics) : C(LinkList),
+		!details && (!failed || linkState.value.result || linkState.value.error || linkState.value.phase === "busy") ? C("Column", {
+			shrink: 0,
+			gap: 0
+		}, C("Box", { height: 8 }), C("Divider"), C(Preview)) : null,
+		C("Divider"),
+		C(Footer)
 	];
 }
 function Mark(props) {
@@ -1744,7 +2138,7 @@ function Mark(props) {
 	}, C(IconEl, {
 		svg: BRAND,
 		size: 44,
-		color: "text"
+		color: K.accent
 	}));
 }
 function ConnectPage() {
@@ -1775,11 +2169,7 @@ function ConnectPage() {
 		0,
 		0,
 		0
-	] }, C("Button", {
-		key: "connect-open-settings",
-		variant: "primary",
-		onClick: openHostSettings
-	}, TX(tr("Open Settings")))) : null);
+	] }, C(SettingsButton)) : null);
 }
 function App() {
 	return configured() ? C(SitePage) : C(ConnectPage);
@@ -1792,15 +2182,16 @@ function panelTree() {
 		children: [tr("Loading Sink…")]
 	});
 	return {
-		type: "Column",
+		type: "Themed",
 		props: {
+			theme: dark.value ? "vantablack" : "white",
 			fontSize: 13,
 			textColor: K.text,
 			preferredWidth: PANEL_W,
+			preferredHeight: configured() ? 436 : 248,
 			fill: true,
 			minWidth: 0,
 			minHeight: 0,
-			safeArea: true,
 			gap: 0,
 			shortcuts: {
 				"CmdOrCtrl+R": () => {
@@ -1820,7 +2211,16 @@ function panelTree() {
 				}
 			}
 		},
-		children
+		children: [{
+			type: "Column",
+			props: {
+				safeArea: true,
+				fill: true,
+				minWidth: 0,
+				minHeight: 0
+			},
+			children
+		}]
 	};
 }
 function widgetNode(type, props = {}, ...children) {
@@ -1851,36 +2251,27 @@ function widgetDelta(metric) {
 		color: "secondary"
 	});
 	const good = fraction > 0 !== Boolean(metric.worse);
-	return widgetText(`${fraction > 0 ? "↑ " : "↓ "}${percent(Math.abs(fraction))}`, {
+	return widgetText(`${fraction > 0 ? "↑" : "↓"}${percent(Math.abs(fraction))}`, {
+		maxLines: 1,
 		fontSize: 11,
 		fontWeight: 500,
 		color: good ? "success" : "error"
 	});
 }
-var widgetPrimary = (metric, label, size) => widgetNode("Column", { gap: 2 }, widgetText(metric.value, {
-	fontSize: size,
-	fontWeight: 700,
-	maxLines: 1
-}), widgetNode("Row", {
-	gap: 6,
-	alignItems: "center"
-}, widgetText(label, {
+var widgetPrimary = (metric, label) => widgetNode("Column", { gap: 2 }, widgetText(label, {
 	fontSize: 11,
 	color: "secondary",
 	maxLines: 1
-}), widgetDelta(metric)));
-var widgetMetric = (metric) => widgetNode("Column", { gap: 2 }, widgetText(metric.label, {
-	fontSize: 11,
-	color: "secondary",
-	maxLines: 1
-}), widgetNode("Row", {
-	gap: 5,
-	alignItems: "center"
-}, widgetText(metric.value, {
-	fontSize: 15,
+}), widgetText(metric.value, {
+	fontSize: metric.value.length > 7 ? 21 : 27,
 	fontWeight: 600,
 	maxLines: 1
-}), widgetDelta(metric)));
+}), widgetDelta(metric));
+function compactLabel(text, limit) {
+	if (text.length <= limit) return text;
+	const end = Math.floor(limit / 2);
+	return text.slice(0, limit - end - 1) + "…" + text.slice(-end);
+}
 function widgetTrend(values, type, height) {
 	if (!values || values.length < 2) return null;
 	const step = Math.ceil(values.length / 60);
@@ -1890,7 +2281,7 @@ function widgetTrend(values, type, height) {
 		type,
 		...height ? { height } : {},
 		series: [{
-			color: Math.max(...points) > 0 ? "accent" : "secondary",
+			color: Math.max(...points) > 0 ? K.chart : "secondary",
 			points
 		}]
 	});
@@ -1902,7 +2293,7 @@ var widgetRanks = (title, unit, rows) => widgetNode("Column", { gap: 7 }, widget
 }), widgetNode("Spacer"), widgetText(unit, {
 	fontSize: 11,
 	color: "secondary"
-})), rows.slice(0, 3).map((row) => widgetNode("Row", { gap: 8 }, widgetText(row.x || "/", { maxLines: 1 }), widgetNode("Spacer"), widgetText(count(row.y), { fontWeight: 600 }))));
+})), rows.slice(0, 3).map((row) => widgetNode("Row", { gap: 8 }, widgetText(compactLabel(row.x || "/", 26), { maxLines: 1 }), widgetNode("Spacer"), widgetText(count(row.y), { fontWeight: 600 }))));
 function widgetData() {
 	const s = site.value;
 	const base = sessionBase();
@@ -1920,13 +2311,15 @@ function widgetData() {
 }
 function widgetSummary(family, d) {
 	const windows = $metrix.platform === "windows";
+	const square = family === (windows ? "medium" : "small");
 	const heading = widgetNode("Row", {
 		gap: 6,
 		alignItems: "center"
 	}, widgetNode("Icon", {
 		svg: BRAND,
-		size: windows ? 14 : 22
-	}), widgetText(d.title, {
+		size: windows ? 18 : 22,
+		color: K.accent
+	}), widgetText(square ? "Sink" : compactLabel(d.title, 25), {
 		fontSize: 13,
 		fontWeight: 600,
 		maxLines: 1
@@ -1937,41 +2330,48 @@ function widgetSummary(family, d) {
 	}));
 	if (!d.ready) return widgetNode("Column", { gap: 0 }, heading, widgetNode("Spacer"), widgetText(d.message, {
 		color: "secondary",
-		textAlign: "center"
+		textAlign: "center",
+		maxLines: 3
 	}), widgetNode("Spacer"));
 	const [first, ...rest] = d.metrics;
 	const label = d.label || first.label;
-	const metrics = (list, cell) => widgetNode("Grid", {
-		columns: windows ? Math.max(1, Math.min(3, list.length)) : 3,
-		gap: 12
-	}, list.map(cell));
-	if (windows && family === "small") return widgetNode("Column", { gap: 8 }, heading, widgetNode("Row", {
+	if (square) return widgetNode("Column", { gap: 6 }, heading, widgetPrimary(first, label), widgetTrend(d.values, d.chart));
+	const large = family === "large";
+	const comparison = large ? rest : rest.slice(0, 3);
+	return widgetNode("Column", { gap: large ? 10 : 8 }, heading, widgetNode("Row", {
 		gap: 12,
 		alignItems: "center"
-	}, widgetNode("Column", {
-		gap: 3,
-		width: 112
-	}, widgetPrimary(first, label, 28)), widgetTrend(d.values, d.chart)));
-	if (family === "small") return widgetNode("Column", { gap: 8 }, heading, widgetNode("Column", { gap: 3 }, widgetPrimary(first, label, 30)), widgetTrend(d.values, d.chart));
-	if (family === "medium" && !windows) return widgetNode("Column", { gap: 10 }, heading, widgetNode("Row", {
-		gap: 16,
-		alignItems: "end"
-	}, widgetNode("Column", {
-		gap: 3,
-		width: 124
-	}, widgetPrimary(first, label, 30)), widgetTrend(d.values, d.chart)), metrics(rest.slice(0, 3), (m) => widgetNode("Column", { gap: 1 }, widgetText(m.value, {
-		fontSize: 13,
-		fontWeight: 600,
-		maxLines: 1
-	}), widgetText(m.label, {
+	}, widgetNode("Column", { width: 128 }, widgetPrimary(first, label)), widgetTrend(d.values, d.chart, large ? 64 : 54)), family !== "small" ? widgetNode("Grid", {
+		columns: Math.min(3, comparison.length),
+		gap: 8
+	}, comparison.map((metric) => widgetNode("Column", { gap: 1 }, widgetText(metric.label, {
 		fontSize: 11,
 		color: "secondary",
 		maxLines: 1
-	}))));
-	return widgetNode("Column", { gap: 12 }, heading, widgetNode("Row", {
-		gap: 8,
-		alignItems: "end"
-	}, widgetPrimary(first, label, 34)), widgetTrend(d.values, d.chart), metrics(rest.slice(0, family === "medium" ? 3 : 6), widgetMetric), family === "large" && d.ranks && d.ranks.length > 1 ? widgetNode("Column", { gap: 10 }, widgetNode("Divider"), widgetRanks(d.rankTitle, d.rankUnit, d.ranks)) : null);
+	}), widgetText(metric.value, {
+		fontSize: metric.value.length > 7 ? 12 : 14,
+		fontWeight: 600,
+		maxLines: 1
+	}), large ? widgetDelta(metric) : null))) : null, large && d.ranks?.length ? widgetNode("Column", { gap: 8 }, widgetNode("Divider"), widgetRanks(d.rankTitle, d.rankUnit, d.ranks)) : null);
+}
+function notchAction(key, name, label, onClick) {
+	return widgetNode("ButtonBase", {
+		key,
+		label,
+		tooltip: label,
+		onClick,
+		width: 32,
+		height: 30,
+		center: true,
+		radius: 7,
+		focusRingColor: "#7bf1a8",
+		tw: "bg-[#ffffff1a] hover:bg-[#ffffff30] active:bg-[#ffffff40] focus-visible:bg-[#ffffff40] cursor-pointer"
+	}, widgetNode("Icon", {
+		name,
+		width: 16,
+		height: 16,
+		textColor: "#ffffff"
+	}));
 }
 var notchText = (text, props) => widgetNode("Text", {
 	fontSize: 12,
@@ -1999,7 +2399,7 @@ function notchExpanded(res) {
 			fillWidth: true
 		}, notchMark(18), notchText(tr("Shortening…"), {
 			fontSize: 12,
-			textColor: K.muted,
+			textColor: "#a0a0a8",
 			grow: 1
 		}));
 		if (res.phase === "error") return widgetNode("Row", {
@@ -2012,10 +2412,10 @@ function notchExpanded(res) {
 			width: 16,
 			height: 16,
 			fontSize: 16,
-			textColor: K.down
+			textColor: "#ff8079"
 		}), notchText(res.error, {
 			fontSize: 12,
-			textColor: K.down,
+			textColor: "#ff8079",
 			grow: 1,
 			minWidth: 0
 		}));
@@ -2035,21 +2435,12 @@ function notchExpanded(res) {
 		}), res.copied ? notchText(tr("Copied"), {
 			fontSize: 11,
 			fontWeight: 500,
-			textColor: K.up
+			textColor: "#54ce98"
 		}) : null), widgetNode("Row", {
 			gap: 8,
 			alignItems: "center",
 			fillWidth: true
-		}, widgetNode("Button", {
-			key: "notch-copy",
-			onClick: () => void copyShortLink(res.short)
-		}, tr("Copy")), canShare.value ? widgetNode("Button", {
-			key: "notch-share",
-			onClick: () => shareShortLink(res.short)
-		}, tr("Share")) : null, widgetNode("Button", {
-			key: "notch-open",
-			onClick: () => $metrix.openURL(res.short)
-		}, tr("Open"))));
+		}, notchAction("notch-copy", "ri:file-copy-line", tr("Copy"), () => void copyShortLink(res.short)), canShare.value ? notchAction("notch-share", ICON.share, tr("Share"), () => shareShortLink(res.short)) : null, notchAction("notch-open", ICON.external, tr("Open"), () => $metrix.openURL(res.short))));
 	}
 	const day = site.value.day;
 	return widgetNode("Column", {
@@ -2067,10 +2458,10 @@ function notchExpanded(res) {
 		minWidth: 0
 	}), configured() && day !== null ? notchText(fill(tr(day === 1 ? "{n} visit in 24 hours" : "{n} visits in 24 hours"), { n: count(day) }), {
 		fontSize: 11,
-		textColor: K.muted
+		textColor: "#a0a0a8"
 	}) : null), notchText(tr("Drop a URL here to shorten"), {
 		fontSize: 11,
-		textColor: K.muted
+		textColor: "#a0a0a8"
 	}));
 }
 function notchTree() {
@@ -2083,7 +2474,7 @@ function notchTree() {
 			trailing: trailingText === null ? null : notchText(trailingText, {
 				fontWeight: 600,
 				fontFeatures: "tnum",
-				textColor: res?.phase === "error" ? K.down : res?.phase === "done" ? K.up : "text"
+				textColor: res?.phase === "error" ? "#ff8079" : res?.phase === "done" ? "#54ce98" : "text"
 			})
 		},
 		minimal: notchMark(15),
@@ -2145,6 +2536,7 @@ async function event(name, payload) {
 		}
 		if (payload?.type === "collapse") bumpClipboardEpoch();
 		if (payload?.type === "expand") {
+			resetPanel();
 			prefillLink();
 			if (configured() && stale() && loading.value === 0) launchRefresh();
 		}
