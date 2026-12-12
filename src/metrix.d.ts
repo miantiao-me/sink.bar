@@ -5,8 +5,21 @@ export interface MetrixEnv {
   inputs?: Record<string, unknown>;
 }
 
-export interface MetrixLifecyclePayload {
+export interface ShareItem {
   type?: string;
+  url?: string;
+  text?: string;
+}
+
+export interface MetrixEventPayload {
+  type?: string;
+  id?: string;
+  text?: string;
+  truncated?: boolean;
+  accelerator?: string;
+  items?: ShareItem[];
+  inputs?: Record<string, unknown>;
+  waitUntil?(promise: Promise<unknown>): void;
 }
 
 declare global {
@@ -17,6 +30,15 @@ declare global {
     invalidate(): void;
     openURL(url: string): void;
     togglePanel(): void;
+    outputs?(): { notch?: string };
+    notch?: {
+      setState?(state: "expanded" | "collapsed", opts?: { durationMs?: number }): Promise<unknown>;
+    };
+    settings?: {
+      open?(opts?: { section?: string }): void;
+    };
+    registerShortcut?(accelerator: string): Promise<unknown> | void;
+    unregisterShortcut?(accelerator: string): Promise<unknown> | void;
     caniuse?(name: string): Promise<boolean>;
     system?(command: "app.locale"): Promise<string>;
   };

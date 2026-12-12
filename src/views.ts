@@ -6,18 +6,28 @@ import { fill, tr } from "./i18n.ts";
 import { BRAND, ICON } from "./icons.ts";
 import {
   buckets,
+  canNotchActivity,
+  canNotchTransfer,
+  canOpenSettings,
+  canShare,
   cfg,
   configured,
+  copyShortLink,
   dashboardURL,
   editLink,
+  handleTransferDrop,
   launchRefresh,
   linkDraft,
   linkState,
   loading,
+  notchResult,
+  openHostSettings,
   sessionBase,
   setRange,
+  shareShortLink,
   shortenLink,
   site,
+  type NotchShortenResult,
   type RankRow,
   type SiteState,
 } from "./state.ts";
@@ -210,8 +220,11 @@ function Problem(props: ProblemProps) {
     TX(props.detail, { fontSize: 12, textColor: K.muted, textAlign: "center", lineHeight: 1.35 }),
     C(
       "Row",
-      { margin: [6, 0, 0, 0] },
+      { gap: 8, margin: [6, 0, 0, 0] },
       C("Button", { key: "retry", onClick: launchRefresh }, tr("Try again")),
+      canOpenSettings.value
+        ? C("Button", { key: "open-settings", onClick: openHostSettings }, tr("Open Settings"))
+        : null,
     ),
   );
 }
@@ -451,6 +464,15 @@ function LinkComposer() {
             : {}),
         }),
       ),
+      hasResult && canShare.value
+        ? C(IconButton, {
+            k: "share-short-link",
+            name: ICON.share,
+            label: tr("Share short link"),
+            tip: st.result,
+            onClick: () => shareShortLink(st.result),
+          })
+        : null,
     ),
     st.error ? TX(st.error, { fontSize: 11, textColor: K.down, wrap: true }) : null,
   );
@@ -553,6 +575,17 @@ function ConnectPage() {
       textColor: K.muted,
       lineHeight: 1.4,
     }),
+    canOpenSettings.value
+      ? C(
+          "Row",
+          { margin: [10, 0, 0, 0] },
+          C(
+            "Button",
+            { key: "connect-open-settings", variant: "primary", onClick: openHostSettings },
+            TX(tr("Open Settings")),
+          ),
+        )
+      : null,
   );
 }
 
@@ -815,6 +848,151 @@ export function widgetSummary(family: "small" | "medium" | "large", d: WidgetDat
         )
       : null,
   );
+}
+
+const notchText = (text: string | number, props?: Record<string, unknown>): TreeNode =>
+  widgetNode("Text", { fontSize: 12, singleLine: true, ...props }, String(text));
+
+const notchMark = (size: number): TreeNode =>
+  widgetNode("Icon", { svg: BRAND, width: size, height: size, fontSize: size, textColor: "text" });
+
+function activeNotchResult(): NotchShortenResult | null {
+  const res = notchResult.value;
+  if (!res || res.expiresAt <= Date.now()) return null;
+  return res;
+}
+
+function notchExpanded(res: NotchShortenResult | null): TreeNode {
+  if (res) {
+    if (res.phase === "busy") {
+      return widgetNode(
+        "Row",
+        { gap: 8, padding: [12, 14], alignItems: "center", fillWidth: true },
+        notchMark(18),
+        notchText(tr("Shortening…"), { fontSize: 12, textColor: K.muted, grow: 1 }),
+      );
+    }
+    if (res.phase === "error") {
+      return widgetNode(
+        "Row",
+        { gap: 8, padding: [12, 14], alignItems: "center", fillWidth: true },
+        widgetNode("Icon", {
+          name: ICON.alert,
+          width: 16,
+          height: 16,
+          fontSize: 16,
+          textColor: K.down,
+        }),
+        notchText(res.error, { fontSize: 12, textColor: K.down, grow: 1, minWidth: 0 }),
+      );
+    }
+    return widgetNode(
+      "Column",
+      { gap: 8, padding: [10, 14], fillWidth: true },
+      widgetNode(
+        "Row",
+        { gap: 8, alignItems: "center", fillWidth: true },
+        notchText(res.short.replace(/^https?:\/\//, ""), {
+          fontSize: 13,
+          fontWeight: 600,
+          grow: 1,
+          minWidth: 0,
+        }),
+        res.copied
+          ? notchText(tr("Copied"), { fontSize: 11, fontWeight: 500, textColor: K.up })
+          : null,
+      ),
+      widgetNode(
+        "Row",
+        { gap: 8, alignItems: "center", fillWidth: true },
+        widgetNode(
+          "Button",
+          { key: "notch-copy", onClick: () => void copyShortLink(res.short) },
+          tr("Copy"),
+        ),
+        canShare.value
+          ? widgetNode(
+              "Button",
+              { key: "notch-share", onClick: () => shareShortLink(res.short) },
+              tr("Share"),
+            )
+          : null,
+        widgetNode(
+          "Button",
+          { key: "notch-open", onClick: () => $metrix.openURL(res.short) },
+          tr("Open"),
+        ),
+      ),
+    );
+  }
+  const day = site.value.day;
+  return widgetNode(
+    "Column",
+    { gap: 6, padding: [12, 14], fillWidth: true },
+    widgetNode(
+      "Row",
+      { gap: 8, alignItems: "center", fillWidth: true },
+      notchMark(16),
+      notchText(sessionBase().replace(/^https?:\/\//, "") || "Sink", {
+        fontSize: 13,
+        fontWeight: 600,
+        grow: 1,
+        minWidth: 0,
+      }),
+      configured() && day !== null
+        ? notchText(
+            fill(tr(day === 1 ? "{n} visit in 24 hours" : "{n} visits in 24 hours"), {
+              n: count(day),
+            }),
+            {
+              fontSize: 11,
+              textColor: K.muted,
+            },
+          )
+        : null,
+    ),
+    notchText(tr("Drop a URL here to shorten"), { fontSize: 11, textColor: K.muted }),
+  );
+}
+
+export function notchTree() {
+  const res = activeNotchResult();
+  const day = site.value.day;
+  const trailingText = res
+    ? res.phase === "busy"
+      ? "…"
+      : res.phase === "error"
+        ? "!"
+        : res.copied
+          ? tr("Copied")
+          : tr("Copy")
+    : configured() && day !== null
+      ? count(day)
+      : null;
+  return {
+    compact: {
+      leading: notchMark(16),
+      trailing:
+        trailingText === null
+          ? null
+          : notchText(trailingText, {
+              fontWeight: 600,
+              fontFeatures: "tnum",
+              textColor: res?.phase === "error" ? K.down : res?.phase === "done" ? K.up : "text",
+            }),
+    },
+    minimal: notchMark(15),
+    expanded: $metrix.outputs?.().notch === "expanded" ? notchExpanded(res) : undefined,
+    ...(res && canNotchActivity.value
+      ? { activity: { id: res.id, expiresAt: res.expiresAt } }
+      : {}),
+    ...(canNotchTransfer.value
+      ? {
+          transferFormats: ["text/uri-list", "text/plain"],
+          onTransferDrop: handleTransferDrop,
+        }
+      : {}),
+  };
 }
 
 export function trayTree() {

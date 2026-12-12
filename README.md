@@ -17,7 +17,7 @@ Track short-link visits, visitors, and top referrers from your [Sink](https://gi
 
 ## Install & Connect
 
-1. Requires **Metrix.Bar 0.2.0+**. Download [sink.bar](dist/sink.bar?raw=1) and import it into [Metrix.Bar](https://metrix.bar/).
+1. Requires **Metrix.Bar 0.4.1+**. Download [sink.bar](dist/sink.bar?raw=1) and import it into [Metrix.Bar](https://metrix.bar/).
 2. Open the dashboard settings in Metrix.Bar and enter:
    - **Instance URL**: Your Sink or Slite deployment origin (for example `https://sink.cool`).
    - **Site Token**: Your instance's `NUXT_SITE_TOKEN` (stored securely in your OS Keychain).

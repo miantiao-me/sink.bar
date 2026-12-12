@@ -12,4 +12,5 @@ export const ICON = {
   globe: "ri:global-line",
   link: "ri:link",
   check: "ri:check-line",
+  share: "ri:share-forward-line",
 } as const;

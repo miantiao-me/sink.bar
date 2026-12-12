@@ -262,3 +262,44 @@ test("shortens URLs, skips duplicate service links, and retries copy on clipboar
     assert.equal(posts.length, 2);
   });
 });
+
+test("shortens the first URL from native notch transfer representations", async () => {
+  const host = setupHost({ secret: "test" });
+  const { handleTransferDrop } = await import("../src/state.ts");
+  render({ inputs: { baseURL: "https://go.example" } });
+  const encode = (text: string) => new TextEncoder().encode(text).buffer;
+  await handleTransferDrop({
+    items: [
+      [
+        { type: "text/plain", data: encode("fallback") },
+        {
+          type: "text/uri-list",
+          data: encode("# comment\r\nhttps://go.example/a\r\nhttps://go.example/b\r\n"),
+        },
+      ],
+    ],
+  });
+  assert.equal(host.getClipboard(), "https://go.example/a");
+  await handleTransferDrop({
+    items: [[{ type: "text/plain", data: encode("https://go.example/c") }]],
+  });
+  assert.equal(host.getClipboard(), "https://go.example/c");
+});
+
+test("retries a conflicted global shortcut and unregisters only a successful binding", async () => {
+  setupHost();
+  const registerShortcut = vi.fn(async () => {}).mockRejectedValueOnce(new Error("conflict"));
+  const unregisterShortcut = vi.fn(async () => {});
+  Object.assign($metrix, { registerShortcut, unregisterShortcut, caniuse: async () => true });
+  await event("lifecycle", { type: "start" });
+  const env = { inputs: { shortenShortcut: "Alt+Shift+K" } };
+  render(env);
+  await Promise.resolve();
+  render(env);
+  await Promise.resolve();
+  render(env);
+  assert.equal(registerShortcut.mock.calls.length, 2);
+  assert.equal(unregisterShortcut.mock.calls.length, 0);
+  render({ inputs: { shortenShortcut: "" } });
+  assert.deepEqual(unregisterShortcut.mock.calls, [["Alt+Shift+K"]]);
+});

@@ -35,6 +35,16 @@ export interface LinkState {
   error: string;
 }
 
+export interface NotchShortenResult {
+  id: string;
+  phase: "busy" | "done" | "error";
+  short: string;
+  original: string;
+  copied: boolean;
+  error: string;
+  expiresAt: number;
+}
+
 interface StoredConfig {
   range: number;
 }
@@ -66,6 +76,83 @@ function loadConfig(): StoredConfig {
 }
 
 export const cfg = signal<StoredConfig>(loadConfig());
+
+export const canNotchActivity = signal(false);
+export const canNotchSetState = signal(false);
+export const canNotchTransfer = signal(false);
+export const canOpenSettings = signal(false);
+export const canShare = signal(false);
+export const canShortcut = signal(false);
+export const notchResult = signal<NotchShortenResult | null>(null);
+
+let desiredShortcut = "";
+let registeredShortcut = "";
+let syncingShortcut = false;
+
+async function syncShortcut(next: string): Promise<void> {
+  desiredShortcut = next.trim();
+  if (!canShortcut.value || syncingShortcut || !$metrix.registerShortcut) return;
+  syncingShortcut = true;
+  try {
+    while (registeredShortcut !== desiredShortcut) {
+      if (registeredShortcut) {
+        await $metrix.unregisterShortcut?.(registeredShortcut);
+        registeredShortcut = "";
+      }
+      const target = desiredShortcut;
+      if (!target) break;
+      try {
+        await $metrix.registerShortcut(target);
+        registeredShortcut = target;
+      } catch {
+        // A conflict can clear before the next input sync.
+        if (target === desiredShortcut) break;
+      }
+    }
+  } catch {
+    // Keep ownership until the host confirms unregistration.
+  } finally {
+    syncingShortcut = false;
+  }
+}
+
+export async function initCapabilities(): Promise<void> {
+  if (typeof $metrix === "undefined" || typeof $metrix.caniuse !== "function") return;
+  const check = async (name: string): Promise<boolean> => {
+    try {
+      return Boolean(await $metrix.caniuse?.(name));
+    } catch {
+      return false;
+    }
+  };
+  const [notchAct, notchState, notchTransfer, settingsOpen, shareCap, shortcutCap] =
+    await Promise.all([
+      check("render.notch.activity"),
+      check("notch.setState"),
+      check("render.notch.transfer"),
+      check("settings.open"),
+      check("navigator.share"),
+      check("shortcut"),
+    ]);
+  batch(() => {
+    canNotchActivity.value = notchAct;
+    canNotchSetState.value = notchState;
+    canNotchTransfer.value = notchTransfer;
+    canOpenSettings.value = settingsOpen;
+    canShare.value = shareCap;
+    canShortcut.value = shortcutCap;
+  });
+  void syncShortcut(desiredShortcut);
+  $metrix.invalidate();
+}
+
+export function openHostSettings(): void {
+  try {
+    $metrix.settings?.open?.({ section: "inputs" });
+  } catch {
+    // Ignore unsupported host settings calls.
+  }
+}
 
 export function patchCfg(patch: Partial<StoredConfig>): void {
   cfg.value = { ...cfg.value, ...patch };
@@ -139,6 +226,21 @@ export function validURL(text: unknown): string {
   }
 }
 
+export function extractURL(raw: string): string {
+  const text = raw.trim();
+  if (!text) return "";
+  const direct = validURL(text);
+  if (direct) return direct;
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const candidate = validURL(trimmed);
+    if (candidate) return candidate;
+  }
+  const match = text.match(/https?:\/\/[^\s<>"{}|\\^`[\]]+/i);
+  return match ? validURL(match[0]) : "";
+}
+
 function isServiceLink(url: string): boolean {
   const parsed = new URL(url);
   return (
@@ -174,6 +276,9 @@ function resetLink(): void {
 
 export function initEndpoints(env?: MetrixEnv): void {
   const inputs = env?.inputs ?? {};
+  const rawShortcut = inputs.shortenShortcut;
+  void syncShortcut(typeof rawShortcut === "string" ? rawShortcut : "");
+
   const rawBase = inputs.baseURL;
   const base = (typeof rawBase === "string" ? rawBase : "").trim().replace(/\/+$/, "");
   const token = optionalSecret("token").trim();
@@ -189,6 +294,7 @@ export function initEndpoints(env?: MetrixEnv): void {
     site.value = emptySite();
     loadedAt.value = 0;
     loading.value = 0;
+    notchResult.value = null;
   });
 }
 
@@ -437,6 +543,181 @@ async function createLink(url: string, signal: AbortSignal): Promise<string> {
   const short = validURL((data as { shortLink?: unknown } | null)?.shortLink);
   if (!short) throw new Error(tr("Invalid Sink link response."));
   return short;
+}
+
+export async function copyShortLink(short: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(short);
+    if (notchResult.value && notchResult.value.short === short) {
+      notchResult.value = { ...notchResult.value, copied: true };
+      $metrix.invalidate();
+    }
+  } catch {
+    // Ignore clipboard errors.
+  }
+}
+
+export function shareShortLink(short: string): void {
+  if (
+    !canShare.value ||
+    typeof navigator === "undefined" ||
+    typeof navigator.share !== "function"
+  ) {
+    return;
+  }
+  try {
+    void navigator.share({ url: short }).catch(() => {});
+  } catch {
+    // Ignore AbortError or unsupported share errors.
+  }
+}
+
+function notifyFallback(title: string, body: string): void {
+  if (canNotchActivity.value || canNotchSetState.value) return;
+  if (typeof Notification !== "function") return;
+  try {
+    new Notification(title, { body, silent: true });
+  } catch {
+    // Ignore notification errors.
+  }
+}
+
+export async function shortenExternalURL(raw: string): Promise<void> {
+  const id = `short-${Date.now()}`;
+  if (!configured()) {
+    notchResult.value = {
+      id,
+      phase: "error",
+      short: "",
+      original: "",
+      copied: false,
+      error: tr("Not configured"),
+      expiresAt: Date.now() + 6_000,
+    };
+    $metrix.invalidate();
+    if (canNotchSetState.value) {
+      void $metrix.notch?.setState?.("expanded", { durationMs: 5000 })?.catch(() => {});
+    }
+    notifyFallback("Sink", tr("Not configured"));
+    return;
+  }
+  const url = extractURL(raw);
+  if (!url) {
+    notchResult.value = {
+      id,
+      phase: "error",
+      short: "",
+      original: "",
+      copied: false,
+      error: tr("No valid URL found."),
+      expiresAt: Date.now() + 6_000,
+    };
+    $metrix.invalidate();
+    if (canNotchSetState.value) {
+      void $metrix.notch?.setState?.("expanded", { durationMs: 4000 })?.catch(() => {});
+    }
+    notifyFallback("Sink", tr("No valid URL found."));
+    return;
+  }
+  notchResult.value = {
+    id,
+    phase: "busy",
+    short: "",
+    original: url,
+    copied: false,
+    error: "",
+    expiresAt: Date.now() + 15_000,
+  };
+  $metrix.invalidate();
+
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15_000);
+  try {
+    const short = isServiceLink(url) ? url : await createLink(url, ctl.signal);
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(short);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+    draftRevision++;
+    batch(() => {
+      linkDraft.value = url;
+      linkState.value = {
+        phase: copied ? "copied" : "ready",
+        result: short,
+        error: copied ? "" : tr("Link created. Couldn't copy it. Click to copy again."),
+      };
+      notchResult.value = {
+        id,
+        phase: "done",
+        short,
+        original: url,
+        copied,
+        error: "",
+        expiresAt: Date.now() + 10_000,
+      };
+    });
+    $metrix.invalidate();
+    if (canNotchSetState.value) {
+      void $metrix.notch?.setState?.("expanded", { durationMs: 6000 })?.catch(() => {});
+    }
+    notifyFallback(`Sink · ${copied ? tr("Copied") : tr("Shorten URL")}`, short);
+  } catch (error) {
+    const message = ctl.signal.aborted
+      ? tr("The request timed out. Try again.")
+      : error instanceof Error
+        ? error.message
+        : String(error);
+    notchResult.value = {
+      id,
+      phase: "error",
+      short: "",
+      original: url,
+      copied: false,
+      error: message,
+      expiresAt: Date.now() + 8_000,
+    };
+    $metrix.invalidate();
+    if (canNotchSetState.value) {
+      void $metrix.notch?.setState?.("expanded", { durationMs: 5000 })?.catch(() => {});
+    }
+    notifyFallback("Sink", message);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function handleShortcut(): Promise<void> {
+  let text = "";
+  try {
+    text = await navigator.clipboard.readText();
+  } catch {
+    text = "";
+  }
+  await shortenExternalURL(text);
+}
+
+export async function handleTransferDrop(event: {
+  failed?: boolean;
+  items?: { type: string; data: ArrayBuffer }[][];
+}): Promise<void> {
+  if (event.failed) return;
+  const decoder = new TextDecoder();
+  for (const item of event.items ?? []) {
+    for (const type of ["text/uri-list", "text/plain"]) {
+      const rep = item.find((entry) => entry.type === type);
+      if (!rep) continue;
+      const text = decoder.decode(rep.data);
+      const url =
+        type === "text/uri-list"
+          ? text.split(/\r?\n/).map(validURL).find(Boolean)
+          : extractURL(text);
+      if (url) return shortenExternalURL(url);
+    }
+  }
+  await shortenExternalURL("");
 }
 
 export async function prefillLink(): Promise<void> {
