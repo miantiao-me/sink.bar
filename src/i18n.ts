@@ -20,11 +20,12 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Direct: "直接访问",
     "Drop a URL here to shorten": "将链接拖放到此处即可缩短",
     "Enter an HTTP or HTTPS URL.": "请输入 HTTP 或 HTTPS 链接。",
+    "Instance URL must be an http:// or https:// URL without credentials.":
+      "实例 URL 必须是 http:// 或 https:// 网址，且不能包含用户名或密码。",
     "Invalid Sink link response.": "Sink 链接响应无效。",
     "Invalid Sink response.": "Sink 响应无效。",
     "Link created. Couldn't copy it. Click to copy again.":
       "链接已创建，但无法复制。点击再次复制。",
-    Links: "链接",
     "Loading Sink…": "正在加载 Sink…",
     "Loading statistics…": "正在加载统计数据…",
     "No valid URL found.": "未找到有效的链接。",
@@ -33,6 +34,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Open Settings": "打开设置",
     "Open Sink": "打开 Sink",
     "Open Sink to configure your account.": "打开 Sink 看板以配置账户。",
+    "Open Sink to shorten links.": "打开 Sink 看板即可缩短链接。",
     "Open in Sink": "在 Sink 中打开",
     "Paste a URL": "粘贴链接",
     Range: "时间范围",
@@ -48,6 +50,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Sink request failed: HTTP {status}": "Sink 请求失败：HTTP {status}",
     "The request timed out.": "请求超时。",
     "The request timed out. Try again.": "请求超时，请重试。",
+    "The site token lacks permission for this action.": "此站点令牌缺少执行该操作的权限。",
     "The site token was rejected.": "站点令牌被拒绝。",
     "Top links": "热门链接",
     "Try again": "重试",
@@ -57,6 +60,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Visitors and visits by day": "按天统计的访客和访问",
     "Visitors and visits by hour": "按小时统计的访客和访问",
     Visits: "访问",
+    "Visits by day": "按天统计的访问",
+    "Visits by hour": "按小时统计的访问",
     "down {p}": "下降 {p}",
     new: "新增",
     "up {p}": "上升 {p}",
@@ -80,11 +85,12 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Direct: "直接造訪",
     "Drop a URL here to shorten": "將網址拖放到此處即可縮短",
     "Enter an HTTP or HTTPS URL.": "請輸入 HTTP 或 HTTPS 網址。",
+    "Instance URL must be an http:// or https:// URL without credentials.":
+      "實例 URL 必須是 http:// 或 https:// 網址，且不能包含使用者名稱或密碼。",
     "Invalid Sink link response.": "Sink 連結回應無效。",
     "Invalid Sink response.": "Sink 回應無效。",
     "Link created. Couldn't copy it. Click to copy again.":
       "連結已建立，但無法拷貝。按一下再次拷貝。",
-    Links: "連結",
     "Loading Sink…": "正在載入 Sink…",
     "Loading statistics…": "正在載入統計資料…",
     "No valid URL found.": "找不到有效的網址。",
@@ -93,6 +99,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Open Settings": "開啟設定",
     "Open Sink": "開啟 Sink",
     "Open Sink to configure your account.": "開啟 Sink 看板以設定帳號。",
+    "Open Sink to shorten links.": "開啟 Sink 看板即可縮短連結。",
     "Open in Sink": "在 Sink 中開啟",
     "Paste a URL": "貼上網址",
     Range: "時間範圍",
@@ -108,6 +115,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Sink request failed: HTTP {status}": "Sink 請求失敗：HTTP {status}",
     "The request timed out.": "請求逾時。",
     "The request timed out. Try again.": "請求逾時，請再試一次。",
+    "The site token lacks permission for this action.": "此網站權杖缺少執行該操作的權限。",
     "The site token was rejected.": "網站權杖遭拒。",
     "Top links": "熱門連結",
     "Try again": "重試",
@@ -117,6 +125,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Visitors and visits by day": "按天統計的訪客和造訪",
     "Visitors and visits by hour": "按小時統計的訪客和造訪",
     Visits: "造訪",
+    "Visits by day": "按天統計的造訪",
+    "Visits by hour": "按小時統計的造訪",
     "down {p}": "下降 {p}",
     new: "新增",
     "up {p}": "上升 {p}",
@@ -140,11 +150,12 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Direct: "直接",
     "Drop a URL here to shorten": "URL をここにドロップして短縮",
     "Enter an HTTP or HTTPS URL.": "HTTP または HTTPS の URL を入力してください。",
+    "Instance URL must be an http:// or https:// URL without credentials.":
+      "インスタンス URL は認証情報を含まない http:// または https:// の URL にしてください。",
     "Invalid Sink link response.": "Sink のリンク応答が無効です。",
     "Invalid Sink response.": "Sink の応答が無効です。",
     "Link created. Couldn't copy it. Click to copy again.":
       "リンクを作成しましたが、コピーできませんでした。クリックしてもう一度コピーしてください。",
-    Links: "リンク",
     "Loading Sink…": "Sink を読み込み中…",
     "Loading statistics…": "統計を読み込み中…",
     "No valid URL found.": "有効な URL が見つかりません。",
@@ -153,6 +164,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Open Settings": "設定を開く",
     "Open Sink": "Sink を開く",
     "Open Sink to configure your account.": "Sink を開いてアカウントを設定してください。",
+    "Open Sink to shorten links.": "Sink を開いてリンクを短縮してください。",
     "Open in Sink": "Sink で開く",
     "Paste a URL": "URL を貼り付け",
     Range: "期間",
@@ -171,6 +183,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "The request timed out.": "リクエストがタイムアウトしました。",
     "The request timed out. Try again.":
       "リクエストがタイムアウトしました。もう一度お試しください。",
+    "The site token lacks permission for this action.":
+      "このサイトトークンにはこの操作の権限がありません。",
     "The site token was rejected.": "サイトトークンが拒否されました。",
     "Top links": "上位のリンク",
     "Try again": "再試行",
@@ -180,6 +194,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Visitors and visits by day": "日ごとの訪問者と訪問",
     "Visitors and visits by hour": "時間ごとの訪問者と訪問",
     Visits: "訪問",
+    "Visits by day": "日ごとの訪問",
+    "Visits by hour": "時間ごとの訪問",
     "down {p}": "{p} 減少",
     new: "新規",
     "up {p}": "{p} 増加",
@@ -203,11 +219,12 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Direct: "직접",
     "Drop a URL here to shorten": "URL을 여기에 놓아 줄이기",
     "Enter an HTTP or HTTPS URL.": "HTTP 또는 HTTPS URL을 입력하세요.",
+    "Instance URL must be an http:// or https:// URL without credentials.":
+      "인스턴스 URL은 자격 증명이 없는 http:// 또는 https:// URL이어야 합니다.",
     "Invalid Sink link response.": "Sink 링크 응답이 올바르지 않습니다.",
     "Invalid Sink response.": "Sink 응답이 올바르지 않습니다.",
     "Link created. Couldn't copy it. Click to copy again.":
       "링크를 만들었지만 복사하지 못했습니다. 클릭해 다시 복사하세요.",
-    Links: "링크",
     "Loading Sink…": "Sink를 불러오는 중…",
     "Loading statistics…": "통계를 불러오는 중…",
     "No valid URL found.": "유효한 URL을 찾을 수 없습니다.",
@@ -216,6 +233,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Open Settings": "설정 열기",
     "Open Sink": "Sink 열기",
     "Open Sink to configure your account.": "Sink를 열어 계정을 설정하세요.",
+    "Open Sink to shorten links.": "Sink를 열어 링크를 줄이세요.",
     "Open in Sink": "Sink에서 열기",
     "Paste a URL": "URL 붙여넣기",
     Range: "기간",
@@ -233,6 +251,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Sink request failed: HTTP {status}": "Sink 요청 실패: HTTP {status}",
     "The request timed out.": "요청 시간이 초과되었습니다.",
     "The request timed out. Try again.": "요청 시간이 초과되었습니다. 다시 시도하세요.",
+    "The site token lacks permission for this action.":
+      "이 사이트 토큰에는 이 작업에 대한 권한이 없습니다.",
     "The site token was rejected.": "사이트 토큰이 거부되었습니다.",
     "Top links": "인기 링크",
     "Try again": "다시 시도",
@@ -242,6 +262,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Visitors and visits by day": "일별 방문자 및 방문",
     "Visitors and visits by hour": "시간별 방문자 및 방문",
     Visits: "방문",
+    "Visits by day": "일별 방문",
+    "Visits by hour": "시간별 방문",
     "down {p}": "{p} 감소",
     new: "신규",
     "up {p}": "{p} 증가",
@@ -251,7 +273,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
 };
 
 export function matchLocale(tag: string): Locale | null {
-  const lower = tag.trim().toLowerCase().replaceAll("_", "-");
+  const lower = tag.trim().toLowerCase().split(".")[0].replaceAll("_", "-");
   if (/^zh-(hant|tw|hk|mo)(?:-|$)/.test(lower)) return "zh-Hant";
   if (/^zh(?:-|$)/.test(lower)) return "zh-Hans";
   if (/^ja(?:-|$)/.test(lower)) return "ja";
@@ -277,13 +299,21 @@ function detectLanguage(): Locale {
 export const currentLocale = signal<Locale>(detectLanguage());
 
 export async function initLocale(): Promise<void> {
-  if (typeof $metrix === "undefined" || !(await $metrix.caniuse?.("app.locale"))) return;
-  const raw = await $metrix.system?.("app.locale");
-  if (!raw) return;
-  const next = matchLocale(raw) ?? "en";
+  let next: Locale | null = null;
+  if (typeof $metrix !== "undefined") {
+    try {
+      if (await $metrix.caniuse?.("app.locale")) {
+        const raw = await $metrix.system?.("app.locale");
+        if (raw) next = matchLocale(raw) ?? "en";
+      }
+    } catch {
+      // Fall back to navigator languages when host locale APIs fail.
+    }
+  }
+  if (!next) next = detectLanguage();
   if (next !== currentLocale.value) {
     currentLocale.value = next;
-    $metrix.invalidate();
+    if (typeof $metrix !== "undefined") $metrix.invalidate();
   }
 }
 

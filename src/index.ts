@@ -6,6 +6,7 @@ import {
   handleShortcut,
   initCapabilities,
   initEndpoints,
+  isLinux,
   launchRefresh,
   loading,
   prefillLink,
@@ -13,11 +14,21 @@ import {
   resetPanel,
   shortenExternalURL,
   stale,
+  stop,
 } from "./state.ts";
-import { notchTree, panelTree, trayTree, widgetData, widgetSummary } from "./views.ts";
+import {
+  notchTree,
+  panelTree,
+  startMediaListeners,
+  stopMediaListeners,
+  trayTree,
+  widgetData,
+  widgetSummary,
+} from "./views.ts";
 
 export async function scheduled(env: MetrixEnv): Promise<void> {
   initEndpoints(env);
+  await initCapabilities();
   if (!env.reason || env.reason === "initial") await refresh();
   else launchRefresh();
 }
@@ -28,7 +39,7 @@ export function render(env: MetrixEnv) {
   return {
     tray: trayTree(),
     panel: panelTree(),
-    notch: notchTree(),
+    ...(isLinux() ? {} : { notch: notchTree() }),
     widget: {
       small: widgetSummary("small", data),
       medium: widgetSummary("medium", data),
@@ -43,7 +54,13 @@ export async function event(name: string, payload?: MetrixEventPayload): Promise
   }
   if (name === "lifecycle") {
     if (payload?.type === "start") {
+      startMediaListeners();
       await Promise.all([initLocale(), initCapabilities()]);
+      return;
+    }
+    if (payload?.type === "stop") {
+      await stop();
+      stopMediaListeners();
       return;
     }
     if (payload?.type === "collapse") bumpClipboardEpoch();

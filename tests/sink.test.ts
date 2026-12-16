@@ -1,8 +1,19 @@
-import { count, percent } from "../src/format.ts";
 import assert from "node:assert/strict";
 import { beforeEach, test, vi } from "vite-plus/test";
-import type { TreeNode } from "../src/bridge.ts";
+import { C, renderRootChildren, type TreeNode } from "../src/bridge.ts";
+import { bucketize, count, countryName, percent, SPANS, spanWindow } from "../src/format.ts";
+import { BRAND } from "../src/icons.ts";
 import { event, render, scheduled } from "../src/index.ts";
+import { setRange, shortenExternalURL } from "../src/state.ts";
+
+const { media, reducedMedia } = vi.hoisted(() => {
+  const darkQuery = Object.assign(new EventTarget(), { matches: false });
+  const motionQuery = Object.assign(new EventTarget(), { matches: false });
+  vi.stubGlobal("matchMedia", (q: string) =>
+    q.includes("reduced-motion") ? motionQuery : darkQuery,
+  );
+  return { media: darkQuery, reducedMedia: motionQuery };
+});
 
 function collectText(node: TreeNode | string | null | undefined): string {
   if (!node) return "";
@@ -23,7 +34,14 @@ function findNode(
   return null;
 }
 
-function setupHost(options: { secret?: string; locale?: string; clipboardText?: string } = {}) {
+function setupHost(
+  options: {
+    secret?: string;
+    locale?: string;
+    clipboardText?: string;
+    navigatorLanguages?: string[];
+  } = {},
+) {
   const storage = new Map<string, string>();
   let clipboardText = options.clipboardText ?? "";
   let clipboardWrites = 0;
@@ -40,11 +58,11 @@ function setupHost(options: { secret?: string; locale?: string; clipboardText?: 
   });
 
   vi.stubGlobal("navigator", {
-    languages: ["en-US"],
-    language: "en-US",
+    languages: options.navigatorLanguages ?? ["en-US"],
+    language: (options.navigatorLanguages ?? ["en-US"])[0] ?? "en-US",
     clipboard: {
-      readText: vi.fn(async () => clipboardText),
-      writeText: vi.fn(async (text: string) => {
+      readText: vi.fn<() => Promise<string>>(async () => clipboardText),
+      writeText: vi.fn<(text: string) => Promise<void>>(async (text: string) => {
         if (clipboardWriteFail) throw new Error("clipboard denied");
         clipboardText = text;
         clipboardWrites++;
@@ -52,10 +70,12 @@ function setupHost(options: { secret?: string; locale?: string; clipboardText?: 
     },
   });
 
-  const invalidate = vi.fn();
-  const openURL = vi.fn();
-  const togglePanel = vi.fn();
-  const system = vi.fn(async () => options.locale ?? "en-US");
+  const invalidate = vi.fn<() => void>();
+  const openURL = vi.fn<(url: string) => void>();
+  const togglePanel = vi.fn<() => void>();
+  const system = vi.fn<(command: "app.locale") => Promise<string>>(
+    async () => options.locale ?? "en-US",
+  );
 
   vi.stubGlobal("$metrix", {
     platform: "darwin",
@@ -77,13 +97,20 @@ function setupHost(options: { secret?: string; locale?: string; clipboardText?: 
     setClipboardWriteFail: (fail: boolean) => {
       clipboardWriteFail = fail;
     },
+    storage,
     system,
     openURL,
   };
 }
 
 beforeEach(async () => {
+  await event("lifecycle", { type: "stop" });
+  media.matches = false;
+  media.dispatchEvent(new Event("change"));
+  reducedMedia.matches = false;
+  reducedMedia.dispatchEvent(new Event("change"));
   setupHost();
+  setRange(0);
   await event("lifecycle", { type: "start" });
   render({ inputs: {} });
 });
@@ -320,8 +347,10 @@ test("shortens the first URL from native notch transfer representations", async 
 
 test("retries a conflicted global shortcut and unregisters only a successful binding", async () => {
   setupHost();
-  const registerShortcut = vi.fn(async () => {}).mockRejectedValueOnce(new Error("conflict"));
-  const unregisterShortcut = vi.fn(async () => {});
+  const registerShortcut = vi
+    .fn<(acc: string) => Promise<void>>(async () => {})
+    .mockRejectedValueOnce(new Error("conflict"));
+  const unregisterShortcut = vi.fn<(acc: string) => Promise<void>>(async () => {});
   Object.assign($metrix, { registerShortcut, unregisterShortcut, caniuse: async () => true });
   await event("lifecycle", { type: "start" });
   const env = { inputs: { shortenShortcut: "Alt+Shift+K" } };
@@ -346,7 +375,7 @@ test("keeps extreme counts and changes readable in compact views", () => {
 });
 
 test("opens settings from setup and recovers from an analytics failure with retry", async () => {
-  const open = vi.fn();
+  const open = vi.fn<(opts?: { section?: string }) => Promise<void>>(async () => {});
   Object.assign($metrix, {
     caniuse: async (name: string) => name === "settings.open",
     settings: { open },
@@ -361,6 +390,8 @@ test("opens settings from setup and recovers from an analytics failure with retr
   vi.stubGlobal("fetch", async () => new Response("{}", { status: 401 }));
   await scheduled(env);
   assert.equal(control("shorten-button")!.props.disabled, true);
+  assert.match(collectText(render(env).panel), /Try again/);
+  assert.match(collectText(render(env).panel), /Open Settings/);
   (control("open-settings")!.props.onClick as () => void)();
   assert.equal(open.mock.calls.length, 2);
   vi.stubGlobal("fetch", async (input: string | URL) => {
@@ -374,4 +405,433 @@ test("opens settings from setup and recovers from an analytics failure with retr
   assert.equal(control("retry")!.props.disabled, true);
   await vi.waitFor(() => assert.equal(control("retry"), null));
   assert.equal(render(env).tray.title, "12");
+});
+
+const BANNED_PANEL_TYPES = new Set([
+  "Button",
+  "Switch",
+  "Segmented",
+  "Tabs",
+  "TextInput",
+  "Select",
+  "Slider",
+  "Divider",
+  "AlertDialog",
+]);
+
+function walkTree(
+  node: TreeNode | string | null | undefined,
+  visit: (node: TreeNode) => void,
+): void {
+  if (!node || typeof node === "string") return;
+  visit(node);
+  for (const child of node.children) walkTree(child, visit);
+}
+
+function assertPanelContracts(panel: TreeNode): void {
+  const shortcuts = (panel.props.shortcuts ?? {}) as Record<string, unknown>;
+  assert.equal("CmdOrCtrl+," in shortcuts, false, "must not bind host shortcut CmdOrCtrl+,");
+
+  walkTree(panel, (node) => {
+    assert.equal(
+      BANNED_PANEL_TYPES.has(node.type),
+      false,
+      `banned native control in panel: ${node.type}`,
+    );
+    if (node.type === "Chart") {
+      assert.ok(
+        typeof node.props.label === "string" && node.props.label.length > 0,
+        "Chart must provide accessible label",
+      );
+      assert.ok(
+        typeof node.props.focusRingColor === "string" && node.props.focusRingColor.length > 0,
+        "Panel Chart must provide focusRingColor",
+      );
+    }
+    if (node.props.disabled === true) {
+      assert.equal(node.props.hover, undefined, `disabled ${node.type} must not declare hover`);
+      assert.equal(node.props.pressed, undefined, `disabled ${node.type} must not declare pressed`);
+      assert.equal(
+        node.props.dimDisabled,
+        false,
+        `disabled ${node.type} must opt out of dimDisabled`,
+      );
+    }
+    if (node.type === "ButtonBase" && typeof node.props.tooltip === "string") {
+      const visible = collectText(node).trim();
+      if (visible) {
+        assert.notEqual(
+          node.props.tooltip,
+          visible,
+          `ButtonBase duplicates visible text in tooltip: ${visible}`,
+        );
+      }
+    }
+  });
+}
+
+function assertWidgetNoCallbacks(widget: TreeNode): void {
+  walkTree(widget, (node) => {
+    for (const [k, v] of Object.entries(node.props)) {
+      assert.notEqual(typeof v, "function", `widget ${node.type} must not carry callback ${k}`);
+    }
+    if (node.type === "Chart") {
+      assert.ok(
+        typeof node.props.label === "string" && node.props.label.length > 0,
+        "widget Chart must provide accessible label",
+      );
+    }
+  });
+}
+
+test("uses clean vector brand mark, preserves numeric bridge props, satisfies UI contracts, and renders Windows widget layouts", async () => {
+  // Brand SVG is clean centered 64x64 vector using only explicit absolute commands.
+  assert.ok(BRAND.length < 400, "BRAND SVG must not be a rasterized pseudo-vector");
+  assert.match(BRAND, /viewBox="0 0 64 64"/);
+  const pathMatch = BRAND.match(/d="([^"]+)"/);
+  assert.ok(pathMatch);
+  assert.match(pathMatch[1], /^[MLQHVZ0-9.\s]+$/);
+
+  // Bridge preserves numeric props and Preact/tree key.
+  const rendered = renderRootChildren(C("Box", { key: "num-box", width: 42, height: 18 }));
+  const box = rendered[0] as TreeNode;
+  assert.equal(box.key, "num-box");
+  assert.equal(typeof box.props.width, "number");
+  assert.equal(box.props.width, 42);
+
+  setupHost({ secret: "contract-token" });
+  Object.assign($metrix, { caniuse: async () => true });
+  const nowHour = new Date().toISOString().slice(0, 13).replace("T", " ");
+  vi.stubGlobal("fetch", async (input: string | URL) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/api/stats/counters") {
+      return Response.json({ data: [{ visits: 120, visitors: 80, referers: 12 }] });
+    }
+    if (url.pathname === "/api/stats/views") {
+      return Response.json({ data: [{ time: nowHour, visits: 120, visitors: 80 }] });
+    }
+    if (url.pathname === "/api/stats/metrics") {
+      const type = url.searchParams.get("type");
+      if (type === "slug") return Response.json({ data: [{ name: "docs", count: 120 }] });
+      if (type === "referer")
+        return Response.json({ data: [{ name: "https://github.com/", count: 60 }] });
+      return Response.json({ data: [{ name: "US", count: 90 }] });
+    }
+    return Response.json({ data: [] });
+  });
+  await event("lifecycle", { type: "start" });
+  const env = { inputs: { baseURL: "https://sink.cool" } };
+  await scheduled(env);
+
+  const mainView = render(env);
+  assertPanelContracts(mainView.panel);
+  for (const w of Object.values(mainView.widget)) assertWidgetNoCallbacks(w);
+
+  // Brand icons use standard uniform sizes (14 in footer & widget heading).
+  const footerBrand = findNode(mainView.panel, (n) => n.type === "Icon" && n.props.svg === BRAND);
+  assert.equal(footerBrand?.props.width, 14);
+  const widgetBrand = findNode(
+    mainView.widget.small,
+    (n) => n.type === "Icon" && n.props.svg === BRAND,
+  );
+  assert.equal(widgetBrand?.props.size, 14);
+
+  // Windows three widget layouts: wide small, square medium, large with top links.
+  Object.assign($metrix, { platform: "windows" });
+  const winView = render(env);
+  assert.ok(
+    findNode(winView.widget.small, (n) => n.type === "Row" && n.props.gap === 12),
+    "expected Windows wide small card layout",
+  );
+  assert.equal(
+    findNode(winView.widget.medium, (n) => n.type === "Row" && n.props.gap === 12),
+    null,
+    "expected Windows square medium card layout",
+  );
+  assert.match(collectText(winView.widget.medium), /120/);
+  assert.match(collectText(winView.widget.large), /Top links/);
+  assert.match(collectText(winView.widget.large), /\d{2}:\d{2}/);
+
+  // Analytics view + higher-contrast light viewsBar + Escape back.
+  const analyticsBtn = findNode(mainView.panel, (n) => n.key === "analytics")!;
+  (analyticsBtn.props.onClick as () => void)();
+  const analyticsPanel = render(env).panel;
+  assertPanelContracts(analyticsPanel);
+  const chart = findNode(analyticsPanel, (n) => n.type === "Chart")!;
+  const chartSeries = chart.props.series as { color: string }[];
+  assert.equal(chartSeries[0].color, "#1b8a47");
+
+  (analyticsPanel.props.shortcuts as Record<string, () => void>).Escape();
+  await Promise.resolve();
+  assert.ok(findNode(render(env).panel, (n) => n.key === "commands-0"));
+
+  // Connect page contracts & placeholder box when widget trend has < 2 points.
+  assertPanelContracts(render({ inputs: {} }).panel);
+  vi.stubGlobal("fetch", async (input: string | URL) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/api/stats/counters") {
+      return Response.json({ data: [{ visits: 1, visitors: 1, referers: 0 }] });
+    }
+    return new Response("{}", { status: 500 });
+  });
+  setupHost({ secret: "contract-token-2" });
+  await scheduled(env);
+  assert.ok(findNode(render(env).widget.small, (n) => n.type === "Box" && n.props.height === 30));
+});
+
+test("does not highlight first link on prefilled URL and Esc dismisses Preview", async () => {
+  setupHost({
+    secret: "prefill-token",
+    clipboardText: "https://example.com/long-article",
+  });
+  vi.stubGlobal("fetch", async (input: string | URL, init?: RequestInit) => {
+    const url = new URL(String(input));
+    if (init?.method === "POST" && url.pathname === "/api/link/create") {
+      return Response.json({ shortLink: "https://sink.cool/new1" });
+    }
+    if (url.pathname === "/api/stats/counters") {
+      return Response.json({ data: [{ visits: 10, visitors: 5, referers: 1 }] });
+    }
+    if (url.pathname === "/api/stats/metrics" && url.searchParams.get("type") === "slug") {
+      return Response.json({ data: [{ name: "first", count: 10 }] });
+    }
+    return Response.json({ data: [] });
+  });
+
+  const env = { inputs: { baseURL: "https://sink.cool" } };
+  await scheduled(env);
+  assert.equal(
+    findNode(render(env).panel, (n) => n.props.current === "item")?.props.label,
+    "sink.cool/first",
+  );
+
+  await event("lifecycle", { type: "expand" });
+  await Promise.resolve();
+  const afterPrefill = render(env).panel;
+  assert.equal(
+    findNode(afterPrefill, (n) => n.key === "shorten-url")?.props.value,
+    "https://example.com/long-article",
+  );
+  assert.equal(
+    findNode(afterPrefill, (n) => n.props.current === "item"),
+    null,
+  );
+
+  const btn = findNode(afterPrefill, (n) => n.key === "shorten-button")!;
+  (btn.props.onClick as () => void)();
+  await vi.waitFor(() =>
+    assert.match(collectText(render(env).panel), /https:\/\/sink\.cool\/new1/),
+  );
+  (render(env).panel.props.shortcuts as Record<string, () => void>).Escape();
+  await Promise.resolve();
+  assert.doesNotMatch(collectText(render(env).panel), /https:\/\/sink\.cool\/new1/);
+});
+
+test("isolates concurrent shortenExternalURL calls, session switches, and stop lifecycle", async () => {
+  const host = setupHost({ secret: "race-1" });
+  const registerShortcut = vi.fn<(acc: string) => Promise<void>>(async () => {});
+  const unregisterShortcut = vi.fn<(acc: string) => Promise<void>>(async () => {});
+  Object.assign($metrix, {
+    caniuse: async () => true,
+    registerShortcut,
+    unregisterShortcut,
+    outputs: () => ({ notch: "expanded" }),
+  });
+  await event("lifecycle", { type: "start" });
+
+  const env = { inputs: { baseURL: "https://sink.cool", shortenShortcut: "Alt+Shift+S" } };
+  render(env);
+  await Promise.resolve();
+
+  let resolveFirst!: (res: Response) => void;
+  let call = 0;
+  const aborted: boolean[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((_input: string | URL, init?: RequestInit) => {
+      call++;
+      init?.signal?.addEventListener("abort", () => aborted.push(true));
+      if (call === 1) {
+        return new Promise<Response>((resolve) => {
+          resolveFirst = resolve;
+        });
+      }
+      return Promise.resolve(Response.json({ shortLink: "https://sink.cool/second" }));
+    }),
+  );
+
+  const first = shortenExternalURL("https://example.com/first");
+  const second = shortenExternalURL("https://example.com/second");
+  await second;
+  resolveFirst(Response.json({ shortLink: "https://sink.cool/first" }));
+  await first;
+
+  assert.equal(host.getClipboard(), "https://sink.cool/second");
+  assert.equal(aborted.length, 1);
+
+  // Switching session cancels in-flight external shorten.
+  let resolveThird!: (res: Response) => void;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveThird = resolve;
+        }),
+    ),
+  );
+  const third = shortenExternalURL("https://example.com/third");
+  Object.assign($metrix, { secret: () => "race-2" });
+  render(env);
+  resolveThird(Response.json({ shortLink: "https://sink.cool/third" }));
+  await third;
+  assert.equal(host.getClipboard(), "https://sink.cool/second");
+
+  // Stop unregisters shortcut and removes matchMedia listener.
+  await event("lifecycle", { type: "stop" });
+  assert.deepEqual(unregisterShortcut.mock.calls, [["Alt+Shift+S"]]);
+  media.matches = true;
+  media.dispatchEvent(new Event("change"));
+  assert.equal(render(env).panel.props.theme, "white");
+});
+
+test("round-trips light -> dark -> light, hides notch on Linux, and renders compact 14px notch icons", async () => {
+  vi.useFakeTimers();
+  try {
+    const setState = vi.fn<() => Promise<void>>(async () => {});
+    setupHost({ secret: "notch-token" });
+    Object.assign($metrix, {
+      caniuse: async (cap: string) => cap !== "render.notch.transfer",
+      outputs: () => ({ notch: "expanded" }),
+      notch: { setState },
+    });
+    await event("lifecycle", { type: "start" });
+
+    // Unconfigured notch shows account configuration hint.
+    Object.assign($metrix, { secret: () => "" });
+    const unconfNotch = render({ inputs: { baseURL: "https://sink.cool" } }).notch!;
+    assert.match(collectText(unconfNotch.expanded), /Open Sink to configure your account\./);
+    assert.equal("onTransferDrop" in unconfNotch, false);
+
+    // Configured without transfer capability shows non-drop hint.
+    Object.assign($metrix, { secret: () => "notch-token" });
+    const env = { inputs: { baseURL: "https://sink.cool" } };
+    const noDropNotch = render(env).notch!;
+    assert.match(collectText(noDropNotch.expanded), /Open Sink to shorten links\./);
+
+    // Light -> Dark -> Light round-trip.
+    media.matches = false;
+    media.dispatchEvent(new Event("change"));
+    await Promise.resolve();
+    const light1 = JSON.stringify(render(env).panel);
+    media.matches = true;
+    media.dispatchEvent(new Event("change"));
+    await Promise.resolve();
+    assert.equal(render(env).panel.props.theme, "vantablack");
+    media.matches = false;
+    media.dispatchEvent(new Event("change"));
+    await Promise.resolve();
+    assert.equal(JSON.stringify(render(env).panel), light1);
+
+    // Shortening shows 14px icon in compact.trailing and expires via timer.
+    vi.stubGlobal("fetch", async () => Response.json({ shortLink: "https://sink.cool/ok" }));
+    await shortenExternalURL("https://example.com/ok");
+    const doneNotch = render(env).notch!;
+    assert.equal(doneNotch.compact.trailing?.type, "Icon");
+    assert.equal(doneNotch.compact.trailing?.props.name, "ri:check-line");
+    assert.equal(doneNotch.compact.trailing?.props.width, 14);
+    assert.equal(setState.mock.calls.length, 1);
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    assert.equal(render(env).notch?.activity, undefined);
+
+    // Linux hides notch and skips notch.setState.
+    Object.assign($metrix, { platform: "linux" });
+    const prevSetState = setState.mock.calls.length;
+    await shortenExternalURL("https://example.com/linux");
+    assert.equal("notch" in render(env), false);
+    assert.equal(setState.mock.calls.length, prevSetState);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("blocks invalid baseURL, maps 403/404/429 errors, persists sink.cfg, preserves tray day, and supports DST/reduced motion", async () => {
+  const host = setupHost({ secret: "sec-token", navigatorLanguages: ["zh-CN"] });
+  const fetchMock = vi.fn<typeof fetch>();
+  vi.stubGlobal("fetch", fetchMock);
+
+  for (const badBase of [
+    "javascript:alert(1)",
+    "file:///etc/passwd",
+    "https://user:pass@sink.cool",
+  ]) {
+    const env = { inputs: { baseURL: badBase } };
+    await scheduled(env);
+    const view = render(env);
+    assert.equal(fetchMock.mock.calls.length, 0);
+    assert.equal(host.openURL.mock.calls.length, 0);
+    assert.match(
+      collectText(view.panel),
+      /Instance URL must be an http:\/\/ or https:\/\/ URL without credentials\./,
+    );
+  }
+
+  // 403, 404, 429 error mapping
+  const env = { inputs: { baseURL: "https://sink.cool" } };
+  for (const [status, pattern] of [
+    [403, /lacks permission/],
+    [404, /not found/i],
+    [429, /rate limit/i],
+  ] as const) {
+    setupHost({ secret: `err-${status}` });
+    vi.stubGlobal("fetch", async () => new Response("{}", { status }));
+    await scheduled(env);
+    assert.match(collectText(render(env).panel), pattern);
+  }
+
+  // sink.cfg persistence & tray 24h count preserved while uncached range loads
+  const cfgHost = setupHost({ secret: "cfg-token" });
+  vi.stubGlobal("fetch", async (input: string | URL) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/api/stats/counters") {
+      return Response.json({ data: [{ visits: 77, visitors: 30, referers: 4 }] });
+    }
+    return Response.json({ data: [] });
+  });
+  await scheduled(env);
+  assert.equal(render(env).tray.title, "77");
+  vi.stubGlobal("fetch", () => new Promise<Response>(() => {}));
+  setRange(1);
+  assert.equal(cfgHost.storage.get("sink.cfg"), JSON.stringify({ range: 1 }));
+  assert.equal(render(env).tray.title, "77");
+  await event("lifecycle", { type: "stop" });
+
+  // Locale fallback when app.locale throws + Intl.DisplayNames countryName
+  setupHost({ navigatorLanguages: ["zh-CN"] });
+  Object.assign($metrix, {
+    caniuse: async () => {
+      throw new Error("caniuse failed");
+    },
+  });
+  await event("lifecycle", { type: "start" });
+  assert.equal(countryName("US"), "美国");
+  assert.equal(countryName(""), "未知");
+
+  // prefers-reduced-motion disables chart appear animation
+  reducedMedia.matches = true;
+  reducedMedia.dispatchEvent(new Event("change"));
+  const dstNow = new Date("2024-11-03T07:20:00Z");
+  const [, , dstBuckets] = spanWindow(SPANS[0], dstNow, "America/New_York");
+  const values = bucketize(
+    [
+      { x: "2024-11-03T05:00:00Z", y: 4 },
+      { x: "2024-11-03T06:00:00Z", y: 9 },
+    ],
+    dstBuckets,
+    true,
+    "America/New_York",
+  );
+  assert.equal(values[21], 4);
+  assert.equal(values[22], 9);
 });

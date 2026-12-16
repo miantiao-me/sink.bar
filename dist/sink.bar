@@ -1,9 +1,9 @@
-<bar protocol-version="0" min-app-version="0.4.1"
+<bar protocol-version="0" min-app-version="0.4.7"
      widget="true"
      notch="true"
      category="analytics"
-     version="1.4.0"
-     icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22192%22%20height%3D%22192%22%20viewBox%3D%220%200%20192%20192%22%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.2%22%20d%3D%22M101%2045h1v1H101zM99%2048h1v1H99zM98%2050h1v1H98zM106%2053h1v1H106zM95%2055h1v1H95zM94%2057h1v1H94zM105%2059h1v1H105zM90%2064h1v1H90zM104%2066h1v1H104zM104%2067h1v1H104zM87%2069h1v1H87zM86%2071h1v1H86zM103%2073h1v1H103zM83%2076h1v1H83zM82%2078h1v1H82zM102%2079h1v1H102zM102%2080h1v1H102zM102%2084h20v1H102zM78%2085h1v1H78zM77%2087h1v1H77zM74%2092h1v1H74zM121%2092h1v1H121zM120%2094h1v1H120zM71%2097h1v1H71zM117%2099h1v1H117zM116%20101h1v1H116zM68%20103h1v1H68zM70%20107h20v1H70zM89%20111h1v1H89zM89%20112h1v1H89zM109%20113h1v1H109zM108%20115h1v1H108zM88%20118h1v1H88zM105%20120h1v1H105zM104%20122h1v1H104zM87%20124h1v1H87zM87%20125h1v1H87zM99%20131h1v1H99zM86%20132h1v1H86zM96%20136h1v1H96zM85%20138h1v1H85zM93%20141h1v1H93zM92%20143h1v1H92zM90%20146h1v1H90z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.37647%22%20d%3D%22M102%2045h5v1H102zM106%2051h1v1H106zM97%2052h1v1H97zM106%2052h1v1H106zM105%2058h1v1H105zM93%2059h1v1H93zM104%2064h1v1H104zM104%2065h1v1H104zM89%2066h1v1H89zM103%2072h1v1H103zM85%2073h1v1H85zM84%2075h1v1H84zM102%2078h1v1H102zM81%2080h1v1H81zM80%2082h1v1H80zM123%2085h1v1H123zM123%2088h1v1H123zM122%2090h1v1H122zM73%2094h1v1H73zM72%2096h1v1H72zM118%2097h1v1H118zM69%20101h1v1H69zM114%20104h1v1H114zM113%20106h1v1H113zM110%20111h1v1H110zM89%20113h1v1H89zM106%20118h1v1H106zM88%20119h1v1H88zM102%20125h1v1H102zM87%20126h1v1H87zM87%20127h1v1H87zM101%20127h1v1H101zM98%20132h1v1H98zM86%20133h1v1H86zM97%20134h1v1H97zM85%20139h1v1H85zM94%20139h1v1H94zM85%20140h1v1H85zM85%20146h5v1H85z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.84706%22%20d%3D%22M101%2046h1v1H101zM106%2047h1v1H106zM98%2051h1v1H98zM97%2053h1v1H97zM104%2061h1v1H104zM92%2062h1v1H92zM89%2067h1v1H89zM103%2068h1v1H103zM88%2069h1v1H88zM103%2069h1v1H103zM86%2072h1v1H86zM102%2075h1v1H102zM81%2081h1v1H81zM101%2081h1v1H101zM80%2083h1v1H80zM123%2086h1v1H123zM77%2088h1v1H77zM122%2089h1v1H122zM76%2090h1v1H76zM121%2091h1v1H121zM118%2096h1v1H118zM117%2098h1v1H117zM115%20101h1v1H115zM90%20110h1v1H90zM110%20110h1v1H110zM109%20112h1v1H109zM89%20116h1v1H89zM106%20117h1v1H106zM105%20119h1v1H105zM88%20122h1v1H88zM88%20123h1v1H88zM87%20130h1v1H87zM94%20138h1v1H94zM93%20140h1v1H93zM85%20144h1v1H85zM90%20145h1v1H90z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M102%2046h4v1H102zM101%2047h5v1H101zM101%2048h5v1H101zM100%2049h6v1H100zM100%2050h6v1H100zM99%2051h7v1H99zM98%2052h8v1H98zM98%2053h7v1H98zM97%2054h8v1H97zM97%2055h8v1H97zM96%2056h9v1H96zM96%2057h9v1H96zM95%2058h10v1H95zM94%2059h11v1H94zM94%2060h11v1H94zM93%2061h11v1H93zM93%2062h11v1H93zM92%2063h12v1H92zM91%2064h13v1H91zM91%2065h13v1H91zM91%2066h12v1H91zM90%2067h13v1H90zM89%2068h14v1H89zM89%2069h14v1H89zM88%2070h15v1H88zM88%2071h15v1H88zM87%2072h16v1H87zM86%2073h17v1H86zM86%2074h17v1H86zM85%2075h17v1H85zM85%2076h17v1H85zM84%2077h18v1H84zM84%2078h18v1H84zM83%2079h19v1H83zM82%2080h19v1H82zM82%2081h19v1H82zM81%2082h20v1H81zM81%2083h20v1H81zM80%2084h21v1H80zM80%2085h42v1H80zM79%2086h44v1H79zM79%2087h44v1H79zM78%2088h45v1H78zM77%2089h45v1H77zM77%2090h45v1H77zM76%2091h45v1H76zM76%2092h44v1H76zM75%2093h45v1H75zM75%2094h44v1H75zM74%2095h45v1H74zM73%2096h45v1H73zM73%2097h44v1H73zM72%2098h45v1H72zM72%2099h45v1H72zM71%20100h45v1H71zM70%20101h45v1H70zM70%20102h45v1H70zM70%20103h44v1H70zM69%20104h45v1H69zM69%20105h44v1H69zM70%20106h43v1H70zM91%20107h21v1H91zM91%20108h20v1H91zM91%20109h20v1H91zM91%20110h19v1H91zM91%20111h19v1H91zM90%20112h19v1H90zM90%20113h18v1H90zM90%20114h18v1H90zM90%20115h17v1H90zM90%20116h17v1H90zM89%20117h17v1H89zM89%20118h17v1H89zM89%20119h16v1H89zM89%20120h15v1H89zM89%20121h15v1H89zM89%20122h14v1H89zM89%20123h14v1H89zM89%20124h13v1H89zM89%20125h12v1H89zM88%20126h13v1H88zM88%20127h13v1H88zM88%20128h12v1H88zM88%20129h11v1H88zM88%20130h11v1H88zM87%20131h11v1H87zM87%20132h11v1H87zM87%20133h10v1H87zM87%20134h9v1H87zM87%20135h9v1H87zM87%20136h8v1H87zM87%20137h8v1H87zM87%20138h7v1H87zM86%20139h8v1H86zM86%20140h7v1H86zM86%20141h6v1H86zM86%20142h6v1H86zM86%20143h5v1H86zM86%20144h5v1H86zM86%20145h4v1H86z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.93725%22%20d%3D%22M106%2046h1v1H106zM100%2048h1v1H100zM99%2050h1v1H99zM105%2053h1v1H105zM105%2054h1v1H105zM96%2055h1v1H96zM105%2055h1v1H105zM95%2057h1v1H95zM93%2060h1v1H93zM90%2066h1v1H90zM103%2066h1v1H103zM103%2067h1v1H103zM87%2071h1v1H87zM84%2076h1v1H84zM83%2078h1v1H83zM101%2080h1v1H101zM79%2085h1v1H79zM122%2085h1v1H122zM78%2087h1v1H78zM75%2092h1v1H75zM120%2092h1v1H120zM74%2094h1v1H74zM119%2094h1v1H119zM72%2097h1v1H72zM117%2097h1v1H117zM71%2099h1v1H71zM69%20103h1v1H69zM114%20103h1v1H114zM68%20105h1v1H68zM69%20106h1v1H69zM111%20108h1v1H111zM90%20111h1v1H90zM108%20113h1v1H108zM107%20115h1v1H107zM104%20120h1v1H104zM103%20122h1v1H103zM88%20124h1v1H88zM102%20124h1v1H102zM88%20125h1v1H88zM101%20125h1v1H101zM99%20129h1v1H99zM98%20131h1v1H98zM96%20134h1v1H96zM86%20136h1v1H86zM95%20136h1v1H95zM86%20137h1v1H86zM86%20138h1v1H86zM92%20141h1v1H92zM91%20143h1v1H91zM85%20145h1v1H85z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.09412%22%20d%3D%22M107%2046h1v1H107zM96%2053h1v1H96zM106%2054h1v1H106zM92%2060h1v1H92zM91%2062h1v1H91zM89%2065h1v1H89zM104%2068h1v1H104zM80%2081h1v1H80zM102%2081h1v1H102zM102%2082h1v1H102zM79%2083h1v1H79zM122%2084h1v1H122zM123%2089h1v1H123zM75%2090h1v1H75zM118%2098h1v1H118zM70%2099h1v1H70zM68%20102h1v1H68zM115%20103h1v1H115zM69%20107h1v1H69zM112%20108h1v1H112zM89%20109h1v1H89zM89%20110h1v1H89zM111%20110h1v1H111zM106%20119h1v1H106zM87%20123h1v1H87zM103%20124h1v1H103zM102%20126h1v1H102zM100%20129h1v1H100zM85%20137h1v1H85zM95%20138h1v1H95zM84%20145h1v1H84z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.55294%22%20d%3D%22M100%2047h1v1H100zM106%2050h1v1H106zM96%2054h1v1H96zM105%2057h1v1H105zM92%2061h1v1H92zM91%2063h1v1H91zM104%2063h1v1H104zM88%2068h1v1H88zM87%2070h1v1H87zM103%2071h1v1H103zM83%2077h1v1H83zM102%2077h1v1H102zM79%2084h1v1H79zM76%2089h1v1H76zM75%2091h1v1H75zM120%2093h1v1H120zM119%2095h1v1H119zM71%2098h1v1H71zM116%20100h1v1H116zM115%20102h1v1H115zM68%20106h1v1H68zM111%20109h1v1H111zM89%20114h1v1H89zM107%20116h1v1H107zM88%20120h1v1H88zM104%20121h1v1H104zM103%20123h1v1H103zM87%20128h1v1H87zM99%20130h1v1H99zM86%20134h1v1H86zM95%20137h1v1H95zM85%20141h1v1H85zM91%20144h1v1H91z%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20opacity%3D%220.71765%22%20d%3D%22M106%2048h1v1H106zM99%2049h1v1H99zM106%2049h1v1H106zM95%2056h1v1H95zM105%2056h1v1H105zM94%2058h1v1H94zM104%2062h1v1H104zM90%2065h1v1H90zM103%2070h1v1H103zM85%2074h1v1H85zM102%2076h1v1H102zM82%2079h1v1H82zM101%2082h1v1H101zM101%2083h1v1H101zM101%2084h1v1H101zM78%2086h1v1H78zM123%2087h1v1H123zM74%2093h1v1H74zM73%2095h1v1H73zM70%20100h1v1H70zM69%20102h1v1H69zM68%20104h1v1H68zM113%20105h1v1H113zM90%20107h1v1H90zM112%20107h1v1H112zM90%20108h1v1H90zM90%20109h1v1H90zM108%20114h1v1H108zM89%20115h1v1H89zM88%20121h1v1H88zM101%20126h1v1H101zM100%20128h1v1H100zM87%20129h1v1H87zM97%20133h1v1H97zM86%20135h1v1H86zM96%20135h1v1H96zM85%20142h1v1H85zM92%20142h1v1H92zM85%20143h1v1H85z%22%2F%3E%3C%2Fsvg%3E"
+     version="1.4.1"
+     icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M36.4%205.5%20Q37.4%203.8%2037.2%205.8%20L34.9%2024.6%20Q34.8%2025.8%2036%2025.8%20L45.2%2025.8%20Q47.2%2025.8%2046.2%2027.5%20L27.6%2058.5%20Q26.6%2060.2%2026.8%2058.2%20L29.1%2039.4%20Q29.2%2038.2%2028%2038.2%20L18.8%2038.2%20Q16.8%2038.2%2017.8%2036.5%20Z%22%2F%3E%3C%2Fsvg%3E"
      description="Track Sink short link visits and traffic."
      license="Apache-2.0"
      homepage="https://github.com/miantiao-me/sink.bar"
@@ -82,9 +82,9 @@
   </docs>
 
   <script apis="app match-media localStorage shell clipboard shortcut share notification"><![CDATA[
-import { batch, computed, signal } from "https://esm.sh/@preact/signals@2.11.3?deps=preact@11.0.1,@preact/signals-core@1.14.4";
-import { h, options, render as render$1 } from "https://esm.sh/preact@11.0.1";
-import undom from "https://esm.sh/undom@0.4.0";
+import { batch, computed, signal } from "https://esm.sh/@preact/signals@2.11.3?deps=preact@11.0.1,@preact/signals-core@1.14.4&target=es2022";
+import { h, options, render as render$1 } from "https://esm.sh/preact@11.0.1?target=es2022";
+import undom from "https://esm.sh/undom@0.4.0?bundle&target=es2022";
 // src/i18n.ts
 var STRINGS = {
 	"zh-Hans": {
@@ -103,10 +103,10 @@ var STRINGS = {
 		Direct: "直接访问",
 		"Drop a URL here to shorten": "将链接拖放到此处即可缩短",
 		"Enter an HTTP or HTTPS URL.": "请输入 HTTP 或 HTTPS 链接。",
+		"Instance URL must be an http:// or https:// URL without credentials.": "实例 URL 必须是 http:// 或 https:// 网址，且不能包含用户名或密码。",
 		"Invalid Sink link response.": "Sink 链接响应无效。",
 		"Invalid Sink response.": "Sink 响应无效。",
 		"Link created. Couldn't copy it. Click to copy again.": "链接已创建，但无法复制。点击再次复制。",
-		Links: "链接",
 		"Loading Sink…": "正在加载 Sink…",
 		"Loading statistics…": "正在加载统计数据…",
 		"No valid URL found.": "未找到有效的链接。",
@@ -115,6 +115,7 @@ var STRINGS = {
 		"Open Settings": "打开设置",
 		"Open Sink": "打开 Sink",
 		"Open Sink to configure your account.": "打开 Sink 看板以配置账户。",
+		"Open Sink to shorten links.": "打开 Sink 看板即可缩短链接。",
 		"Open in Sink": "在 Sink 中打开",
 		"Paste a URL": "粘贴链接",
 		Range: "时间范围",
@@ -130,6 +131,7 @@ var STRINGS = {
 		"Sink request failed: HTTP {status}": "Sink 请求失败：HTTP {status}",
 		"The request timed out.": "请求超时。",
 		"The request timed out. Try again.": "请求超时，请重试。",
+		"The site token lacks permission for this action.": "此站点令牌缺少执行该操作的权限。",
 		"The site token was rejected.": "站点令牌被拒绝。",
 		"Top links": "热门链接",
 		"Try again": "重试",
@@ -139,6 +141,8 @@ var STRINGS = {
 		"Visitors and visits by day": "按天统计的访客和访问",
 		"Visitors and visits by hour": "按小时统计的访客和访问",
 		Visits: "访问",
+		"Visits by day": "按天统计的访问",
+		"Visits by hour": "按小时统计的访问",
 		"down {p}": "下降 {p}",
 		new: "新增",
 		"up {p}": "上升 {p}",
@@ -161,10 +165,10 @@ var STRINGS = {
 		Direct: "直接造訪",
 		"Drop a URL here to shorten": "將網址拖放到此處即可縮短",
 		"Enter an HTTP or HTTPS URL.": "請輸入 HTTP 或 HTTPS 網址。",
+		"Instance URL must be an http:// or https:// URL without credentials.": "實例 URL 必須是 http:// 或 https:// 網址，且不能包含使用者名稱或密碼。",
 		"Invalid Sink link response.": "Sink 連結回應無效。",
 		"Invalid Sink response.": "Sink 回應無效。",
 		"Link created. Couldn't copy it. Click to copy again.": "連結已建立，但無法拷貝。按一下再次拷貝。",
-		Links: "連結",
 		"Loading Sink…": "正在載入 Sink…",
 		"Loading statistics…": "正在載入統計資料…",
 		"No valid URL found.": "找不到有效的網址。",
@@ -173,6 +177,7 @@ var STRINGS = {
 		"Open Settings": "開啟設定",
 		"Open Sink": "開啟 Sink",
 		"Open Sink to configure your account.": "開啟 Sink 看板以設定帳號。",
+		"Open Sink to shorten links.": "開啟 Sink 看板即可縮短連結。",
 		"Open in Sink": "在 Sink 中開啟",
 		"Paste a URL": "貼上網址",
 		Range: "時間範圍",
@@ -188,6 +193,7 @@ var STRINGS = {
 		"Sink request failed: HTTP {status}": "Sink 請求失敗：HTTP {status}",
 		"The request timed out.": "請求逾時。",
 		"The request timed out. Try again.": "請求逾時，請再試一次。",
+		"The site token lacks permission for this action.": "此網站權杖缺少執行該操作的權限。",
 		"The site token was rejected.": "網站權杖遭拒。",
 		"Top links": "熱門連結",
 		"Try again": "重試",
@@ -197,6 +203,8 @@ var STRINGS = {
 		"Visitors and visits by day": "按天統計的訪客和造訪",
 		"Visitors and visits by hour": "按小時統計的訪客和造訪",
 		Visits: "造訪",
+		"Visits by day": "按天統計的造訪",
+		"Visits by hour": "按小時統計的造訪",
 		"down {p}": "下降 {p}",
 		new: "新增",
 		"up {p}": "上升 {p}",
@@ -219,10 +227,10 @@ var STRINGS = {
 		Direct: "直接",
 		"Drop a URL here to shorten": "URL をここにドロップして短縮",
 		"Enter an HTTP or HTTPS URL.": "HTTP または HTTPS の URL を入力してください。",
+		"Instance URL must be an http:// or https:// URL without credentials.": "インスタンス URL は認証情報を含まない http:// または https:// の URL にしてください。",
 		"Invalid Sink link response.": "Sink のリンク応答が無効です。",
 		"Invalid Sink response.": "Sink の応答が無効です。",
 		"Link created. Couldn't copy it. Click to copy again.": "リンクを作成しましたが、コピーできませんでした。クリックしてもう一度コピーしてください。",
-		Links: "リンク",
 		"Loading Sink…": "Sink を読み込み中…",
 		"Loading statistics…": "統計を読み込み中…",
 		"No valid URL found.": "有効な URL が見つかりません。",
@@ -231,6 +239,7 @@ var STRINGS = {
 		"Open Settings": "設定を開く",
 		"Open Sink": "Sink を開く",
 		"Open Sink to configure your account.": "Sink を開いてアカウントを設定してください。",
+		"Open Sink to shorten links.": "Sink を開いてリンクを短縮してください。",
 		"Open in Sink": "Sink で開く",
 		"Paste a URL": "URL を貼り付け",
 		Range: "期間",
@@ -246,6 +255,7 @@ var STRINGS = {
 		"Sink request failed: HTTP {status}": "Sink のリクエストに失敗しました：HTTP {status}",
 		"The request timed out.": "リクエストがタイムアウトしました。",
 		"The request timed out. Try again.": "リクエストがタイムアウトしました。もう一度お試しください。",
+		"The site token lacks permission for this action.": "このサイトトークンにはこの操作の権限がありません。",
 		"The site token was rejected.": "サイトトークンが拒否されました。",
 		"Top links": "上位のリンク",
 		"Try again": "再試行",
@@ -255,6 +265,8 @@ var STRINGS = {
 		"Visitors and visits by day": "日ごとの訪問者と訪問",
 		"Visitors and visits by hour": "時間ごとの訪問者と訪問",
 		Visits: "訪問",
+		"Visits by day": "日ごとの訪問",
+		"Visits by hour": "時間ごとの訪問",
 		"down {p}": "{p} 減少",
 		new: "新規",
 		"up {p}": "{p} 増加",
@@ -277,10 +289,10 @@ var STRINGS = {
 		Direct: "직접",
 		"Drop a URL here to shorten": "URL을 여기에 놓아 줄이기",
 		"Enter an HTTP or HTTPS URL.": "HTTP 또는 HTTPS URL을 입력하세요.",
+		"Instance URL must be an http:// or https:// URL without credentials.": "인스턴스 URL은 자격 증명이 없는 http:// 또는 https:// URL이어야 합니다.",
 		"Invalid Sink link response.": "Sink 링크 응답이 올바르지 않습니다.",
 		"Invalid Sink response.": "Sink 응답이 올바르지 않습니다.",
 		"Link created. Couldn't copy it. Click to copy again.": "링크를 만들었지만 복사하지 못했습니다. 클릭해 다시 복사하세요.",
-		Links: "링크",
 		"Loading Sink…": "Sink를 불러오는 중…",
 		"Loading statistics…": "통계를 불러오는 중…",
 		"No valid URL found.": "유효한 URL을 찾을 수 없습니다.",
@@ -289,6 +301,7 @@ var STRINGS = {
 		"Open Settings": "설정 열기",
 		"Open Sink": "Sink 열기",
 		"Open Sink to configure your account.": "Sink를 열어 계정을 설정하세요.",
+		"Open Sink to shorten links.": "Sink를 열어 링크를 줄이세요.",
 		"Open in Sink": "Sink에서 열기",
 		"Paste a URL": "URL 붙여넣기",
 		Range: "기간",
@@ -304,6 +317,7 @@ var STRINGS = {
 		"Sink request failed: HTTP {status}": "Sink 요청 실패: HTTP {status}",
 		"The request timed out.": "요청 시간이 초과되었습니다.",
 		"The request timed out. Try again.": "요청 시간이 초과되었습니다. 다시 시도하세요.",
+		"The site token lacks permission for this action.": "이 사이트 토큰에는 이 작업에 대한 권한이 없습니다.",
 		"The site token was rejected.": "사이트 토큰이 거부되었습니다.",
 		"Top links": "인기 링크",
 		"Try again": "다시 시도",
@@ -313,6 +327,8 @@ var STRINGS = {
 		"Visitors and visits by day": "일별 방문자 및 방문",
 		"Visitors and visits by hour": "시간별 방문자 및 방문",
 		Visits: "방문",
+		"Visits by day": "일별 방문",
+		"Visits by hour": "시간별 방문",
 		"down {p}": "{p} 감소",
 		new: "신규",
 		"up {p}": "{p} 증가",
@@ -321,7 +337,7 @@ var STRINGS = {
 	}
 };
 function matchLocale(tag) {
-	const lower = tag.trim().toLowerCase().replaceAll("_", "-");
+	const lower = tag.trim().toLowerCase().split(".")[0].replaceAll("_", "-");
 	if (/^zh-(hant|tw|hk|mo)(?:-|$)/.test(lower)) return "zh-Hant";
 	if (/^zh(?:-|$)/.test(lower)) return "zh-Hans";
 	if (/^ja(?:-|$)/.test(lower)) return "ja";
@@ -340,13 +356,17 @@ function detectLanguage() {
 }
 var currentLocale = signal(detectLanguage());
 async function initLocale() {
-	if (typeof $metrix === "undefined" || !await $metrix.caniuse?.("app.locale")) return;
-	const raw = await $metrix.system?.("app.locale");
-	if (!raw) return;
-	const next = matchLocale(raw) ?? "en";
+	let next = null;
+	if (typeof $metrix !== "undefined") try {
+		if (await $metrix.caniuse?.("app.locale")) {
+			const raw = await $metrix.system?.("app.locale");
+			if (raw) next = matchLocale(raw) ?? "en";
+		}
+	} catch {}
+	if (!next) next = detectLanguage();
 	if (next !== currentLocale.value) {
 		currentLocale.value = next;
-		$metrix.invalidate();
+		if (typeof $metrix !== "undefined") $metrix.invalidate();
 	}
 }
 function tr(source) {
@@ -465,53 +485,163 @@ var COUNTRIES = {
 	CO: "Colombia",
 	PE: "Peru"
 };
-function countryName(code) {
-	if (code === "") return tr("Unknown");
-	return COUNTRIES[code.toUpperCase()] ?? code;
+var regionNamesCache = /* @__PURE__ */ new Map();
+function getRegionNames(locale) {
+	if (regionNamesCache.has(locale)) return regionNamesCache.get(locale) ?? null;
+	let formatter = null;
+	if (typeof Intl !== "undefined" && typeof Intl.DisplayNames === "function") try {
+		formatter = new Intl.DisplayNames([locale], { type: "region" });
+	} catch {
+		formatter = null;
+	}
+	regionNamesCache.set(locale, formatter);
+	return formatter;
 }
-function spanWindow(sp, now) {
-	const from = new Date(now);
+function countryName(code) {
+	const trimmed = code.trim();
+	if (trimmed === "") return tr("Unknown");
+	const upper = trimmed.toUpperCase();
+	if (/^[A-Z]{2}$/.test(upper)) try {
+		const localized = getRegionNames(currentLocale.value)?.of(upper);
+		if (localized && localized !== upper) return localized;
+	} catch {}
+	return COUNTRIES[upper] ?? trimmed;
+}
+var ZONE_RE = /^[A-Za-z0-9_/+.-]{1,64}$/;
+var dtfCache = /* @__PURE__ */ new Map();
+function getZoneFormatter(timeZone) {
+	let fmt = dtfCache.get(timeZone);
+	if (!fmt) {
+		fmt = new Intl.DateTimeFormat("en-US", {
+			timeZone,
+			year: "numeric",
+			month: "2-digit",
+			day: "2-digit",
+			hour: "2-digit",
+			minute: "2-digit",
+			second: "2-digit",
+			hourCycle: "h23"
+		});
+		dtfCache.set(timeZone, fmt);
+	}
+	return fmt;
+}
+function safeTimeZone(raw) {
+	const candidate = typeof raw === "string" ? raw.trim() : "";
+	if (candidate && ZONE_RE.test(candidate)) try {
+		getZoneFormatter(candidate);
+		return candidate;
+	} catch {}
+	return "UTC";
+}
+function activeTimeZone(timeZone) {
+	return safeTimeZone(timeZone ?? (typeof $metrix !== "undefined" ? $metrix.timeZone : void 0));
+}
+function zonedParts(ms, timeZone) {
+	const parts = getZoneFormatter(timeZone).formatToParts(new Date(ms));
+	let year = 1970;
+	let month = 1;
+	let day = 1;
+	let hour = 0;
+	let minute = 0;
+	let second = 0;
+	for (const part of parts) {
+		const value = Number(part.value);
+		if (part.type === "year") year = value;
+		else if (part.type === "month") month = value;
+		else if (part.type === "day") day = value;
+		else if (part.type === "hour") hour = value === 24 ? 0 : value;
+		else if (part.type === "minute") minute = value;
+		else if (part.type === "second") second = value;
+	}
+	return {
+		year,
+		month,
+		day,
+		hour,
+		minute,
+		second
+	};
+}
+function zonedOffsetMs(ms, timeZone) {
+	const p = zonedParts(ms, timeZone);
+	return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1e3) * 1e3;
+}
+function zonedWallClock(year, month, day, hour, minute, second, timeZone) {
+	const guess = Date.UTC(year, month - 1, day, hour, minute, second);
+	return guess - zonedOffsetMs(guess - zonedOffsetMs(guess, timeZone), timeZone);
+}
+function formatClock(ms, timeZone) {
+	if (!Number.isFinite(ms) || ms <= 0) return "";
+	const p = zonedParts(ms, activeTimeZone(timeZone));
+	return `${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}`;
+}
+function spanWindow(sp, now, timeZone) {
+	const tz = activeTimeZone(timeZone);
+	const nowMs = now.getTime();
 	const buckets = [];
 	if (sp.hours) {
-		from.setMinutes(0, 0, 0);
-		from.setHours(from.getHours() - (sp.n - 1));
+		const p = zonedParts(nowMs, tz);
+		const subMs = (nowMs % 1e3 + 1e3) % 1e3;
+		const curHourStart = nowMs - (p.minute * 6e4 + p.second * 1e3 + subMs);
+		for (let i = sp.n - 1; i >= 0; i--) buckets.push(/* @__PURE__ */ new Date(curHourStart - i * 36e5));
 	} else {
-		from.setHours(0, 0, 0, 0);
-		from.setDate(from.getDate() - (sp.n - 1));
-	}
-	for (let i = 0; i < sp.n; i++) {
-		const bucket = new Date(from);
-		if (sp.hours) bucket.setHours(from.getHours() + i);
-		else bucket.setDate(from.getDate() + i);
-		buckets.push(bucket);
+		const p = zonedParts(nowMs, tz);
+		for (let i = sp.n - 1; i >= 0; i--) {
+			const dayRef = new Date(Date.UTC(p.year, p.month - 1, p.day - i));
+			const midnight = zonedWallClock(dayRef.getUTCFullYear(), dayRef.getUTCMonth() + 1, dayRef.getUTCDate(), 0, 0, 0, tz);
+			buckets.push(new Date(midnight));
+		}
 	}
 	return [
-		from.getTime(),
-		now.getTime(),
+		buckets[0].getTime(),
+		nowMs,
 		buckets
 	];
 }
-function parseTime(raw) {
+function parseTime(raw, timeZone) {
 	if (raw == null) return null;
-	if (typeof raw === "number") return new Date(raw);
+	if (typeof raw === "number") return Number.isFinite(raw) ? new Date(raw) : null;
 	const s = String(raw).trim();
-	const parsed = new Date(s);
-	if (!Number.isNaN(parsed.getTime()) && (s.includes("T") || s.includes("Z"))) return parsed;
+	if (!s) return null;
+	if (/(?:Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+		const parsed = new Date(s);
+		return Number.isNaN(parsed.getTime()) ? null : parsed;
+	}
+	const tz = activeTimeZone(timeZone);
 	const wall = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
-	if (wall) return new Date(+wall[1], +wall[2] - 1, +wall[3], +wall[4], +wall[5], +(wall[6] || 0));
+	if (wall) return new Date(zonedWallClock(+wall[1], +wall[2], +wall[3], +wall[4], +wall[5], +(wall[6] || 0), tz));
 	const dateOnly = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-	if (dateOnly) return new Date(+dateOnly[1], +dateOnly[2] - 1, +dateOnly[3]);
-	return null;
+	if (dateOnly) return new Date(zonedWallClock(+dateOnly[1], +dateOnly[2], +dateOnly[3], 0, 0, 0, tz));
+	const fallback = new Date(s);
+	return Number.isNaN(fallback.getTime()) ? null : fallback;
 }
-function bucketize(points, buckets, hours) {
+function bucketize(points, buckets, hours, timeZone) {
 	const out = Array.from({ length: buckets.length }, () => 0);
-	const key = (d) => hours ? `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${d.getHours()}` : `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-	const idx = new Map(buckets.map((bucket, i) => [key(bucket), i]));
+	if (buckets.length === 0) return out;
+	const tz = activeTimeZone(timeZone);
+	const starts = buckets.map((bucket) => bucket.getTime());
+	const lastStart = starts[starts.length - 1];
+	let endMs;
+	if (hours) endMs = lastStart + 36e5;
+	else {
+		const lastParts = zonedParts(lastStart, tz);
+		const nextDay = new Date(Date.UTC(lastParts.year, lastParts.month - 1, lastParts.day + 1));
+		endMs = zonedWallClock(nextDay.getUTCFullYear(), nextDay.getUTCMonth() + 1, nextDay.getUTCDate(), 0, 0, 0, tz);
+	}
 	for (const point of points ?? []) {
-		const time = parseTime(point.x);
+		const time = parseTime(point.x, tz);
 		if (!time) continue;
-		const i = idx.get(key(time));
-		if (i !== void 0) out[i] += Number(point.y) || 0;
+		const ts = time.getTime();
+		if (ts < starts[0] || ts >= endMs) continue;
+		let lo = 0;
+		let hi = starts.length - 1;
+		while (lo < hi) {
+			const mid = lo + hi + 1 >> 1;
+			if (starts[mid] <= ts) lo = mid;
+			else hi = mid - 1;
+		}
+		out[lo] += Number(point.y) || 0;
 	}
 	return out;
 }
@@ -531,6 +661,7 @@ function loadConfig() {
 	return base;
 }
 var cfg = signal(loadConfig());
+var isLinux = () => typeof $metrix !== "undefined" && $metrix.platform === "linux";
 var canNotchActivity = signal(false);
 var canNotchSetState = signal(false);
 var canNotchTransfer = signal(false);
@@ -538,6 +669,28 @@ var canOpenSettings = signal(false);
 var canShare = signal(false);
 var canShortcut = signal(false);
 var notchResult = signal(null);
+var baseInvalid = signal(false);
+var notchTimer = null;
+function clearNotchTimer() {
+	if (notchTimer !== null) {
+		clearTimeout(notchTimer);
+		notchTimer = null;
+	}
+}
+function setNotchResult(next) {
+	clearNotchTimer();
+	notchResult.value = next;
+	if (next) {
+		const delay = Math.max(0, next.expiresAt - Date.now());
+		notchTimer = setTimeout(() => {
+			notchTimer = null;
+			if (notchResult.value?.id === next.id) {
+				notchResult.value = null;
+				if (typeof $metrix !== "undefined") $metrix.invalidate();
+			}
+		}, delay);
+	}
+}
 var desiredShortcut = "";
 var registeredShortcut = "";
 var syncingShortcut = false;
@@ -594,7 +747,7 @@ async function initCapabilities() {
 }
 function openHostSettings() {
 	try {
-		$metrix.settings?.open?.({ section: "inputs" });
+		Promise.resolve($metrix.settings?.open?.({ section: "inputs" })).catch(() => {});
 	} catch {}
 }
 function patchCfg(patch) {
@@ -640,10 +793,15 @@ var loadedAt = signal(0);
 var buckets = signal([]);
 var gen = 0;
 var controller = null;
+var refreshTimer = null;
 var rangeCache = /* @__PURE__ */ new Map();
 var configured = () => Boolean(session.base && session.token);
 var sessionBase = () => session.base;
-var dashboardURL = () => configured() ? `${session.base}/dashboard` : "";
+var dashboardURL = () => configured() ? validURL(`${session.base}/dashboard`) : "";
+function openSafeURL(raw) {
+	const safe = validURL(raw);
+	if (safe) $metrix.openURL(safe);
+}
 var linkDraft = signal("");
 var IDLE_LINK = {
 	phase: "idle",
@@ -652,8 +810,61 @@ var IDLE_LINK = {
 };
 var linkState = signal(IDLE_LINK);
 var linkController = null;
+var linkTimer = null;
+var externalController = null;
+var externalTimer = null;
+var externalSeq = 0;
 var draftRevision = 0;
 var clipboardEpoch = 0;
+function abortRefresh() {
+	if (refreshTimer !== null) {
+		clearTimeout(refreshTimer);
+		refreshTimer = null;
+	}
+	if (controller) {
+		controller.abort();
+		controller = null;
+	}
+}
+function abortLinkRequest() {
+	if (linkTimer !== null) {
+		clearTimeout(linkTimer);
+		linkTimer = null;
+	}
+	if (linkController) {
+		linkController.abort();
+		linkController = null;
+	}
+}
+function abortExternalRequest() {
+	if (externalTimer !== null) {
+		clearTimeout(externalTimer);
+		externalTimer = null;
+	}
+	if (externalController) {
+		externalController.abort();
+		externalController = null;
+	}
+}
+async function stop() {
+	gen++;
+	externalSeq++;
+	draftRevision++;
+	clipboardEpoch++;
+	abortRefresh();
+	abortLinkRequest();
+	abortExternalRequest();
+	clearNotchTimer();
+	loading.value = 0;
+	desiredShortcut = "";
+	if (registeredShortcut) {
+		const active = registeredShortcut;
+		registeredShortcut = "";
+		try {
+			await $metrix.unregisterShortcut?.(active);
+		} catch {}
+	}
+}
 function bumpClipboardEpoch() {
 	clipboardEpoch++;
 }
@@ -664,6 +875,14 @@ function validURL(text) {
 	} catch {
 		return "";
 	}
+}
+function normalizeBaseURL(raw) {
+	if (typeof raw !== "string") return "";
+	const safe = validURL(raw);
+	if (!safe) return "";
+	const parsed = new URL(safe);
+	if (parsed.search || parsed.hash) return "";
+	return `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, "");
 }
 function extractURL(raw) {
 	const text = raw.trim();
@@ -716,15 +935,15 @@ function editLink(value) {
 }
 function resetLink() {
 	clipboardEpoch++;
-	if (linkController) {
-		linkController.abort();
-		linkController = null;
-	}
+	externalSeq++;
+	abortLinkRequest();
+	abortExternalRequest();
 	draftRevision++;
 	batch(() => {
 		resetPanel();
 		linkDraft.value = "";
 		linkState.value = IDLE_LINK;
+		setNotchResult(null);
 	});
 }
 function initEndpoints(env) {
@@ -732,9 +951,11 @@ function initEndpoints(env) {
 	const rawShortcut = inputs.shortenShortcut;
 	syncShortcut(typeof rawShortcut === "string" ? rawShortcut : "");
 	const rawBase = inputs.baseURL;
-	const base = (typeof rawBase === "string" ? rawBase : "").trim().replace(/\/+$/, "");
+	const rawBaseText = typeof rawBase === "string" ? rawBase.trim() : "";
+	const base = normalizeBaseURL(rawBaseText);
+	const invalidBase = rawBaseText.length > 0 && !base;
 	const token = optionalSecret("token").trim();
-	const key = `${base}\n${token}`;
+	const key = `${rawBaseText}\n${base}\n${token}`;
 	if (key === session.key) return;
 	session = {
 		key,
@@ -743,14 +964,13 @@ function initEndpoints(env) {
 	};
 	resetLink();
 	gen++;
-	if (controller) controller.abort();
-	controller = null;
+	abortRefresh();
 	rangeCache.clear();
 	batch(() => {
+		baseInvalid.value = invalidBase;
 		site.value = emptySite();
 		loadedAt.value = 0;
 		loading.value = 0;
-		notchResult.value = null;
 	});
 }
 function redact(msg, secret) {
@@ -759,6 +979,7 @@ function redact(msg, secret) {
 }
 function httpError(status, body) {
 	if (status === 401) return tr("The site token was rejected.");
+	if (status === 403) return tr("The site token lacks permission for this action.");
 	if (status === 404) return tr("Sink API not found. Check the instance URL.");
 	if (status === 429) return tr("Sink rate limit reached. Try again later.");
 	try {
@@ -769,7 +990,9 @@ function httpError(status, body) {
 }
 async function stats(path, params, signal) {
 	const search = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString();
-	const res = await fetch(`${session.base}/api/stats/${path}?${search}`, {
+	const endpoint = validURL(`${normalizeBaseURL(session.base)}/api/stats/${path}?${search}`);
+	if (!endpoint) throw new Error(tr("Instance URL must be an http:// or https:// URL without credentials."));
+	const res = await fetch(endpoint, {
 		headers: { Authorization: `Bearer ${session.token}` },
 		signal
 	});
@@ -828,10 +1051,10 @@ function launchRefresh() {
 }
 async function refresh() {
 	if (!configured()) return;
-	if (controller) controller.abort();
+	abortRefresh();
 	const ctl = new AbortController();
 	controller = ctl;
-	const timer = setTimeout(() => ctl.abort(new Error(tr("The request timed out."))), 2e4);
+	refreshTimer = setTimeout(() => ctl.abort(new Error(tr("The request timed out."))), 2e4);
 	const currentGen = ++gen;
 	const sp = SPANS[cfg.value.range];
 	const now = Date.now();
@@ -846,16 +1069,21 @@ async function refresh() {
 			startAt: sec(from),
 			endAt: sec(now),
 			unit: sp.hours ? "hour" : "day",
-			clientTimezone: $metrix.timeZone || "UTC"
+			clientTimezone: safeTimeZone($metrix.timeZone)
 		}, sig),
 		top("slug", from, now, sig),
 		top("referer", from, now, sig),
 		top("country", from, now, sig),
 		sp.hours ? Promise.resolve(null) : counters(now - 864e5, now + 1e3, sig)
 	]);
-	clearTimeout(timer);
+	if (controller === ctl) {
+		if (refreshTimer !== null) {
+			clearTimeout(refreshTimer);
+			refreshTimer = null;
+		}
+		controller = null;
+	}
 	if (currentGen !== gen) return;
-	controller = null;
 	const failed = res.find((item) => item.status === "rejected");
 	const prevSite = site.value;
 	const reason = failed?.reason;
@@ -916,11 +1144,14 @@ function setRange(index) {
 	patchCfg({ range: index });
 	const hit = rangeCache.get(index);
 	gen++;
-	if (controller) controller.abort();
-	controller = null;
+	abortRefresh();
+	const prevDay = site.value.day;
 	batch(() => {
 		loading.value = 0;
-		site.value = hit ? hit.site : emptySite();
+		site.value = hit ? hit.site : {
+			...emptySite(),
+			day: prevDay
+		};
 		buckets.value = hit ? hit.buckets : [];
 		loadedAt.value = hit ? hit.loadedAt : 0;
 	});
@@ -928,7 +1159,9 @@ function setRange(index) {
 	$metrix.invalidate();
 }
 async function createLink(url, signal) {
-	const res = await fetch(`${session.base}/api/link/create`, {
+	const endpoint = validURL(`${normalizeBaseURL(session.base)}/api/link/create`);
+	if (!endpoint) throw new Error(tr("Instance URL must be an http:// or https:// URL without credentials."));
+	const res = await fetch(endpoint, {
 		method: "POST",
 		headers: {
 			Authorization: `Bearer ${session.token}`,
@@ -968,7 +1201,7 @@ function shareShortLink(short) {
 	} catch {}
 }
 function notifyFallback(title, body) {
-	if (canNotchActivity.value || canNotchSetState.value) return;
+	if (!isLinux() && (canNotchActivity.value || canNotchSetState.value)) return;
 	if (typeof Notification !== "function") return;
 	try {
 		new Notification(title, {
@@ -978,9 +1211,13 @@ function notifyFallback(title, body) {
 	} catch {}
 }
 async function shortenExternalURL(raw) {
-	const id = `short-${Date.now()}`;
+	abortExternalRequest();
+	const seq = ++externalSeq;
+	const sessionKey = session.key;
+	const isCurrent = () => seq === externalSeq && sessionKey === session.key;
+	const id = `short-${Date.now()}-${seq}`;
 	if (!configured()) {
-		notchResult.value = {
+		setNotchResult({
 			id,
 			phase: "error",
 			short: "",
@@ -988,15 +1225,15 @@ async function shortenExternalURL(raw) {
 			copied: false,
 			error: tr("Not configured"),
 			expiresAt: Date.now() + 6e3
-		};
+		});
 		$metrix.invalidate();
-		if (canNotchSetState.value) $metrix.notch?.setState?.("expanded", { durationMs: 5e3 })?.catch(() => {});
+		if (!isLinux() && canNotchSetState.value) $metrix.notch?.setState?.("expanded", { durationMs: 5e3 })?.catch(() => {});
 		notifyFallback("Sink", tr("Not configured"));
 		return;
 	}
 	const url = extractURL(raw);
 	if (!url) {
-		notchResult.value = {
+		setNotchResult({
 			id,
 			phase: "error",
 			short: "",
@@ -1004,13 +1241,13 @@ async function shortenExternalURL(raw) {
 			copied: false,
 			error: tr("No valid URL found."),
 			expiresAt: Date.now() + 6e3
-		};
+		});
 		$metrix.invalidate();
-		if (canNotchSetState.value) $metrix.notch?.setState?.("expanded", { durationMs: 4e3 })?.catch(() => {});
+		if (!isLinux() && canNotchSetState.value) $metrix.notch?.setState?.("expanded", { durationMs: 4e3 })?.catch(() => {});
 		notifyFallback("Sink", tr("No valid URL found."));
 		return;
 	}
-	notchResult.value = {
+	setNotchResult({
 		id,
 		phase: "busy",
 		short: "",
@@ -1018,12 +1255,18 @@ async function shortenExternalURL(raw) {
 		copied: false,
 		error: "",
 		expiresAt: Date.now() + 15e3
-	};
+	});
 	$metrix.invalidate();
 	const ctl = new AbortController();
-	const timer = setTimeout(() => ctl.abort(), 15e3);
+	externalController = ctl;
+	let timedOut = false;
+	externalTimer = setTimeout(() => {
+		timedOut = true;
+		ctl.abort();
+	}, 15e3);
 	try {
 		const short = isServiceLink(url) ? url : await createLink(url, ctl.signal);
+		if (!isCurrent()) return;
 		let copied = false;
 		try {
 			await navigator.clipboard.writeText(short);
@@ -1031,6 +1274,7 @@ async function shortenExternalURL(raw) {
 		} catch {
 			copied = false;
 		}
+		if (!isCurrent()) return;
 		draftRevision++;
 		batch(() => {
 			resetPanel();
@@ -1040,7 +1284,7 @@ async function shortenExternalURL(raw) {
 				result: short,
 				error: copied ? "" : tr("Link created. Couldn't copy it. Click to copy again.")
 			};
-			notchResult.value = {
+			setNotchResult({
 				id,
 				phase: "done",
 				short,
@@ -1048,14 +1292,15 @@ async function shortenExternalURL(raw) {
 				copied,
 				error: "",
 				expiresAt: Date.now() + 1e4
-			};
+			});
 		});
 		$metrix.invalidate();
-		if (canNotchSetState.value) $metrix.notch?.setState?.("expanded", { durationMs: 6e3 })?.catch(() => {});
+		if (!isLinux() && canNotchSetState.value) $metrix.notch?.setState?.("expanded", { durationMs: 6e3 })?.catch(() => {});
 		notifyFallback(`Sink · ${copied ? tr("Copied") : tr("Shorten URL")}`, short);
 	} catch (error) {
-		const message = ctl.signal.aborted ? tr("The request timed out. Try again.") : error instanceof Error ? error.message : String(error);
-		notchResult.value = {
+		if (!isCurrent()) return;
+		const message = timedOut ? tr("The request timed out. Try again.") : error instanceof Error ? error.message : String(error);
+		setNotchResult({
 			id,
 			phase: "error",
 			short: "",
@@ -1063,12 +1308,18 @@ async function shortenExternalURL(raw) {
 			copied: false,
 			error: message,
 			expiresAt: Date.now() + 8e3
-		};
+		});
 		$metrix.invalidate();
-		if (canNotchSetState.value) $metrix.notch?.setState?.("expanded", { durationMs: 5e3 })?.catch(() => {});
+		if (!isLinux() && canNotchSetState.value) $metrix.notch?.setState?.("expanded", { durationMs: 5e3 })?.catch(() => {});
 		notifyFallback("Sink", message);
 	} finally {
-		clearTimeout(timer);
+		if (externalController === ctl) {
+			if (externalTimer !== null) {
+				clearTimeout(externalTimer);
+				externalTimer = null;
+			}
+			externalController = null;
+		}
 	}
 }
 async function handleShortcut() {
@@ -1117,7 +1368,7 @@ async function shortenLink() {
 	const current = () => key === session.key && revision === draftRevision;
 	const ctl = new AbortController();
 	linkController = ctl;
-	const timer = setTimeout(() => ctl.abort(), 15e3);
+	linkTimer = setTimeout(() => ctl.abort(), 15e3);
 	linkState.value = {
 		phase: "busy",
 		result: st.result,
@@ -1150,8 +1401,13 @@ async function shortenLink() {
 			};
 		}
 	} finally {
-		clearTimeout(timer);
-		if (linkController === ctl) linkController = null;
+		if (linkController === ctl) {
+			if (linkTimer !== null) {
+				clearTimeout(linkTimer);
+				linkTimer = null;
+			}
+			linkController = null;
+		}
 	}
 }
 // src/bridge.ts
@@ -1175,13 +1431,15 @@ try {
 } catch {}
 var root = doc.createElement("root");
 doc.body.appendChild(root);
-var pendingRender = false;
+var flushPending = null;
 options.debounceRendering = (cb) => {
-	if (pendingRender) return;
-	pendingRender = true;
+	if (flushPending) return;
+	flushPending = cb;
 	Promise.resolve().then(() => {
-		pendingRender = false;
-		cb();
+		const run = flushPending;
+		if (!run) return;
+		flushPending = null;
+		run();
 		if (typeof $metrix !== "undefined") $metrix.invalidate();
 	});
 };
@@ -1195,10 +1453,11 @@ function C(type, props, ...children) {
 		const value = props?.[key];
 		if (value === null || value === void 0) continue;
 		if (key === "key") {
+			scalar.key = value;
 			scalar.xkey = value;
 			continue;
 		}
-		if (typeof value === "boolean" || typeof value === "object") complex[key] = value;
+		if (typeof value === "boolean" || typeof value === "object" || typeof value === "number") complex[key] = value;
 		else scalar[key] = value;
 	}
 	if (Object.keys(complex).length > 0) {
@@ -1274,6 +1533,11 @@ function domToTree(el, usedProps) {
 	return node;
 }
 function renderRootChildren(vnode) {
+	if (flushPending) {
+		const run = flushPending;
+		flushPending = null;
+		run();
+	}
 	render$1(vnode, root);
 	const children = [];
 	const usedProps = /* @__PURE__ */ new Set();
@@ -1285,7 +1549,7 @@ function renderRootChildren(vnode) {
 	return children;
 }
 // src/icons.ts
-var BRAND = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"192\" height=\"192\" viewBox=\"0 0 192 192\"><path fill=\"currentColor\" opacity=\"0.2\" d=\"M101 45h1v1H101zM99 48h1v1H99zM98 50h1v1H98zM106 53h1v1H106zM95 55h1v1H95zM94 57h1v1H94zM105 59h1v1H105zM90 64h1v1H90zM104 66h1v1H104zM104 67h1v1H104zM87 69h1v1H87zM86 71h1v1H86zM103 73h1v1H103zM83 76h1v1H83zM82 78h1v1H82zM102 79h1v1H102zM102 80h1v1H102zM102 84h20v1H102zM78 85h1v1H78zM77 87h1v1H77zM74 92h1v1H74zM121 92h1v1H121zM120 94h1v1H120zM71 97h1v1H71zM117 99h1v1H117zM116 101h1v1H116zM68 103h1v1H68zM70 107h20v1H70zM89 111h1v1H89zM89 112h1v1H89zM109 113h1v1H109zM108 115h1v1H108zM88 118h1v1H88zM105 120h1v1H105zM104 122h1v1H104zM87 124h1v1H87zM87 125h1v1H87zM99 131h1v1H99zM86 132h1v1H86zM96 136h1v1H96zM85 138h1v1H85zM93 141h1v1H93zM92 143h1v1H92zM90 146h1v1H90z\"/><path fill=\"currentColor\" opacity=\"0.37647\" d=\"M102 45h5v1H102zM106 51h1v1H106zM97 52h1v1H97zM106 52h1v1H106zM105 58h1v1H105zM93 59h1v1H93zM104 64h1v1H104zM104 65h1v1H104zM89 66h1v1H89zM103 72h1v1H103zM85 73h1v1H85zM84 75h1v1H84zM102 78h1v1H102zM81 80h1v1H81zM80 82h1v1H80zM123 85h1v1H123zM123 88h1v1H123zM122 90h1v1H122zM73 94h1v1H73zM72 96h1v1H72zM118 97h1v1H118zM69 101h1v1H69zM114 104h1v1H114zM113 106h1v1H113zM110 111h1v1H110zM89 113h1v1H89zM106 118h1v1H106zM88 119h1v1H88zM102 125h1v1H102zM87 126h1v1H87zM87 127h1v1H87zM101 127h1v1H101zM98 132h1v1H98zM86 133h1v1H86zM97 134h1v1H97zM85 139h1v1H85zM94 139h1v1H94zM85 140h1v1H85zM85 146h5v1H85z\"/><path fill=\"currentColor\" opacity=\"0.84706\" d=\"M101 46h1v1H101zM106 47h1v1H106zM98 51h1v1H98zM97 53h1v1H97zM104 61h1v1H104zM92 62h1v1H92zM89 67h1v1H89zM103 68h1v1H103zM88 69h1v1H88zM103 69h1v1H103zM86 72h1v1H86zM102 75h1v1H102zM81 81h1v1H81zM101 81h1v1H101zM80 83h1v1H80zM123 86h1v1H123zM77 88h1v1H77zM122 89h1v1H122zM76 90h1v1H76zM121 91h1v1H121zM118 96h1v1H118zM117 98h1v1H117zM115 101h1v1H115zM90 110h1v1H90zM110 110h1v1H110zM109 112h1v1H109zM89 116h1v1H89zM106 117h1v1H106zM105 119h1v1H105zM88 122h1v1H88zM88 123h1v1H88zM87 130h1v1H87zM94 138h1v1H94zM93 140h1v1H93zM85 144h1v1H85zM90 145h1v1H90z\"/><path fill=\"currentColor\" d=\"M102 46h4v1H102zM101 47h5v1H101zM101 48h5v1H101zM100 49h6v1H100zM100 50h6v1H100zM99 51h7v1H99zM98 52h8v1H98zM98 53h7v1H98zM97 54h8v1H97zM97 55h8v1H97zM96 56h9v1H96zM96 57h9v1H96zM95 58h10v1H95zM94 59h11v1H94zM94 60h11v1H94zM93 61h11v1H93zM93 62h11v1H93zM92 63h12v1H92zM91 64h13v1H91zM91 65h13v1H91zM91 66h12v1H91zM90 67h13v1H90zM89 68h14v1H89zM89 69h14v1H89zM88 70h15v1H88zM88 71h15v1H88zM87 72h16v1H87zM86 73h17v1H86zM86 74h17v1H86zM85 75h17v1H85zM85 76h17v1H85zM84 77h18v1H84zM84 78h18v1H84zM83 79h19v1H83zM82 80h19v1H82zM82 81h19v1H82zM81 82h20v1H81zM81 83h20v1H81zM80 84h21v1H80zM80 85h42v1H80zM79 86h44v1H79zM79 87h44v1H79zM78 88h45v1H78zM77 89h45v1H77zM77 90h45v1H77zM76 91h45v1H76zM76 92h44v1H76zM75 93h45v1H75zM75 94h44v1H75zM74 95h45v1H74zM73 96h45v1H73zM73 97h44v1H73zM72 98h45v1H72zM72 99h45v1H72zM71 100h45v1H71zM70 101h45v1H70zM70 102h45v1H70zM70 103h44v1H70zM69 104h45v1H69zM69 105h44v1H69zM70 106h43v1H70zM91 107h21v1H91zM91 108h20v1H91zM91 109h20v1H91zM91 110h19v1H91zM91 111h19v1H91zM90 112h19v1H90zM90 113h18v1H90zM90 114h18v1H90zM90 115h17v1H90zM90 116h17v1H90zM89 117h17v1H89zM89 118h17v1H89zM89 119h16v1H89zM89 120h15v1H89zM89 121h15v1H89zM89 122h14v1H89zM89 123h14v1H89zM89 124h13v1H89zM89 125h12v1H89zM88 126h13v1H88zM88 127h13v1H88zM88 128h12v1H88zM88 129h11v1H88zM88 130h11v1H88zM87 131h11v1H87zM87 132h11v1H87zM87 133h10v1H87zM87 134h9v1H87zM87 135h9v1H87zM87 136h8v1H87zM87 137h8v1H87zM87 138h7v1H87zM86 139h8v1H86zM86 140h7v1H86zM86 141h6v1H86zM86 142h6v1H86zM86 143h5v1H86zM86 144h5v1H86zM86 145h4v1H86z\"/><path fill=\"currentColor\" opacity=\"0.93725\" d=\"M106 46h1v1H106zM100 48h1v1H100zM99 50h1v1H99zM105 53h1v1H105zM105 54h1v1H105zM96 55h1v1H96zM105 55h1v1H105zM95 57h1v1H95zM93 60h1v1H93zM90 66h1v1H90zM103 66h1v1H103zM103 67h1v1H103zM87 71h1v1H87zM84 76h1v1H84zM83 78h1v1H83zM101 80h1v1H101zM79 85h1v1H79zM122 85h1v1H122zM78 87h1v1H78zM75 92h1v1H75zM120 92h1v1H120zM74 94h1v1H74zM119 94h1v1H119zM72 97h1v1H72zM117 97h1v1H117zM71 99h1v1H71zM69 103h1v1H69zM114 103h1v1H114zM68 105h1v1H68zM69 106h1v1H69zM111 108h1v1H111zM90 111h1v1H90zM108 113h1v1H108zM107 115h1v1H107zM104 120h1v1H104zM103 122h1v1H103zM88 124h1v1H88zM102 124h1v1H102zM88 125h1v1H88zM101 125h1v1H101zM99 129h1v1H99zM98 131h1v1H98zM96 134h1v1H96zM86 136h1v1H86zM95 136h1v1H95zM86 137h1v1H86zM86 138h1v1H86zM92 141h1v1H92zM91 143h1v1H91zM85 145h1v1H85z\"/><path fill=\"currentColor\" opacity=\"0.09412\" d=\"M107 46h1v1H107zM96 53h1v1H96zM106 54h1v1H106zM92 60h1v1H92zM91 62h1v1H91zM89 65h1v1H89zM104 68h1v1H104zM80 81h1v1H80zM102 81h1v1H102zM102 82h1v1H102zM79 83h1v1H79zM122 84h1v1H122zM123 89h1v1H123zM75 90h1v1H75zM118 98h1v1H118zM70 99h1v1H70zM68 102h1v1H68zM115 103h1v1H115zM69 107h1v1H69zM112 108h1v1H112zM89 109h1v1H89zM89 110h1v1H89zM111 110h1v1H111zM106 119h1v1H106zM87 123h1v1H87zM103 124h1v1H103zM102 126h1v1H102zM100 129h1v1H100zM85 137h1v1H85zM95 138h1v1H95zM84 145h1v1H84z\"/><path fill=\"currentColor\" opacity=\"0.55294\" d=\"M100 47h1v1H100zM106 50h1v1H106zM96 54h1v1H96zM105 57h1v1H105zM92 61h1v1H92zM91 63h1v1H91zM104 63h1v1H104zM88 68h1v1H88zM87 70h1v1H87zM103 71h1v1H103zM83 77h1v1H83zM102 77h1v1H102zM79 84h1v1H79zM76 89h1v1H76zM75 91h1v1H75zM120 93h1v1H120zM119 95h1v1H119zM71 98h1v1H71zM116 100h1v1H116zM115 102h1v1H115zM68 106h1v1H68zM111 109h1v1H111zM89 114h1v1H89zM107 116h1v1H107zM88 120h1v1H88zM104 121h1v1H104zM103 123h1v1H103zM87 128h1v1H87zM99 130h1v1H99zM86 134h1v1H86zM95 137h1v1H95zM85 141h1v1H85zM91 144h1v1H91z\"/><path fill=\"currentColor\" opacity=\"0.71765\" d=\"M106 48h1v1H106zM99 49h1v1H99zM106 49h1v1H106zM95 56h1v1H95zM105 56h1v1H105zM94 58h1v1H94zM104 62h1v1H104zM90 65h1v1H90zM103 70h1v1H103zM85 74h1v1H85zM102 76h1v1H102zM82 79h1v1H82zM101 82h1v1H101zM101 83h1v1H101zM101 84h1v1H101zM78 86h1v1H78zM123 87h1v1H123zM74 93h1v1H74zM73 95h1v1H73zM70 100h1v1H70zM69 102h1v1H69zM68 104h1v1H68zM113 105h1v1H113zM90 107h1v1H90zM112 107h1v1H112zM90 108h1v1H90zM90 109h1v1H90zM108 114h1v1H108zM89 115h1v1H89zM88 121h1v1H88zM101 126h1v1H101zM100 128h1v1H100zM87 129h1v1H87zM97 133h1v1H97zM86 135h1v1H86zM96 135h1v1H96zM85 142h1v1H85zM92 142h1v1H92zM85 143h1v1H85z\"/></svg>";
+var BRAND = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\" fill=\"none\"><path fill=\"currentColor\" d=\"M36.4 5.5 Q37.4 3.8 37.2 5.8 L34.9 24.6 Q34.8 25.8 36 25.8 L45.2 25.8 Q47.2 25.8 46.2 27.5 L27.6 58.5 Q26.6 60.2 26.8 58.2 L29.1 39.4 Q29.2 38.2 28 38.2 L18.8 38.2 Q16.8 38.2 17.8 36.5 Z\"/></svg>";
 var ICON = {
 	refresh: "ri:refresh-line",
 	external: "ri:arrow-right-up-line",
@@ -1299,24 +1563,56 @@ var ICON = {
 	share: "ri:share-forward-line"
 };
 // src/views.ts
-var appearance = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
+var matchMediaFn = globalThis.matchMedia;
+var appearance = matchMediaFn?.("(prefers-color-scheme: dark)");
+var motionQuery = matchMediaFn?.("(prefers-reduced-motion: reduce)");
 var dark = signal(Boolean(appearance?.matches));
-appearance?.addEventListener?.("change", () => {
-	dark.value = Boolean(appearance?.matches);
-	$metrix.invalidate();
-});
+var reducedMotion = signal(Boolean(motionQuery?.matches));
+var mediaListening = false;
+var onAppearanceChange = () => {
+	if (!appearance) return;
+	dark.value = appearance.matches;
+	if (typeof $metrix !== "undefined") $metrix.invalidate();
+};
+var onMotionChange = () => {
+	if (!motionQuery) return;
+	reducedMotion.value = motionQuery.matches;
+	if (typeof $metrix !== "undefined") $metrix.invalidate();
+};
+function startMediaListeners() {
+	if (mediaListening) return;
+	mediaListening = true;
+	if (appearance) {
+		dark.value = appearance.matches;
+		appearance.addEventListener?.("change", onAppearanceChange);
+	}
+	if (motionQuery) {
+		reducedMotion.value = motionQuery.matches;
+		motionQuery.addEventListener?.("change", onMotionChange);
+	}
+}
+function stopMediaListeners() {
+	if (!mediaListening) return;
+	mediaListening = false;
+	appearance?.removeEventListener?.("change", onAppearanceChange);
+	motionQuery?.removeEventListener?.("change", onMotionChange);
+}
+startMediaListeners();
 var K = {
 	get muted() {
-		return dark.value ? "#a0a0a8" : "#61616b";
+		return dark.value ? "#b0b0ba" : "#52525c";
 	},
 	get faint() {
-		return dark.value ? "#96969f" : "#686871";
+		return dark.value ? "#a8a8b3" : "#52525c";
+	},
+	get line() {
+		return dark.value ? "#ffffff1a" : "#12121c18";
 	},
 	get hover() {
-		return dark.value ? "#ffffff1a" : "#12121c0f";
+		return dark.value ? "#ffffff1a" : "#12121c12";
 	},
 	get press() {
-		return dark.value ? "#ffffff2e" : "#12121c1f";
+		return dark.value ? "#ffffff2e" : "#12121c22";
 	},
 	get up() {
 		return dark.value ? "#54ce98" : "#167551";
@@ -1327,11 +1623,14 @@ var K = {
 	get accent() {
 		return dark.value ? "#7bf1a8" : "#016630";
 	},
+	get onAccent() {
+		return dark.value ? "#101412" : "#ffffff";
+	},
 	get chart() {
-		return dark.value ? "#00c950" : "#008236";
+		return dark.value ? "#00c950" : "#015e2c";
 	},
 	get viewsBar() {
-		return dark.value ? "#7bf1a8" : "#46bd74";
+		return dark.value ? "#7bf1a8" : "#1b8a47";
 	},
 	get selection() {
 		return dark.value ? "#7bf1a820" : "#00823617";
@@ -1344,6 +1643,19 @@ var K = {
 	},
 	text: "text"
 };
+var NOTCH_K = {
+	text: "#f4f4f5",
+	muted: "#a8a8b3",
+	up: "#54ce98",
+	down: "#ff8079",
+	accent: "#7bf1a8"
+};
+var divider = () => C("Box", {
+	height: 1,
+	shrink: 0,
+	background: K.line,
+	fillWidth: true
+});
 var GUT = 16;
 var PANEL_W = 400;
 var TX = (text, props) => C("Text", props ?? {}, String(text));
@@ -1367,15 +1679,21 @@ var skeleton = (w, hgt, extra) => C("Box", {
 	background: K.hover,
 	...extra
 });
-function IconButton(props) {
-	const icon = props.busy ? C("Icon", {
-		name: props.name,
-		fontSize: 15,
-		width: 15,
-		height: 15,
+function spinIcon(name, size, color, busy, label) {
+	if (!busy || reducedMotion.value) return C(IconEl, {
+		name,
+		size,
+		color,
+		label
+	});
+	return C("Icon", {
+		name,
+		fontSize: size,
+		width: size,
+		height: size,
 		shrink: 0,
-		textColor: K.muted,
-		label: props.label,
+		textColor: color,
+		label,
 		keyframes: {
 			duration: 900,
 			repeat: -1,
@@ -1388,11 +1706,11 @@ function IconButton(props) {
 				rotate: 360
 			}]
 		}
-	}) : C(IconEl, {
-		name: props.name,
-		size: 15,
-		color: K.muted
 	});
+}
+function IconButton(props) {
+	const busy = Boolean(props.busy);
+	const icon = spinIcon(props.name, 15, K.muted, busy, busy ? props.label : void 0);
 	return C("ButtonBase", {
 		focusRingColor: K.accent,
 		width: 28,
@@ -1401,15 +1719,42 @@ function IconButton(props) {
 		radius: 7,
 		label: props.label,
 		tooltip: props.tip || props.label,
-		disabled: Boolean(props.busy),
-		tw: props.busy ? "opacity-60" : "cursor-pointer",
-		...props.busy ? {} : {
+		disabled: busy,
+		dimDisabled: false,
+		disabledStyle: { opacity: .6 },
+		cursor: busy ? "progress" : "pointer",
+		...busy ? {} : {
 			hover: { background: K.hover },
 			pressed: { background: K.press },
 			onClick: props.onClick
 		},
 		key: props.k
 	}, icon);
+}
+function actionButton(key, label, icon, onClick, { secondary = false, disabled = false, busy = false } = {}) {
+	const isDisabled = disabled || busy;
+	return C("ButtonBase", {
+		key,
+		label,
+		onClick,
+		disabled: isDisabled,
+		dimDisabled: false,
+		disabledStyle: { opacity: .5 },
+		height: 30,
+		padding: [0, 12],
+		gap: 6,
+		radius: 7,
+		fontSize: 12,
+		fontWeight: 600,
+		alignItems: "center",
+		background: secondary ? K.tint : K.accent,
+		textColor: secondary ? K.text : K.onAccent,
+		border: secondary ? [1, K.line] : void 0,
+		focusRingColor: K.accent,
+		cursor: busy ? "progress" : isDisabled ? "default" : "pointer",
+		hover: isDisabled ? void 0 : secondary ? { background: K.hover } : { opacity: .88 },
+		pressed: isDisabled ? void 0 : secondary ? { background: K.press } : { opacity: .76 }
+	}, spinIcon(icon, 14, secondary ? K.muted : K.onAccent, busy), TX(label, { noWrap: true }));
 }
 function Delta(props) {
 	const [fraction, ok] = change(props.cur, props.prev);
@@ -1460,6 +1805,7 @@ function RangePicker() {
 		const active = index === value;
 		return C("Part", {
 			name: "segment",
+			key: label,
 			index,
 			label,
 			width: 42,
@@ -1474,24 +1820,13 @@ function RangePicker() {
 		}, TX(label, {
 			fontSize: 12,
 			fontWeight: 600,
-			textColor: active ? dark.value ? "#101412" : "#ffffff" : K.muted
+			fontFeatures: "tnum",
+			textColor: active ? K.onAccent : K.muted
 		}));
 	})));
 }
 function SettingsButton() {
-	const label = tr("Open Settings");
-	return C("ButtonBase", {
-		key: "connect-open-settings",
-		label,
-		background: K.accent,
-		textColor: dark.value ? "#101412" : "#ffffff",
-		focusRingColor: K.accent,
-		tw: "flex-row items-center gap-1.5 h-8 rounded-lg px-3 cursor-pointer hover:opacity-90 active:opacity-80",
-		onClick: openHostSettings
-	}, C(IconEl, { name: "ri:settings-3-line" }), TX(label, {
-		fontSize: 13,
-		fontWeight: 600
-	}));
+	return actionButton("connect-open-settings", tr("Open Settings"), "ri:settings-3-line", openHostSettings);
 }
 function Problem(props) {
 	return C("Column", {
@@ -1523,18 +1858,7 @@ function Problem(props) {
 			0,
 			0
 		]
-	}, C(IconButton, {
-		k: "retry",
-		name: ICON.refresh,
-		label: tr("Try again"),
-		busy: loading.value > 0,
-		onClick: launchRefresh
-	}), canOpenSettings.value ? C(IconButton, {
-		k: "open-settings",
-		name: "ri:settings-3-line",
-		label: tr("Open Settings"),
-		onClick: openHostSettings
-	}) : null));
+	}, actionButton("retry", tr("Try again"), ICON.refresh, launchRefresh, { busy: loading.value > 0 }), canOpenSettings.value ? actionButton("open-settings", tr("Open Settings"), "ri:settings-3-line", openHostSettings, { secondary: true }) : null));
 }
 function metricCells(s) {
 	const { cur, prev } = s;
@@ -1621,6 +1945,9 @@ function DetailChart(props) {
 		fillWidth: true,
 		minWidth: 0,
 		hover: true,
+		focusRingColor: K.accent,
+		...reducedMotion.value ? { appear: false } : {},
+		theme: { appearDuration: reducedMotion.value ? 0 : 200 },
 		label: tr(SPANS[cfg.value.range].hours ? props.hourly : props.daily),
 		series: props.series.map((spec) => ({
 			name: spec.name,
@@ -1670,8 +1997,9 @@ function Breakdown(props) {
 	}) : rows.map((row, i) => {
 		const topY = Math.max(Number(rows[0].y) || 0, 1);
 		const share = Math.max(0, Math.min(100, (Number(row.y) || 0) / topY * 100));
+		const display = String(row.x || tr("Unknown"));
 		return C("Box", {
-			key: i,
+			key: `${i}:${display}`,
 			height: 28
 		}, C("Box", {
 			absolute: true,
@@ -1693,12 +2021,12 @@ function Breakdown(props) {
 			gap: 8,
 			alignItems: "center",
 			fontSize: 12
-		}, TX(String(row.x || tr("Unknown")), {
+		}, TX(display, {
 			singleLine: true,
 			minWidth: 0,
 			grow: 1,
 			shrink: 1,
-			tooltip: String(row.x)
+			tooltip: display.length > 24 ? display : void 0
 		}), TX(count(row.y), {
 			fontFeatures: "tnum",
 			fontWeight: 500,
@@ -1820,9 +2148,11 @@ function LinkComposer() {
 		focusRingColor: K.accent,
 		caretColor: K.accent,
 		selectionColor: K.accent + "38",
-		tw: "px-1 disabled:opacity-60",
+		padding: [0, 4],
 		value: linkDraft.value,
 		disabled: busy,
+		dimDisabled: false,
+		disabledStyle: { opacity: .6 },
 		onChange: editLink,
 		shortcuts: {
 			Down: () => moveLink(1),
@@ -1838,7 +2168,9 @@ function LinkComposer() {
 		shrink: 0,
 		focusRingColor: K.accent,
 		disabled,
-		tw: disabled ? "opacity-50" : "cursor-pointer",
+		dimDisabled: false,
+		disabledStyle: { opacity: .5 },
+		cursor: busy ? "progress" : disabled ? "default" : "pointer",
 		...disabled ? {} : {
 			hover: { background: K.hover },
 			pressed: { background: K.press },
@@ -1846,16 +2178,12 @@ function LinkComposer() {
 		},
 		label: copy ? tr("Copy short link") : tr("Shorten URL"),
 		tooltip: copied ? tr("Copied") : copy ? tr("Copy short link") : tr("Shorten and copy")
-	}, C(IconEl, {
-		name: busy ? ICON.refresh : copied ? ICON.check : copy ? "ri:file-copy-line" : "ri:arrow-right-line",
-		size: 17,
-		color: copied ? K.up : K.accent
-	})));
+	}, spinIcon(busy ? ICON.refresh : copied ? ICON.check : copy ? "ri:file-copy-line" : "ri:arrow-right-line", 17, copied ? K.up : K.accent, busy)));
 }
 function LinkList() {
 	const s = site.value;
 	const rows = commandLinks.value;
-	const selected = activeLink() || rows[0]?.url;
+	const selected = activeLink();
 	const busy = linkState.value.phase === "busy";
 	return C("Scroll", {
 		key: "commands-" + cfg.value.range,
@@ -1900,7 +2228,10 @@ function LinkList() {
 			focusRingColor: K.accent,
 			focusRingOffset: -2,
 			disabled: busy,
-			tw: `flex-row items-center ${busy ? "opacity-60" : "cursor-pointer"}`,
+			dimDisabled: false,
+			disabledStyle: { opacity: .6 },
+			cursor: busy ? "progress" : "pointer",
+			tw: "flex-row items-center",
 			padding: [0, 10],
 			gap: 10,
 			...current ? {
@@ -1944,11 +2275,7 @@ function Preview() {
 		grow: 1,
 		gap: 10,
 		alignItems: "center"
-	}, C(IconEl, {
-		name: busy ? ICON.refresh : st.error ? ICON.alert : ICON.check,
-		size: 18,
-		color: st.error ? K.down : K.accent
-	}), C("Column", {
+	}, spinIcon(busy ? ICON.refresh : st.error ? ICON.alert : ICON.check, 18, st.error ? K.down : K.accent, busy), C("Column", {
 		grow: 1,
 		shrink: 1,
 		minWidth: 0,
@@ -1956,7 +2283,6 @@ function Preview() {
 	}, TX(busy ? result || draftIsShort() ? tr("Copy short link") : tr("Shortening…") : st.error || tr("Copied"), {
 		fontSize: 12,
 		textColor: st.error ? K.down : K.muted,
-		tooltip: st.error || void 0,
 		wrap: true
 	}), result ? TX(result, {
 		fontWeight: 600,
@@ -2003,8 +2329,9 @@ function Preview() {
 		gridStyle: "dashed",
 		appear: false,
 		hover: true,
+		focusRingColor: K.accent,
 		barRadius: 1,
-		label: tr("Visits"),
+		label: tr(SPANS[cfg.value.range].hours ? "Visits by hour" : "Visits by day"),
 		series: [{
 			name: tr("Visits"),
 			color: K.chart,
@@ -2046,6 +2373,7 @@ function Footer() {
 		textColor: K.muted,
 		fontSize: 11
 	}, C("ButtonBase", {
+		key: "open-dashboard",
 		label: tr("Open in Sink"),
 		tooltip: dashboardURL(),
 		height: 28,
@@ -2056,10 +2384,10 @@ function Footer() {
 		tw: "flex-row items-center cursor-pointer",
 		hover: { background: K.hover },
 		pressed: { background: K.press },
-		onClick: () => $metrix.openURL(dashboardURL())
+		onClick: () => openSafeURL(dashboardURL())
 	}, C(IconEl, {
 		svg: BRAND,
-		size: 22,
+		size: 14,
 		color: K.muted
 	}), TX("Sink", { fontSize: 11 })), C(IconButton, {
 		k: "refresh",
@@ -2095,7 +2423,7 @@ function SitePage() {
 	const failed = s.loaded && s.err && !s.statsAvailable && !s.seriesAvailable && !s.links?.length;
 	return [
 		C(LinkComposer),
-		C("Divider"),
+		divider(),
 		C("Row", {
 			height: 46,
 			padding: [
@@ -2122,8 +2450,8 @@ function SitePage() {
 		!details && (!failed || linkState.value.result || linkState.value.error || linkState.value.phase === "busy") ? C("Column", {
 			shrink: 0,
 			gap: 0
-		}, C("Box", { height: 8 }), C("Divider"), C(Preview)) : null,
-		C("Divider"),
+		}, C("Box", { height: 8 }), divider(), C(Preview)) : null,
+		divider(),
 		C(Footer)
 	];
 }
@@ -2131,20 +2459,24 @@ function Mark(props) {
 	return C("Column", {
 		width: 44,
 		height: 44,
+		radius: 11,
+		background: "surfaceHover",
 		center: true,
 		shrink: 0,
 		alignSelf: "start",
 		...props
 	}, C(IconEl, {
 		svg: BRAND,
-		size: 44,
+		size: 26,
 		color: K.accent
 	}));
 }
 function ConnectPage() {
-	return C("Column", {
+	return C("Scroll", {
+		key: "setup",
 		grow: 1,
 		minHeight: 0,
+		fillWidth: true,
 		gap: 4,
 		padding: [
 			28,
@@ -2164,7 +2496,11 @@ function ConnectPage() {
 		fontSize: 12,
 		textColor: K.muted,
 		lineHeight: 1.4
-	}), canOpenSettings.value ? C("Row", { margin: [
+	}), baseInvalid.value ? TX(tr("Instance URL must be an http:// or https:// URL without credentials."), {
+		fontSize: 12,
+		textColor: K.down,
+		lineHeight: 1.35
+	}) : null, canOpenSettings.value ? C("Row", { margin: [
 		10,
 		0,
 		0,
@@ -2208,6 +2544,15 @@ function panelTree() {
 				},
 				"CmdOrCtrl+4": () => {
 					if (configured()) setRange(3);
+				},
+				Escape: () => {
+					if (!configured()) return;
+					if (showDetails.value) {
+						showDetails.value = false;
+						return;
+					}
+					const st = linkState.value;
+					if (st.phase !== "busy" && (st.result || st.error || st.phase !== "idle")) editLink(st.result ? "" : linkDraft.value);
 				}
 			}
 		},
@@ -2273,12 +2618,13 @@ function compactLabel(text, limit) {
 	return text.slice(0, limit - end - 1) + "…" + text.slice(-end);
 }
 function widgetTrend(values, type, height) {
-	if (!values || values.length < 2) return null;
+	if (!values || values.length < 2) return widgetNode("Box", { height: height ?? 30 });
 	const step = Math.ceil(values.length / 60);
 	const points = [];
 	for (let i = 0; i < values.length; i += step) points.push(values.slice(i, i + step).reduce((a, b) => a + (b || 0), 0));
 	return widgetNode("Chart", {
 		type,
+		label: tr(SPANS[cfg.value.range].hours ? "Visits by hour" : "Visits by day"),
 		...height ? { height } : {},
 		series: [{
 			color: Math.max(...points) > 0 ? K.chart : "secondary",
@@ -2306,24 +2652,26 @@ function widgetData() {
 		chart: "bar",
 		ranks: s.links,
 		rankTitle: tr("Top links"),
-		rankUnit: tr("Visits")
+		rankUnit: tr("Visits"),
+		updatedAt: loadedAt.value
 	};
 }
 function widgetSummary(family, d) {
-	const windows = $metrix.platform === "windows";
-	const square = family === (windows ? "medium" : "small");
+	const square = family === ($metrix.platform === "windows" ? "medium" : "small");
+	const snapshot = d.ready ? formatClock(d.updatedAt) : "";
+	const rangeCaption = snapshot ? `${SPANS[cfg.value.range].label} · ${snapshot}` : SPANS[cfg.value.range].label;
 	const heading = widgetNode("Row", {
 		gap: 6,
 		alignItems: "center"
 	}, widgetNode("Icon", {
 		svg: BRAND,
-		size: windows ? 18 : 22,
+		size: 14,
 		color: K.accent
 	}), widgetText(square ? "Sink" : compactLabel(d.title, 25), {
 		fontSize: 13,
 		fontWeight: 600,
 		maxLines: 1
-	}), widgetNode("Spacer"), widgetText(SPANS[cfg.value.range].label, {
+	}), widgetNode("Spacer"), widgetText(rangeCaption, {
 		fontSize: 11,
 		fontWeight: 600,
 		color: "secondary"
@@ -2376,6 +2724,7 @@ function notchAction(key, name, label, onClick) {
 var notchText = (text, props) => widgetNode("Text", {
 	fontSize: 12,
 	singleLine: true,
+	textColor: NOTCH_K.text,
 	...props
 }, String(text));
 var notchMark = (size) => widgetNode("Icon", {
@@ -2383,7 +2732,7 @@ var notchMark = (size) => widgetNode("Icon", {
 	width: size,
 	height: size,
 	fontSize: size,
-	textColor: "text"
+	textColor: NOTCH_K.text
 });
 function activeNotchResult() {
 	const res = notchResult.value;
@@ -2399,7 +2748,7 @@ function notchExpanded(res) {
 			fillWidth: true
 		}, notchMark(18), notchText(tr("Shortening…"), {
 			fontSize: 12,
-			textColor: "#a0a0a8",
+			textColor: NOTCH_K.muted,
 			grow: 1
 		}));
 		if (res.phase === "error") return widgetNode("Row", {
@@ -2412,10 +2761,10 @@ function notchExpanded(res) {
 			width: 16,
 			height: 16,
 			fontSize: 16,
-			textColor: "#ff8079"
+			textColor: NOTCH_K.down
 		}), notchText(res.error, {
 			fontSize: 12,
-			textColor: "#ff8079",
+			textColor: NOTCH_K.down,
 			grow: 1,
 			minWidth: 0
 		}));
@@ -2435,14 +2784,16 @@ function notchExpanded(res) {
 		}), res.copied ? notchText(tr("Copied"), {
 			fontSize: 11,
 			fontWeight: 500,
-			textColor: "#54ce98"
+			textColor: NOTCH_K.up
 		}) : null), widgetNode("Row", {
 			gap: 8,
 			alignItems: "center",
 			fillWidth: true
-		}, notchAction("notch-copy", "ri:file-copy-line", tr("Copy"), () => void copyShortLink(res.short)), canShare.value ? notchAction("notch-share", ICON.share, tr("Share"), () => shareShortLink(res.short)) : null, notchAction("notch-open", ICON.external, tr("Open"), () => $metrix.openURL(res.short))));
+		}, notchAction("notch-copy", "ri:file-copy-line", tr("Copy"), () => void copyShortLink(res.short)), canShare.value ? notchAction("notch-share", ICON.share, tr("Share"), () => shareShortLink(res.short)) : null, notchAction("notch-open", ICON.external, tr("Open"), () => openSafeURL(res.short))));
 	}
 	const day = site.value.day;
+	const ready = configured();
+	const hint = !ready ? tr("Open Sink to configure your account.") : canNotchTransfer.value ? tr("Drop a URL here to shorten") : tr("Open Sink to shorten links.");
 	return widgetNode("Column", {
 		gap: 6,
 		padding: [12, 14],
@@ -2456,26 +2807,36 @@ function notchExpanded(res) {
 		fontWeight: 600,
 		grow: 1,
 		minWidth: 0
-	}), configured() && day !== null ? notchText(fill(tr(day === 1 ? "{n} visit in 24 hours" : "{n} visits in 24 hours"), { n: count(day) }), {
+	}), ready && day !== null ? notchText(fill(tr(day === 1 ? "{n} visit in 24 hours" : "{n} visits in 24 hours"), { n: count(day) }), {
 		fontSize: 11,
-		textColor: "#a0a0a8"
-	}) : null), notchText(tr("Drop a URL here to shorten"), {
+		fontFeatures: "tnum",
+		textColor: NOTCH_K.muted
+	}) : null), notchText(hint, {
 		fontSize: 11,
-		textColor: "#a0a0a8"
+		textColor: NOTCH_K.muted,
+		singleLine: false
 	}));
 }
 function notchTree() {
 	const res = activeNotchResult();
 	const day = site.value.day;
-	const trailingText = res ? res.phase === "busy" ? "…" : res.phase === "error" ? "!" : res.copied ? tr("Copied") : tr("Copy") : configured() && day !== null ? count(day) : null;
+	const ready = configured();
+	const trailing = res ? widgetNode("Icon", {
+		name: res.phase === "busy" ? ICON.refresh : res.phase === "error" ? ICON.alert : res.copied ? ICON.check : "ri:file-copy-line",
+		width: 14,
+		height: 14,
+		fontSize: 14,
+		textColor: res.phase === "error" ? NOTCH_K.down : res.phase === "done" ? NOTCH_K.up : NOTCH_K.muted,
+		label: res.phase === "busy" ? tr("Shortening…") : res.phase === "error" ? res.error : res.copied ? tr("Copied") : tr("Copy")
+	}) : ready && day !== null ? notchText(count(day), {
+		fontWeight: 600,
+		fontFeatures: "tnum",
+		textColor: NOTCH_K.text
+	}) : null;
 	return {
 		compact: {
 			leading: notchMark(16),
-			trailing: trailingText === null ? null : notchText(trailingText, {
-				fontWeight: 600,
-				fontFeatures: "tnum",
-				textColor: res?.phase === "error" ? "#ff8079" : res?.phase === "done" ? "#54ce98" : "text"
-			})
+			trailing
 		},
 		minimal: notchMark(15),
 		expanded: $metrix.outputs?.().notch === "expanded" ? notchExpanded(res) : void 0,
@@ -2483,7 +2844,7 @@ function notchTree() {
 			id: res.id,
 			expiresAt: res.expiresAt
 		} } : {},
-		...canNotchTransfer.value ? {
+		...ready && canNotchTransfer.value ? {
 			transferFormats: ["text/uri-list", "text/plain"],
 			onTransferDrop: handleTransferDrop
 		} : {}
@@ -2510,6 +2871,7 @@ function trayTree() {
 // src/index.ts
 async function scheduled(env) {
 	initEndpoints(env);
+	await initCapabilities();
 	if (!env.reason || env.reason === "initial") await refresh();
 	else launchRefresh();
 }
@@ -2519,7 +2881,7 @@ function render(env) {
 	return {
 		tray: trayTree(),
 		panel: panelTree(),
-		notch: notchTree(),
+		...isLinux() ? {} : { notch: notchTree() },
 		widget: {
 			small: widgetSummary("small", data),
 			medium: widgetSummary("medium", data),
@@ -2531,7 +2893,13 @@ async function event(name, payload) {
 	if (payload?.inputs) initEndpoints({ inputs: payload.inputs });
 	if (name === "lifecycle") {
 		if (payload?.type === "start") {
+			startMediaListeners();
 			await Promise.all([initLocale(), initCapabilities()]);
+			return;
+		}
+		if (payload?.type === "stop") {
+			await stop();
+			stopMediaListeners();
 			return;
 		}
 		if (payload?.type === "collapse") bumpClipboardEpoch();

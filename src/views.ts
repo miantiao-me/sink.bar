@@ -1,68 +1,106 @@
 import { computed, signal } from "@preact/signals";
 import { h } from "preact";
 import { C, renderRootChildren, type TreeNode } from "./bridge.ts";
-import { change, count, percent, SPANS } from "./format.ts";
+import { change, count, formatClock, percent, SPANS } from "./format.ts";
 import { fill, tr } from "./i18n.ts";
 import { BRAND, ICON } from "./icons.ts";
 import {
+  baseInvalid,
   buckets,
   bumpClipboardEpoch,
-  chooseLink,
-  draftIsShort,
-  selectedLink,
-  showDetails,
   canNotchActivity,
   canNotchTransfer,
   canOpenSettings,
   canShare,
   cfg,
+  chooseLink,
   configured,
   copyShortLink,
   dashboardURL,
+  draftIsShort,
   editLink,
   handleTransferDrop,
   launchRefresh,
   linkDraft,
   linkState,
+  loadedAt,
   loading,
   notchResult,
   openHostSettings,
+  openSafeURL,
+  selectedLink,
   sessionBase,
   setRange,
   shareShortLink,
   shortenLink,
+  showDetails,
   site,
   type NotchShortenResult,
   type RankRow,
   type SiteState,
 } from "./state.ts";
 
-const appearance = (
-  globalThis as {
-    matchMedia?: (query: string) => {
-      matches: boolean;
-      addEventListener?: (type: "change", handler: () => void) => void;
-    };
-  }
-).matchMedia?.("(prefers-color-scheme: dark)");
+interface MediaQuery {
+  matches: boolean;
+  addEventListener?: (type: "change", handler: () => void) => void;
+  removeEventListener?: (type: "change", handler: () => void) => void;
+}
+
+const matchMediaFn = (globalThis as { matchMedia?: (query: string) => MediaQuery }).matchMedia;
+const appearance = matchMediaFn?.("(prefers-color-scheme: dark)");
+const motionQuery = matchMediaFn?.("(prefers-reduced-motion: reduce)");
 const dark = signal(Boolean(appearance?.matches));
-appearance?.addEventListener?.("change", () => {
-  dark.value = Boolean(appearance?.matches);
-  $metrix.invalidate();
-});
+const reducedMotion = signal(Boolean(motionQuery?.matches));
+
+let mediaListening = false;
+const onAppearanceChange = (): void => {
+  if (!appearance) return;
+  dark.value = appearance.matches;
+  if (typeof $metrix !== "undefined") $metrix.invalidate();
+};
+const onMotionChange = (): void => {
+  if (!motionQuery) return;
+  reducedMotion.value = motionQuery.matches;
+  if (typeof $metrix !== "undefined") $metrix.invalidate();
+};
+
+export function startMediaListeners(): void {
+  if (mediaListening) return;
+  mediaListening = true;
+  if (appearance) {
+    dark.value = appearance.matches;
+    appearance.addEventListener?.("change", onAppearanceChange);
+  }
+  if (motionQuery) {
+    reducedMotion.value = motionQuery.matches;
+    motionQuery.addEventListener?.("change", onMotionChange);
+  }
+}
+
+export function stopMediaListeners(): void {
+  if (!mediaListening) return;
+  mediaListening = false;
+  appearance?.removeEventListener?.("change", onAppearanceChange);
+  motionQuery?.removeEventListener?.("change", onMotionChange);
+}
+
+startMediaListeners();
 
 const K = {
   get muted() {
-    return dark.value ? "#a0a0a8" : "#61616b";
+    return dark.value ? "#b0b0ba" : "#52525c";
   },
   get faint() {
-    return dark.value ? "#96969f" : "#686871";
+    return dark.value ? "#a8a8b3" : "#52525c";
+  },
+  get line() {
+    return dark.value ? "#ffffff1a" : "#12121c18";
   },
   get hover() {
-    return dark.value ? "#ffffff1a" : "#12121c0f";
+    return dark.value ? "#ffffff1a" : "#12121c12";
   },
   get press() {
-    return dark.value ? "#ffffff2e" : "#12121c1f";
+    return dark.value ? "#ffffff2e" : "#12121c22";
   },
   get up() {
     return dark.value ? "#54ce98" : "#167551";
@@ -73,11 +111,14 @@ const K = {
   get accent() {
     return dark.value ? "#7bf1a8" : "#016630";
   },
+  get onAccent() {
+    return dark.value ? "#101412" : "#ffffff";
+  },
   get chart() {
-    return dark.value ? "#00c950" : "#008236";
+    return dark.value ? "#00c950" : "#015e2c";
   },
   get viewsBar() {
-    return dark.value ? "#7bf1a8" : "#46bd74";
+    return dark.value ? "#7bf1a8" : "#1b8a47";
   },
   get selection() {
     return dark.value ? "#7bf1a820" : "#00823617";
@@ -90,6 +131,17 @@ const K = {
   },
   text: "text",
 } as const;
+
+// The notch surface is always black; isolate it from light-mode tokens.
+const NOTCH_K = {
+  text: "#f4f4f5",
+  muted: "#a8a8b3",
+  up: "#54ce98",
+  down: "#ff8079",
+  accent: "#7bf1a8",
+} as const;
+
+const divider = () => C("Box", { height: 1, shrink: 0, background: K.line, fillWidth: true });
 
 const GUT = 16;
 const PANEL_W = 400;
@@ -140,27 +192,33 @@ interface IconButtonProps {
   onClick: () => void;
 }
 
+function spinIcon(name: string, size: number, color: string, busy: boolean, label?: string) {
+  if (!busy || reducedMotion.value) {
+    return C(IconEl, { name, size, color, label });
+  }
+  return C("Icon", {
+    name,
+    fontSize: size,
+    width: size,
+    height: size,
+    shrink: 0,
+    textColor: color,
+    label,
+    keyframes: {
+      duration: 900,
+      repeat: -1,
+      ease: "linear",
+      frames: [
+        { at: 0, rotate: 0 },
+        { at: 1, rotate: 360 },
+      ],
+    },
+  });
+}
+
 function IconButton(props: IconButtonProps) {
-  const icon = props.busy
-    ? C("Icon", {
-        name: props.name,
-        fontSize: 15,
-        width: 15,
-        height: 15,
-        shrink: 0,
-        textColor: K.muted,
-        label: props.label,
-        keyframes: {
-          duration: 900,
-          repeat: -1,
-          ease: "linear",
-          frames: [
-            { at: 0, rotate: 0 },
-            { at: 1, rotate: 360 },
-          ],
-        },
-      })
-    : C(IconEl, { name: props.name, size: 15, color: K.muted });
+  const busy = Boolean(props.busy);
+  const icon = spinIcon(props.name, 15, K.muted, busy, busy ? props.label : undefined);
   return C(
     "ButtonBase",
     {
@@ -171,9 +229,11 @@ function IconButton(props: IconButtonProps) {
       radius: 7,
       label: props.label,
       tooltip: props.tip || props.label,
-      disabled: Boolean(props.busy),
-      tw: props.busy ? "opacity-60" : "cursor-pointer",
-      ...(props.busy
+      disabled: busy,
+      dimDisabled: false,
+      disabledStyle: { opacity: 0.6 },
+      cursor: busy ? "progress" : "pointer",
+      ...(busy
         ? {}
         : {
             hover: { background: K.hover },
@@ -183,6 +243,43 @@ function IconButton(props: IconButtonProps) {
       key: props.k,
     },
     icon,
+  );
+}
+
+function actionButton(
+  key: string,
+  label: string,
+  icon: string,
+  onClick: () => void,
+  { secondary = false, disabled = false, busy = false } = {},
+) {
+  const isDisabled = disabled || busy;
+  return C(
+    "ButtonBase",
+    {
+      key,
+      label,
+      onClick,
+      disabled: isDisabled,
+      dimDisabled: false,
+      disabledStyle: { opacity: 0.5 },
+      height: 30,
+      padding: [0, 12],
+      gap: 6,
+      radius: 7,
+      fontSize: 12,
+      fontWeight: 600,
+      alignItems: "center",
+      background: secondary ? K.tint : K.accent,
+      textColor: secondary ? K.text : K.onAccent,
+      border: secondary ? [1, K.line] : undefined,
+      focusRingColor: K.accent,
+      cursor: busy ? "progress" : isDisabled ? "default" : "pointer",
+      hover: isDisabled ? undefined : secondary ? { background: K.hover } : { opacity: 0.88 },
+      pressed: isDisabled ? undefined : secondary ? { background: K.press } : { opacity: 0.76 },
+    },
+    spinIcon(icon, 14, secondary ? K.muted : K.onAccent, busy),
+    TX(label, { noWrap: true }),
   );
 }
 
@@ -232,6 +329,7 @@ function RangePicker() {
           "Part",
           {
             name: "segment",
+            key: label,
             index,
             label,
             width: 42,
@@ -247,7 +345,8 @@ function RangePicker() {
           TX(label, {
             fontSize: 12,
             fontWeight: 600,
-            textColor: active ? (dark.value ? "#101412" : "#ffffff") : K.muted,
+            fontFeatures: "tnum",
+            textColor: active ? K.onAccent : K.muted,
           }),
         );
       }),
@@ -256,20 +355,11 @@ function RangePicker() {
 }
 
 function SettingsButton() {
-  const label = tr("Open Settings");
-  return C(
-    "ButtonBase",
-    {
-      key: "connect-open-settings",
-      label,
-      background: K.accent,
-      textColor: dark.value ? "#101412" : "#ffffff",
-      focusRingColor: K.accent,
-      tw: "flex-row items-center gap-1.5 h-8 rounded-lg px-3 cursor-pointer hover:opacity-90 active:opacity-80",
-      onClick: openHostSettings,
-    },
-    C(IconEl, { name: "ri:settings-3-line" }),
-    TX(label, { fontSize: 13, fontWeight: 600 }),
+  return actionButton(
+    "connect-open-settings",
+    tr("Open Settings"),
+    "ri:settings-3-line",
+    openHostSettings,
   );
 }
 
@@ -295,20 +385,19 @@ function Problem(props: ProblemProps) {
     C(
       "Row",
       { gap: 8, margin: [6, 0, 0, 0] },
-      C(IconButton, {
-        k: "retry",
-        name: ICON.refresh,
-        label: tr("Try again"),
+      actionButton("retry", tr("Try again"), ICON.refresh, launchRefresh, {
         busy: loading.value > 0,
-        onClick: launchRefresh,
       }),
       canOpenSettings.value
-        ? C(IconButton, {
-            k: "open-settings",
-            name: "ri:settings-3-line",
-            label: tr("Open Settings"),
-            onClick: openHostSettings,
-          })
+        ? actionButton(
+            "open-settings",
+            tr("Open Settings"),
+            "ri:settings-3-line",
+            openHostSettings,
+            {
+              secondary: true,
+            },
+          )
         : null,
     ),
   );
@@ -408,6 +497,9 @@ function DetailChart(props: DetailChartProps) {
       fillWidth: true,
       minWidth: 0,
       hover: true,
+      focusRingColor: K.accent,
+      ...(reducedMotion.value ? { appear: false } : {}),
+      theme: { appearDuration: reducedMotion.value ? 0 : 200 },
       label: tr(SPANS[cfg.value.range].hours ? props.hourly : props.daily),
       series: props.series.map((spec) => ({
         name: spec.name,
@@ -454,9 +546,10 @@ function Breakdown(props: BreakdownProps) {
         : rows.map((row, i) => {
             const topY = Math.max(Number(rows[0].y) || 0, 1);
             const share = Math.max(0, Math.min(100, ((Number(row.y) || 0) / topY) * 100));
+            const display = String(row.x || tr("Unknown"));
             return C(
               "Box",
-              { key: i, height: 28 },
+              { key: `${i}:${display}`, height: 28 },
               C("Box", {
                 absolute: true,
                 height: 2,
@@ -470,12 +563,12 @@ function Breakdown(props: BreakdownProps) {
               C(
                 "Row",
                 { fill: true, padding: [0, 0, 2, 0], gap: 8, alignItems: "center", fontSize: 12 },
-                TX(String(row.x || tr("Unknown")), {
+                TX(display, {
                   singleLine: true,
                   minWidth: 0,
                   grow: 1,
                   shrink: 1,
-                  tooltip: String(row.x),
+                  tooltip: display.length > 24 ? display : undefined,
                 }),
                 TX(count(row.y), { fontFeatures: "tnum", fontWeight: 500, noWrap: true }),
               ),
@@ -597,9 +690,11 @@ function LinkComposer() {
       focusRingColor: K.accent,
       caretColor: K.accent,
       selectionColor: K.accent + "38",
-      tw: "px-1 disabled:opacity-60",
+      padding: [0, 4],
       value: linkDraft.value,
       disabled: busy,
+      dimDisabled: false,
+      disabledStyle: { opacity: 0.6 },
       onChange: editLink,
       shortcuts: { Down: () => moveLink(1), Up: () => moveLink(-1) },
       onSubmit: submitCommand,
@@ -615,7 +710,9 @@ function LinkComposer() {
         shrink: 0,
         focusRingColor: K.accent,
         disabled,
-        tw: disabled ? "opacity-50" : "cursor-pointer",
+        dimDisabled: false,
+        disabledStyle: { opacity: 0.5 },
+        cursor: busy ? "progress" : disabled ? "default" : "pointer",
         ...(disabled
           ? {}
           : {
@@ -626,17 +723,18 @@ function LinkComposer() {
         label: copy ? tr("Copy short link") : tr("Shorten URL"),
         tooltip: copied ? tr("Copied") : copy ? tr("Copy short link") : tr("Shorten and copy"),
       },
-      C(IconEl, {
-        name: busy
+      spinIcon(
+        busy
           ? ICON.refresh
           : copied
             ? ICON.check
             : copy
               ? "ri:file-copy-line"
               : "ri:arrow-right-line",
-        size: 17,
-        color: copied ? K.up : K.accent,
-      }),
+        17,
+        copied ? K.up : K.accent,
+        busy,
+      ),
     ),
   );
 }
@@ -644,7 +742,7 @@ function LinkComposer() {
 function LinkList() {
   const s = site.value;
   const rows = commandLinks.value;
-  const selected = activeLink() || rows[0]?.url;
+  const selected = activeLink();
   const busy = linkState.value.phase === "busy";
   return C(
     "Scroll",
@@ -697,7 +795,10 @@ function LinkList() {
                 focusRingColor: K.accent,
                 focusRingOffset: -2,
                 disabled: busy,
-                tw: `flex-row items-center ${busy ? "opacity-60" : "cursor-pointer"}`,
+                dimDisabled: false,
+                disabledStyle: { opacity: 0.6 },
+                cursor: busy ? "progress" : "pointer",
+                tw: "flex-row items-center",
                 padding: [0, 10],
                 gap: 10,
                 ...(current
@@ -748,11 +849,12 @@ function Preview() {
       ? C(
           "Row",
           { grow: 1, gap: 10, alignItems: "center" },
-          C(IconEl, {
-            name: busy ? ICON.refresh : st.error ? ICON.alert : ICON.check,
-            size: 18,
-            color: st.error ? K.down : K.accent,
-          }),
+          spinIcon(
+            busy ? ICON.refresh : st.error ? ICON.alert : ICON.check,
+            18,
+            st.error ? K.down : K.accent,
+            busy,
+          ),
           C(
             "Column",
             { grow: 1, shrink: 1, minWidth: 0, gap: 4 },
@@ -765,7 +867,6 @@ function Preview() {
               {
                 fontSize: 12,
                 textColor: st.error ? K.down : K.muted,
-                tooltip: st.error || undefined,
                 wrap: true,
               },
             ),
@@ -828,8 +929,9 @@ function Preview() {
                 gridStyle: "dashed",
                 appear: false,
                 hover: true,
+                focusRingColor: K.accent,
                 barRadius: 1,
-                label: tr("Visits"),
+                label: tr(SPANS[cfg.value.range].hours ? "Visits by hour" : "Visits by day"),
                 series: [
                   {
                     name: tr("Visits"),
@@ -872,6 +974,7 @@ function Footer() {
     C(
       "ButtonBase",
       {
+        key: "open-dashboard",
         label: tr("Open in Sink"),
         tooltip: dashboardURL(),
         height: 28,
@@ -882,9 +985,9 @@ function Footer() {
         tw: "flex-row items-center cursor-pointer",
         hover: { background: K.hover },
         pressed: { background: K.press },
-        onClick: () => $metrix.openURL(dashboardURL()),
+        onClick: () => openSafeURL(dashboardURL()),
       },
-      C(IconEl, { svg: BRAND, size: 22, color: K.muted }),
+      C(IconEl, { svg: BRAND, size: 14, color: K.muted }),
       TX("Sink", { fontSize: 11 }),
     ),
     C(IconButton, {
@@ -929,7 +1032,7 @@ function SitePage() {
   const failed = s.loaded && s.err && !s.statsAvailable && !s.seriesAvailable && !s.links?.length;
   return [
     C(LinkComposer),
-    C("Divider"),
+    divider(),
     C(
       "Row",
       { height: 46, padding: [4, 16, 0, 18], alignItems: "center", gap: 6, shrink: 0 },
@@ -950,9 +1053,9 @@ function SitePage() {
         : C(LinkList),
     !details &&
     (!failed || linkState.value.result || linkState.value.error || linkState.value.phase === "busy")
-      ? C("Column", { shrink: 0, gap: 0 }, C("Box", { height: 8 }), C("Divider"), C(Preview))
+      ? C("Column", { shrink: 0, gap: 0 }, C("Box", { height: 8 }), divider(), C(Preview))
       : null,
-    C("Divider"),
+    divider(),
     C(Footer),
   ];
 }
@@ -960,15 +1063,31 @@ function SitePage() {
 function Mark(props?: Record<string, unknown>) {
   return C(
     "Column",
-    { width: 44, height: 44, center: true, shrink: 0, alignSelf: "start", ...props },
-    C(IconEl, { svg: BRAND, size: 44, color: K.accent }),
+    {
+      width: 44,
+      height: 44,
+      radius: 11,
+      background: "surfaceHover",
+      center: true,
+      shrink: 0,
+      alignSelf: "start",
+      ...props,
+    },
+    C(IconEl, { svg: BRAND, size: 26, color: K.accent }),
   );
 }
 
 function ConnectPage() {
   return C(
-    "Column",
-    { grow: 1, minHeight: 0, gap: 4, padding: [28, GUT, GUT, GUT] },
+    "Scroll",
+    {
+      key: "setup",
+      grow: 1,
+      minHeight: 0,
+      fillWidth: true,
+      gap: 4,
+      padding: [28, GUT, GUT, GUT],
+    },
     C(Mark, { margin: [0, 0, 12, 0] }),
     TX(tr("Connect to Sink"), { fontSize: 17, fontWeight: 650 }),
     TX(tr("Add the instance URL and its site token in this dashboard's inputs."), {
@@ -976,6 +1095,13 @@ function ConnectPage() {
       textColor: K.muted,
       lineHeight: 1.4,
     }),
+    baseInvalid.value
+      ? TX(tr("Instance URL must be an http:// or https:// URL without credentials."), {
+          fontSize: 12,
+          textColor: K.down,
+          lineHeight: 1.35,
+        })
+      : null,
     canOpenSettings.value ? C("Row", { margin: [10, 0, 0, 0] }, C(SettingsButton)) : null,
   );
 }
@@ -1017,6 +1143,17 @@ export function panelTree(): TreeNode {
         "CmdOrCtrl+4": () => {
           if (configured()) setRange(3);
         },
+        Escape: () => {
+          if (!configured()) return;
+          if (showDetails.value) {
+            showDetails.value = false;
+            return;
+          }
+          const st = linkState.value;
+          if (st.phase !== "busy" && (st.result || st.error || st.phase !== "idle")) {
+            editLink(st.result ? "" : linkDraft.value);
+          }
+        },
       },
     },
     children: [
@@ -1039,6 +1176,7 @@ interface WidgetData {
   ranks: RankRow[] | null;
   rankTitle: string;
   rankUnit: string;
+  updatedAt: number;
   label?: string;
 }
 
@@ -1097,8 +1235,8 @@ function compactLabel(text: string, limit: number) {
   return text.slice(0, limit - end - 1) + "…" + text.slice(-end);
 }
 
-function widgetTrend(values: number[], type: "bar" | "line", height?: number): TreeNode | null {
-  if (!values || values.length < 2) return null;
+function widgetTrend(values: number[], type: "bar" | "line", height?: number): TreeNode {
+  if (!values || values.length < 2) return widgetNode("Box", { height: height ?? 30 });
   const step = Math.ceil(values.length / 60);
   const points: number[] = [];
   for (let i = 0; i < values.length; i += step) {
@@ -1106,6 +1244,7 @@ function widgetTrend(values: number[], type: "bar" | "line", height?: number): T
   }
   return widgetNode("Chart", {
     type,
+    label: tr(SPANS[cfg.value.range].hours ? "Visits by hour" : "Visits by day"),
     ...(height ? { height } : {}),
     series: [{ color: Math.max(...points) > 0 ? K.chart : "secondary", points }],
   });
@@ -1150,23 +1289,28 @@ export function widgetData(): WidgetData {
     ranks: s.links,
     rankTitle: tr("Top links"),
     rankUnit: tr("Visits"),
+    updatedAt: loadedAt.value,
   };
 }
 
 export function widgetSummary(family: "small" | "medium" | "large", d: WidgetData): TreeNode {
   const windows = $metrix.platform === "windows";
   const square = family === (windows ? "medium" : "small");
+  const snapshot = d.ready ? formatClock(d.updatedAt) : "";
+  const rangeCaption = snapshot
+    ? `${SPANS[cfg.value.range].label} · ${snapshot}`
+    : SPANS[cfg.value.range].label;
   const heading = widgetNode(
     "Row",
     { gap: 6, alignItems: "center" },
-    widgetNode("Icon", { svg: BRAND, size: windows ? 18 : 22, color: K.accent }),
+    widgetNode("Icon", { svg: BRAND, size: 14, color: K.accent }),
     widgetText(square ? "Sink" : compactLabel(d.title, 25), {
       fontSize: 13,
       fontWeight: 600,
       maxLines: 1,
     }),
     widgetNode("Spacer"),
-    widgetText(SPANS[cfg.value.range].label, { fontSize: 11, fontWeight: 600, color: "secondary" }),
+    widgetText(rangeCaption, { fontSize: 11, fontWeight: 600, color: "secondary" }),
   );
   if (!d.ready) {
     return widgetNode(
@@ -1251,10 +1395,20 @@ function notchAction(key: string, name: string, label: string, onClick: () => vo
 }
 
 const notchText = (text: string | number, props?: Record<string, unknown>): TreeNode =>
-  widgetNode("Text", { fontSize: 12, singleLine: true, ...props }, String(text));
+  widgetNode(
+    "Text",
+    { fontSize: 12, singleLine: true, textColor: NOTCH_K.text, ...props },
+    String(text),
+  );
 
 const notchMark = (size: number): TreeNode =>
-  widgetNode("Icon", { svg: BRAND, width: size, height: size, fontSize: size, textColor: "text" });
+  widgetNode("Icon", {
+    svg: BRAND,
+    width: size,
+    height: size,
+    fontSize: size,
+    textColor: NOTCH_K.text,
+  });
 
 function activeNotchResult(): NotchShortenResult | null {
   const res = notchResult.value;
@@ -1269,7 +1423,7 @@ function notchExpanded(res: NotchShortenResult | null): TreeNode {
         "Row",
         { gap: 8, padding: [12, 14], alignItems: "center", fillWidth: true },
         notchMark(18),
-        notchText(tr("Shortening…"), { fontSize: 12, textColor: "#a0a0a8", grow: 1 }),
+        notchText(tr("Shortening…"), { fontSize: 12, textColor: NOTCH_K.muted, grow: 1 }),
       );
     }
     if (res.phase === "error") {
@@ -1281,9 +1435,9 @@ function notchExpanded(res: NotchShortenResult | null): TreeNode {
           width: 16,
           height: 16,
           fontSize: 16,
-          textColor: "#ff8079",
+          textColor: NOTCH_K.down,
         }),
-        notchText(res.error, { fontSize: 12, textColor: "#ff8079", grow: 1, minWidth: 0 }),
+        notchText(res.error, { fontSize: 12, textColor: NOTCH_K.down, grow: 1, minWidth: 0 }),
       );
     }
     return widgetNode(
@@ -1299,7 +1453,7 @@ function notchExpanded(res: NotchShortenResult | null): TreeNode {
           minWidth: 0,
         }),
         res.copied
-          ? notchText(tr("Copied"), { fontSize: 11, fontWeight: 500, textColor: "#54ce98" })
+          ? notchText(tr("Copied"), { fontSize: 11, fontWeight: 500, textColor: NOTCH_K.up })
           : null,
       ),
       widgetNode(
@@ -1314,11 +1468,17 @@ function notchExpanded(res: NotchShortenResult | null): TreeNode {
         canShare.value
           ? notchAction("notch-share", ICON.share, tr("Share"), () => shareShortLink(res.short))
           : null,
-        notchAction("notch-open", ICON.external, tr("Open"), () => $metrix.openURL(res.short)),
+        notchAction("notch-open", ICON.external, tr("Open"), () => openSafeURL(res.short)),
       ),
     );
   }
   const day = site.value.day;
+  const ready = configured();
+  const hint = !ready
+    ? tr("Open Sink to configure your account.")
+    : canNotchTransfer.value
+      ? tr("Drop a URL here to shorten")
+      : tr("Open Sink to shorten links.");
   return widgetNode(
     "Column",
     { gap: 6, padding: [12, 14], fillWidth: true },
@@ -1332,55 +1492,70 @@ function notchExpanded(res: NotchShortenResult | null): TreeNode {
         grow: 1,
         minWidth: 0,
       }),
-      configured() && day !== null
+      ready && day !== null
         ? notchText(
             fill(tr(day === 1 ? "{n} visit in 24 hours" : "{n} visits in 24 hours"), {
               n: count(day),
             }),
             {
               fontSize: 11,
-              textColor: "#a0a0a8",
+              fontFeatures: "tnum",
+              textColor: NOTCH_K.muted,
             },
           )
         : null,
     ),
-    notchText(tr("Drop a URL here to shorten"), { fontSize: 11, textColor: "#a0a0a8" }),
+    notchText(hint, { fontSize: 11, textColor: NOTCH_K.muted, singleLine: false }),
   );
 }
 
 export function notchTree() {
   const res = activeNotchResult();
   const day = site.value.day;
-  const trailingText = res
-    ? res.phase === "busy"
-      ? "…"
-      : res.phase === "error"
-        ? "!"
-        : res.copied
-          ? tr("Copied")
-          : tr("Copy")
-    : configured() && day !== null
-      ? count(day)
+  const ready = configured();
+  // Keep compact trailing within 36 DIP by using a 14px status icon for shorten results.
+  const trailing: TreeNode | null = res
+    ? widgetNode("Icon", {
+        name:
+          res.phase === "busy"
+            ? ICON.refresh
+            : res.phase === "error"
+              ? ICON.alert
+              : res.copied
+                ? ICON.check
+                : "ri:file-copy-line",
+        width: 14,
+        height: 14,
+        fontSize: 14,
+        textColor:
+          res.phase === "error" ? NOTCH_K.down : res.phase === "done" ? NOTCH_K.up : NOTCH_K.muted,
+        label:
+          res.phase === "busy"
+            ? tr("Shortening…")
+            : res.phase === "error"
+              ? res.error
+              : res.copied
+                ? tr("Copied")
+                : tr("Copy"),
+      })
+    : ready && day !== null
+      ? notchText(count(day), {
+          fontWeight: 600,
+          fontFeatures: "tnum",
+          textColor: NOTCH_K.text,
+        })
       : null;
   return {
     compact: {
       leading: notchMark(16),
-      trailing:
-        trailingText === null
-          ? null
-          : notchText(trailingText, {
-              fontWeight: 600,
-              fontFeatures: "tnum",
-              textColor:
-                res?.phase === "error" ? "#ff8079" : res?.phase === "done" ? "#54ce98" : "text",
-            }),
+      trailing,
     },
     minimal: notchMark(15),
     expanded: $metrix.outputs?.().notch === "expanded" ? notchExpanded(res) : undefined,
     ...(res && canNotchActivity.value
       ? { activity: { id: res.id, expiresAt: res.expiresAt } }
       : {}),
-    ...(canNotchTransfer.value
+    ...(ready && canNotchTransfer.value
       ? {
           transferFormats: ["text/uri-list", "text/plain"],
           onTransferDrop: handleTransferDrop,

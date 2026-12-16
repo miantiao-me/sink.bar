@@ -43,19 +43,21 @@ try {
 const root = doc.createElement("root");
 doc.body.appendChild(root);
 
-let pendingRender = false;
+let flushPending: (() => void) | null = null;
 options.debounceRendering = (cb) => {
-  if (pendingRender) return;
-  pendingRender = true;
+  if (flushPending) return;
+  flushPending = cb;
   void Promise.resolve().then(() => {
-    pendingRender = false;
-    cb();
+    const run = flushPending;
+    if (!run) return;
+    flushPending = null;
+    run();
     if (typeof $metrix !== "undefined") $metrix.invalidate();
   });
 };
 
 // undom uppercases nodeName, so C() carries the component name in `xtype`.
-// Objects/arrays/booleans cannot survive as DOM attributes, so C() stashes
+// Numbers, booleans and objects lose their types as DOM attributes, so C() stashes
 // them in xpropRegistry and passes an `xprops` id instead.
 let xpropSeq = 0;
 const xpropRegistry = new Map<string, Record<string, unknown>>();
@@ -86,10 +88,12 @@ export function C(
     const value = props?.[key];
     if (value === null || value === undefined) continue;
     if (key === "key") {
+      scalar.key = value;
       scalar.xkey = value;
       continue;
     }
-    if (typeof value === "boolean" || typeof value === "object") complex[key] = value;
+    if (typeof value === "boolean" || typeof value === "object" || typeof value === "number")
+      complex[key] = value;
     else scalar[key] = value;
   }
   if (Object.keys(complex).length > 0) {
@@ -172,6 +176,11 @@ function domToTree(el: UndomNode | null, usedProps: Set<string>): TreeNode | str
 }
 
 export function renderRootChildren(vnode: ComponentChildren): Array<TreeNode | string> {
+  if (flushPending) {
+    const run = flushPending;
+    flushPending = null;
+    run();
+  }
   render(vnode, root as unknown as Element);
   const children: Array<TreeNode | string> = [];
   const usedProps = new Set<string>();

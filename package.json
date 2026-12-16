@@ -1,6 +1,6 @@
 {
   "name": "sink-bar",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Track Sink short link visits and shorten URLs from the menu bar in Metrix.Bar.",
   "homepage": "https://github.com/miantiao-me/sink.bar",

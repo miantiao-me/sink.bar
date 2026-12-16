@@ -1,4 +1,4 @@
-import { tr } from "./i18n.ts";
+import { currentLocale, tr, type Locale } from "./i18n.ts";
 
 export interface Span {
   label: string;
@@ -107,61 +107,224 @@ const COUNTRIES: Record<string, string> = {
   PE: "Peru",
 };
 
-export function countryName(code: string): string {
-  if (code === "") return tr("Unknown");
-  return COUNTRIES[code.toUpperCase()] ?? code;
+const regionNamesCache = new Map<Locale, Intl.DisplayNames | null>();
+
+function getRegionNames(locale: Locale): Intl.DisplayNames | null {
+  if (regionNamesCache.has(locale)) return regionNamesCache.get(locale) ?? null;
+  let formatter: Intl.DisplayNames | null = null;
+  if (typeof Intl !== "undefined" && typeof Intl.DisplayNames === "function") {
+    try {
+      formatter = new Intl.DisplayNames([locale], { type: "region" });
+    } catch {
+      formatter = null;
+    }
+  }
+  regionNamesCache.set(locale, formatter);
+  return formatter;
 }
 
-export function spanWindow(sp: Span, now: Date): [number, number, Date[]] {
-  const from = new Date(now);
+export function countryName(code: string): string {
+  const trimmed = code.trim();
+  if (trimmed === "") return tr("Unknown");
+  const upper = trimmed.toUpperCase();
+  if (/^[A-Z]{2}$/.test(upper)) {
+    try {
+      const localized = getRegionNames(currentLocale.value)?.of(upper);
+      if (localized && localized !== upper) return localized;
+    } catch {
+      // Fall back to static table when Intl.DisplayNames rejects a region code.
+    }
+  }
+  return COUNTRIES[upper] ?? trimmed;
+}
+
+const ZONE_RE = /^[A-Za-z0-9_/+.-]{1,64}$/;
+const dtfCache = new Map<string, Intl.DateTimeFormat>();
+
+interface WallParts {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  second: number;
+}
+
+function getZoneFormatter(timeZone: string): Intl.DateTimeFormat {
+  let fmt = dtfCache.get(timeZone);
+  if (!fmt) {
+    fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    });
+    dtfCache.set(timeZone, fmt);
+  }
+  return fmt;
+}
+
+export function safeTimeZone(raw?: string): string {
+  const candidate = typeof raw === "string" ? raw.trim() : "";
+  if (candidate && ZONE_RE.test(candidate)) {
+    try {
+      getZoneFormatter(candidate);
+      return candidate;
+    } catch {
+      // Fall back to UTC when the runtime does not recognize the zone.
+    }
+  }
+  return "UTC";
+}
+
+function activeTimeZone(timeZone?: string): string {
+  return safeTimeZone(timeZone ?? (typeof $metrix !== "undefined" ? $metrix.timeZone : undefined));
+}
+
+function zonedParts(ms: number, timeZone: string): WallParts {
+  const parts = getZoneFormatter(timeZone).formatToParts(new Date(ms));
+  let year = 1970;
+  let month = 1;
+  let day = 1;
+  let hour = 0;
+  let minute = 0;
+  let second = 0;
+  for (const part of parts) {
+    const value = Number(part.value);
+    if (part.type === "year") year = value;
+    else if (part.type === "month") month = value;
+    else if (part.type === "day") day = value;
+    else if (part.type === "hour") hour = value === 24 ? 0 : value;
+    else if (part.type === "minute") minute = value;
+    else if (part.type === "second") second = value;
+  }
+  return { year, month, day, hour, minute, second };
+}
+
+function zonedOffsetMs(ms: number, timeZone: string): number {
+  const p = zonedParts(ms, timeZone);
+  const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  return asUtc - Math.floor(ms / 1000) * 1000;
+}
+
+function zonedWallClock(
+  year: number,
+  month: number,
+  day: number,
+  hour: number,
+  minute: number,
+  second: number,
+  timeZone: string,
+): number {
+  const guess = Date.UTC(year, month - 1, day, hour, minute, second);
+  const first = guess - zonedOffsetMs(guess, timeZone);
+  return guess - zonedOffsetMs(first, timeZone);
+}
+
+export function formatClock(ms: number, timeZone?: string): string {
+  if (!Number.isFinite(ms) || ms <= 0) return "";
+  const p = zonedParts(ms, activeTimeZone(timeZone));
+  return `${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}`;
+}
+
+export function spanWindow(sp: Span, now: Date, timeZone?: string): [number, number, Date[]] {
+  const tz = activeTimeZone(timeZone);
+  const nowMs = now.getTime();
   const buckets: Date[] = [];
   if (sp.hours) {
-    from.setMinutes(0, 0, 0);
-    from.setHours(from.getHours() - (sp.n - 1));
+    const p = zonedParts(nowMs, tz);
+    const subMs = ((nowMs % 1000) + 1000) % 1000;
+    const curHourStart = nowMs - (p.minute * 60_000 + p.second * 1000 + subMs);
+    for (let i = sp.n - 1; i >= 0; i--) {
+      buckets.push(new Date(curHourStart - i * 3_600_000));
+    }
   } else {
-    from.setHours(0, 0, 0, 0);
-    from.setDate(from.getDate() - (sp.n - 1));
+    const p = zonedParts(nowMs, tz);
+    for (let i = sp.n - 1; i >= 0; i--) {
+      const dayRef = new Date(Date.UTC(p.year, p.month - 1, p.day - i));
+      const midnight = zonedWallClock(
+        dayRef.getUTCFullYear(),
+        dayRef.getUTCMonth() + 1,
+        dayRef.getUTCDate(),
+        0,
+        0,
+        0,
+        tz,
+      );
+      buckets.push(new Date(midnight));
+    }
   }
-  for (let i = 0; i < sp.n; i++) {
-    const bucket = new Date(from);
-    if (sp.hours) bucket.setHours(from.getHours() + i);
-    else bucket.setDate(from.getDate() + i);
-    buckets.push(bucket);
-  }
-  return [from.getTime(), now.getTime(), buckets];
+  return [buckets[0].getTime(), nowMs, buckets];
 }
 
-export function parseTime(raw: string | number | null | undefined): Date | null {
+export function parseTime(raw: string | number | null | undefined, timeZone?: string): Date | null {
   if (raw == null) return null;
-  if (typeof raw === "number") return new Date(raw);
+  if (typeof raw === "number") return Number.isFinite(raw) ? new Date(raw) : null;
   const s = String(raw).trim();
-  const parsed = new Date(s);
-  if (!Number.isNaN(parsed.getTime()) && (s.includes("T") || s.includes("Z"))) return parsed;
+  if (!s) return null;
+  if (/(?:Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+    const parsed = new Date(s);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+  const tz = activeTimeZone(timeZone);
   const wall = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
   if (wall) {
-    return new Date(+wall[1], +wall[2] - 1, +wall[3], +wall[4], +wall[5], +(wall[6] || 0));
+    return new Date(
+      zonedWallClock(+wall[1], +wall[2], +wall[3], +wall[4], +wall[5], +(wall[6] || 0), tz),
+    );
   }
   const dateOnly = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (dateOnly) return new Date(+dateOnly[1], +dateOnly[2] - 1, +dateOnly[3]);
-  return null;
+  if (dateOnly) {
+    return new Date(zonedWallClock(+dateOnly[1], +dateOnly[2], +dateOnly[3], 0, 0, 0, tz));
+  }
+  const fallback = new Date(s);
+  return Number.isNaN(fallback.getTime()) ? null : fallback;
 }
 
 export function bucketize(
   points: readonly SeriesPoint[] | null | undefined,
   buckets: readonly Date[],
   hours: boolean,
+  timeZone?: string,
 ): number[] {
   const out = Array.from({ length: buckets.length }, () => 0);
-  const key = (d: Date): string =>
-    hours
-      ? `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${d.getHours()}`
-      : `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-  const idx = new Map(buckets.map((bucket, i) => [key(bucket), i]));
+  if (buckets.length === 0) return out;
+  const tz = activeTimeZone(timeZone);
+  const starts = buckets.map((bucket) => bucket.getTime());
+  const lastStart = starts[starts.length - 1];
+  let endMs: number;
+  if (hours) {
+    endMs = lastStart + 3_600_000;
+  } else {
+    const lastParts = zonedParts(lastStart, tz);
+    const nextDay = new Date(Date.UTC(lastParts.year, lastParts.month - 1, lastParts.day + 1));
+    endMs = zonedWallClock(
+      nextDay.getUTCFullYear(),
+      nextDay.getUTCMonth() + 1,
+      nextDay.getUTCDate(),
+      0,
+      0,
+      0,
+      tz,
+    );
+  }
   for (const point of points ?? []) {
-    const time = parseTime(point.x);
+    const time = parseTime(point.x, tz);
     if (!time) continue;
-    const i = idx.get(key(time));
-    if (i !== undefined) out[i] += Number(point.y) || 0;
+    const ts = time.getTime();
+    if (ts < starts[0] || ts >= endMs) continue;
+    let lo = 0;
+    let hi = starts.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (starts[mid] <= ts) lo = mid;
+      else hi = mid - 1;
+    }
+    out[lo] += Number(point.y) || 0;
   }
   return out;
 }

@@ -1,5 +1,5 @@
 import { batch, signal } from "@preact/signals";
-import { bucketize, countryName, SPANS, spanWindow } from "./format.ts";
+import { bucketize, countryName, safeTimeZone, SPANS, spanWindow } from "./format.ts";
 import { fill, tr } from "./i18n.ts";
 import type { MetrixEnv } from "./metrix.d.ts";
 
@@ -78,6 +78,9 @@ function loadConfig(): StoredConfig {
 
 export const cfg = signal<StoredConfig>(loadConfig());
 
+export const isLinux = (): boolean =>
+  typeof $metrix !== "undefined" && $metrix.platform === "linux";
+
 export const canNotchActivity = signal(false);
 export const canNotchSetState = signal(false);
 export const canNotchTransfer = signal(false);
@@ -85,6 +88,30 @@ export const canOpenSettings = signal(false);
 export const canShare = signal(false);
 export const canShortcut = signal(false);
 export const notchResult = signal<NotchShortenResult | null>(null);
+export const baseInvalid = signal(false);
+let notchTimer: ReturnType<typeof setTimeout> | null = null;
+
+function clearNotchTimer(): void {
+  if (notchTimer !== null) {
+    clearTimeout(notchTimer);
+    notchTimer = null;
+  }
+}
+
+function setNotchResult(next: NotchShortenResult | null): void {
+  clearNotchTimer();
+  notchResult.value = next;
+  if (next) {
+    const delay = Math.max(0, next.expiresAt - Date.now());
+    notchTimer = setTimeout(() => {
+      notchTimer = null;
+      if (notchResult.value?.id === next.id) {
+        notchResult.value = null;
+        if (typeof $metrix !== "undefined") $metrix.invalidate();
+      }
+    }, delay);
+  }
+}
 
 let desiredShortcut = "";
 let registeredShortcut = "";
@@ -149,7 +176,7 @@ export async function initCapabilities(): Promise<void> {
 
 export function openHostSettings(): void {
   try {
-    $metrix.settings?.open?.({ section: "inputs" });
+    void Promise.resolve($metrix.settings?.open?.({ section: "inputs" })).catch(() => {});
   } catch {
     // Ignore unsupported host settings calls.
   }
@@ -196,18 +223,84 @@ export const loadedAt = signal(0);
 export const buckets = signal<Date[]>([]);
 let gen = 0;
 let controller: AbortController | null = null;
+let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 const rangeCache = new Map<number, RangeSnapshot>();
 
 export const configured = (): boolean => Boolean(session.base && session.token);
 export const sessionBase = (): string => session.base;
-export const dashboardURL = (): string => (configured() ? `${session.base}/dashboard` : "");
+export const dashboardURL = (): string =>
+  configured() ? validURL(`${session.base}/dashboard`) : "";
+
+export function openSafeURL(raw: string): void {
+  const safe = validURL(raw);
+  if (safe) $metrix.openURL(safe);
+}
 
 export const linkDraft = signal("");
 const IDLE_LINK: LinkState = { phase: "idle", result: "", error: "" };
 export const linkState = signal<LinkState>(IDLE_LINK);
 let linkController: AbortController | null = null;
+let linkTimer: ReturnType<typeof setTimeout> | null = null;
+let externalController: AbortController | null = null;
+let externalTimer: ReturnType<typeof setTimeout> | null = null;
+let externalSeq = 0;
 let draftRevision = 0;
 let clipboardEpoch = 0;
+
+function abortRefresh(): void {
+  if (refreshTimer !== null) {
+    clearTimeout(refreshTimer);
+    refreshTimer = null;
+  }
+  if (controller) {
+    controller.abort();
+    controller = null;
+  }
+}
+
+function abortLinkRequest(): void {
+  if (linkTimer !== null) {
+    clearTimeout(linkTimer);
+    linkTimer = null;
+  }
+  if (linkController) {
+    linkController.abort();
+    linkController = null;
+  }
+}
+
+function abortExternalRequest(): void {
+  if (externalTimer !== null) {
+    clearTimeout(externalTimer);
+    externalTimer = null;
+  }
+  if (externalController) {
+    externalController.abort();
+    externalController = null;
+  }
+}
+
+export async function stop(): Promise<void> {
+  gen++;
+  externalSeq++;
+  draftRevision++;
+  clipboardEpoch++;
+  abortRefresh();
+  abortLinkRequest();
+  abortExternalRequest();
+  clearNotchTimer();
+  loading.value = 0;
+  desiredShortcut = "";
+  if (registeredShortcut) {
+    const active = registeredShortcut;
+    registeredShortcut = "";
+    try {
+      await $metrix.unregisterShortcut?.(active);
+    } catch {
+      // Ignore host shortcut cleanup failures on stop.
+    }
+  }
+}
 
 export function bumpClipboardEpoch(): void {
   clipboardEpoch++;
@@ -225,6 +318,15 @@ export function validURL(text: unknown): string {
   } catch {
     return "";
   }
+}
+
+export function normalizeBaseURL(raw: unknown): string {
+  if (typeof raw !== "string") return "";
+  const safe = validURL(raw);
+  if (!safe) return "";
+  const parsed = new URL(safe);
+  if (parsed.search || parsed.hash) return "";
+  return `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, "");
 }
 
 export function extractURL(raw: string): string {
@@ -287,15 +389,15 @@ export function editLink(value: string): void {
 
 function resetLink(): void {
   clipboardEpoch++;
-  if (linkController) {
-    linkController.abort();
-    linkController = null;
-  }
+  externalSeq++;
+  abortLinkRequest();
+  abortExternalRequest();
   draftRevision++;
   batch(() => {
     resetPanel();
     linkDraft.value = "";
     linkState.value = IDLE_LINK;
+    setNotchResult(null);
   });
 }
 
@@ -305,21 +407,22 @@ export function initEndpoints(env?: MetrixEnv): void {
   void syncShortcut(typeof rawShortcut === "string" ? rawShortcut : "");
 
   const rawBase = inputs.baseURL;
-  const base = (typeof rawBase === "string" ? rawBase : "").trim().replace(/\/+$/, "");
+  const rawBaseText = typeof rawBase === "string" ? rawBase.trim() : "";
+  const base = normalizeBaseURL(rawBaseText);
+  const invalidBase = rawBaseText.length > 0 && !base;
   const token = optionalSecret("token").trim();
-  const key = `${base}\n${token}`;
+  const key = `${rawBaseText}\n${base}\n${token}`;
   if (key === session.key) return;
   session = { key, base, token };
   resetLink();
   gen++;
-  if (controller) controller.abort();
-  controller = null;
+  abortRefresh();
   rangeCache.clear();
   batch(() => {
+    baseInvalid.value = invalidBase;
     site.value = emptySite();
     loadedAt.value = 0;
     loading.value = 0;
-    notchResult.value = null;
   });
 }
 
@@ -331,6 +434,7 @@ function redact(msg: unknown, secret: string): string {
 
 function httpError(status: number, body: string): string {
   if (status === 401) return tr("The site token was rejected.");
+  if (status === 403) return tr("The site token lacks permission for this action.");
   if (status === 404) return tr("Sink API not found. Check the instance URL.");
   if (status === 429) return tr("Sink rate limit reached. Try again later.");
   try {
@@ -350,7 +454,11 @@ async function stats(
   const search = new URLSearchParams(
     Object.entries(params).map(([k, v]) => [k, String(v)]),
   ).toString();
-  const res = await fetch(`${session.base}/api/stats/${path}?${search}`, {
+  const endpoint = validURL(`${normalizeBaseURL(session.base)}/api/stats/${path}?${search}`);
+  if (!endpoint) {
+    throw new Error(tr("Instance URL must be an http:// or https:// URL without credentials."));
+  }
+  const res = await fetch(endpoint, {
     headers: { Authorization: `Bearer ${session.token}` },
     signal,
   });
@@ -440,10 +548,10 @@ export function launchRefresh(): void {
 
 export async function refresh(): Promise<void> {
   if (!configured()) return;
-  if (controller) controller.abort();
+  abortRefresh();
   const ctl = new AbortController();
   controller = ctl;
-  const timer = setTimeout(() => ctl.abort(new Error(tr("The request timed out."))), 20_000);
+  refreshTimer = setTimeout(() => ctl.abort(new Error(tr("The request timed out."))), 20_000);
   const currentGen = ++gen;
   const sp = SPANS[cfg.value.range];
   const now = Date.now();
@@ -460,7 +568,7 @@ export async function refresh(): Promise<void> {
         startAt: sec(from),
         endAt: sec(now),
         unit: sp.hours ? "hour" : "day",
-        clientTimezone: $metrix.timeZone || "UTC",
+        clientTimezone: safeTimeZone($metrix.timeZone),
       },
       sig,
     ),
@@ -469,9 +577,14 @@ export async function refresh(): Promise<void> {
     top("country", from, now, sig),
     sp.hours ? Promise.resolve(null) : counters(now - 864e5, now + 1000, sig),
   ]);
-  clearTimeout(timer);
+  if (controller === ctl) {
+    if (refreshTimer !== null) {
+      clearTimeout(refreshTimer);
+      refreshTimer = null;
+    }
+    controller = null;
+  }
   if (currentGen !== gen) return;
-  controller = null;
 
   const failed = res.find((item): item is PromiseRejectedResult => item.status === "rejected");
   const prevSite = site.value;
@@ -540,11 +653,11 @@ export function setRange(index: number): void {
   patchCfg({ range: index });
   const hit = rangeCache.get(index);
   gen++;
-  if (controller) controller.abort();
-  controller = null;
+  abortRefresh();
+  const prevDay = site.value.day;
   batch(() => {
     loading.value = 0;
-    site.value = hit ? hit.site : emptySite();
+    site.value = hit ? hit.site : { ...emptySite(), day: prevDay };
     buckets.value = hit ? hit.buckets : [];
     loadedAt.value = hit ? hit.loadedAt : 0;
   });
@@ -553,7 +666,11 @@ export function setRange(index: number): void {
 }
 
 async function createLink(url: string, signal: AbortSignal): Promise<string> {
-  const res = await fetch(`${session.base}/api/link/create`, {
+  const endpoint = validURL(`${normalizeBaseURL(session.base)}/api/link/create`);
+  if (!endpoint) {
+    throw new Error(tr("Instance URL must be an http:// or https:// URL without credentials."));
+  }
+  const res = await fetch(endpoint, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${session.token}`,
@@ -603,7 +720,7 @@ export function shareShortLink(short: string): void {
 }
 
 function notifyFallback(title: string, body: string): void {
-  if (canNotchActivity.value || canNotchSetState.value) return;
+  if (!isLinux() && (canNotchActivity.value || canNotchSetState.value)) return;
   if (typeof Notification !== "function") return;
   try {
     new Notification(title, { body, silent: true });
@@ -613,9 +730,13 @@ function notifyFallback(title: string, body: string): void {
 }
 
 export async function shortenExternalURL(raw: string): Promise<void> {
-  const id = `short-${Date.now()}`;
+  abortExternalRequest();
+  const seq = ++externalSeq;
+  const sessionKey = session.key;
+  const isCurrent = (): boolean => seq === externalSeq && sessionKey === session.key;
+  const id = `short-${Date.now()}-${seq}`;
   if (!configured()) {
-    notchResult.value = {
+    setNotchResult({
       id,
       phase: "error",
       short: "",
@@ -623,9 +744,9 @@ export async function shortenExternalURL(raw: string): Promise<void> {
       copied: false,
       error: tr("Not configured"),
       expiresAt: Date.now() + 6_000,
-    };
+    });
     $metrix.invalidate();
-    if (canNotchSetState.value) {
+    if (!isLinux() && canNotchSetState.value) {
       void $metrix.notch?.setState?.("expanded", { durationMs: 5000 })?.catch(() => {});
     }
     notifyFallback("Sink", tr("Not configured"));
@@ -633,7 +754,7 @@ export async function shortenExternalURL(raw: string): Promise<void> {
   }
   const url = extractURL(raw);
   if (!url) {
-    notchResult.value = {
+    setNotchResult({
       id,
       phase: "error",
       short: "",
@@ -641,15 +762,15 @@ export async function shortenExternalURL(raw: string): Promise<void> {
       copied: false,
       error: tr("No valid URL found."),
       expiresAt: Date.now() + 6_000,
-    };
+    });
     $metrix.invalidate();
-    if (canNotchSetState.value) {
+    if (!isLinux() && canNotchSetState.value) {
       void $metrix.notch?.setState?.("expanded", { durationMs: 4000 })?.catch(() => {});
     }
     notifyFallback("Sink", tr("No valid URL found."));
     return;
   }
-  notchResult.value = {
+  setNotchResult({
     id,
     phase: "busy",
     short: "",
@@ -657,13 +778,19 @@ export async function shortenExternalURL(raw: string): Promise<void> {
     copied: false,
     error: "",
     expiresAt: Date.now() + 15_000,
-  };
+  });
   $metrix.invalidate();
 
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 15_000);
+  externalController = ctl;
+  let timedOut = false;
+  externalTimer = setTimeout(() => {
+    timedOut = true;
+    ctl.abort();
+  }, 15_000);
   try {
     const short = isServiceLink(url) ? url : await createLink(url, ctl.signal);
+    if (!isCurrent()) return;
     let copied = false;
     try {
       await navigator.clipboard.writeText(short);
@@ -671,6 +798,7 @@ export async function shortenExternalURL(raw: string): Promise<void> {
     } catch {
       copied = false;
     }
+    if (!isCurrent()) return;
     draftRevision++;
     batch(() => {
       resetPanel();
@@ -680,7 +808,7 @@ export async function shortenExternalURL(raw: string): Promise<void> {
         result: short,
         error: copied ? "" : tr("Link created. Couldn't copy it. Click to copy again."),
       };
-      notchResult.value = {
+      setNotchResult({
         id,
         phase: "done",
         short,
@@ -688,20 +816,21 @@ export async function shortenExternalURL(raw: string): Promise<void> {
         copied,
         error: "",
         expiresAt: Date.now() + 10_000,
-      };
+      });
     });
     $metrix.invalidate();
-    if (canNotchSetState.value) {
+    if (!isLinux() && canNotchSetState.value) {
       void $metrix.notch?.setState?.("expanded", { durationMs: 6000 })?.catch(() => {});
     }
     notifyFallback(`Sink · ${copied ? tr("Copied") : tr("Shorten URL")}`, short);
   } catch (error) {
-    const message = ctl.signal.aborted
+    if (!isCurrent()) return;
+    const message = timedOut
       ? tr("The request timed out. Try again.")
       : error instanceof Error
         ? error.message
         : String(error);
-    notchResult.value = {
+    setNotchResult({
       id,
       phase: "error",
       short: "",
@@ -709,14 +838,20 @@ export async function shortenExternalURL(raw: string): Promise<void> {
       copied: false,
       error: message,
       expiresAt: Date.now() + 8_000,
-    };
+    });
     $metrix.invalidate();
-    if (canNotchSetState.value) {
+    if (!isLinux() && canNotchSetState.value) {
       void $metrix.notch?.setState?.("expanded", { durationMs: 5000 })?.catch(() => {});
     }
     notifyFallback("Sink", message);
   } finally {
-    clearTimeout(timer);
+    if (externalController === ctl) {
+      if (externalTimer !== null) {
+        clearTimeout(externalTimer);
+        externalTimer = null;
+      }
+      externalController = null;
+    }
   }
 }
 
@@ -785,7 +920,7 @@ export async function shortenLink(): Promise<void> {
   const current = (): boolean => key === session.key && revision === draftRevision;
   const ctl = new AbortController();
   linkController = ctl;
-  const timer = setTimeout(() => ctl.abort(), 15_000);
+  linkTimer = setTimeout(() => ctl.abort(), 15_000);
   linkState.value = { phase: "busy", result: st.result, error: "" };
   try {
     const short = st.result || (isServiceLink(url) ? url : await createLink(url, ctl.signal));
@@ -812,7 +947,12 @@ export async function shortenLink(): Promise<void> {
       };
     }
   } finally {
-    clearTimeout(timer);
-    if (linkController === ctl) linkController = null;
+    if (linkController === ctl) {
+      if (linkTimer !== null) {
+        clearTimeout(linkTimer);
+        linkTimer = null;
+      }
+      linkController = null;
+    }
   }
 }

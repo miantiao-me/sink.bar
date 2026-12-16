@@ -19,5 +19,5 @@ pnpm build
 - Keep `README.md` and `README.zh-CN.md` focused on end users (what the dashboard can do, previews, installation and setup, settings, privacy and permissions, and license). Keep development commands and internal implementation details in `AGENTS.md` and [DESIGN.md](DESIGN.md).
 - Set `homepage` in both `build/sink.bar.xml` and `package.json` to `https://github.com/miantiao-me/sink.bar`, and keep the GitHub repository Website URL set to `https://metrix.bar`.
 - For README preview screenshots in `docs/`, prioritize supported visible UI surfaces (panel, notch, large widget, and other visible UI such as `tray.content`), ordered by rendered area (`width × height`) descending. Render 2x lossless WebP images from isolated mock fixtures in both English and Simplified Chinese, using `<picture>` light/dark sources for theme-aware surfaces and a single dark image for `notch`.
-- Keep the dashboard ID (`sink`), settings keys (`baseURL`, `token`), and `localStorage` keys (`sink.cfg`) compatible with existing installs. See [DESIGN.md](DESIGN.md) for expected behavior.
-- License project code under Apache-2.0 and retain `THIRD_PARTY_NOTICES.txt`.
+- Keep the dashboard ID (`sink`), settings keys (`baseURL`, `token`, `shortenShortcut`), and `localStorage` keys (`sink.cfg`) compatible with existing installs. See [DESIGN.md](DESIGN.md) for expected behavior.
+- License project code under Apache-2.0.

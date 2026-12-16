@@ -35,7 +35,7 @@ declare global {
       setState?(state: "expanded" | "collapsed", opts?: { durationMs?: number }): Promise<unknown>;
     };
     settings?: {
-      open?(opts?: { section?: string }): void;
+      open?(opts?: { section?: string }): Promise<unknown> | void;
     };
     registerShortcut?(accelerator: string): Promise<unknown> | void;
     unregisterShortcut?(accelerator: string): Promise<unknown> | void;
