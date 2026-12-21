@@ -19,7 +19,7 @@
 
 ## 安装与连接
 
-1. 需要 **Metrix.Bar 0.4.7+**。下载 [sink.bar](dist/sink.bar?raw=1) 并导入 [Metrix.Bar](https://metrix.bar/)。
+1. 需要 **Metrix.Bar 0.6.0+**。下载 [sink.bar](dist/sink.bar?raw=1) 并导入 [Metrix.Bar](https://metrix.bar/)。
 2. 打开 Metrix.Bar 中的看板设置并填写：
    - **实例 URL**：你的 Sink 或 Slite `http://` / `https://` 部署地址（例如 `https://sink.cool`）。
    - **站点令牌**：实例配置的 `NUXT_SITE_TOKEN`（安全保存在系统钥匙串中）。
