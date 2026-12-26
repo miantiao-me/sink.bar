@@ -84,7 +84,15 @@ export const isLinux = (): boolean =>
 export const canNotchActivity = signal(false);
 export const canNotchSetState = signal(false);
 export const canNotchTransfer = signal(false);
-export const canOpenSettings = signal(false);
+const settingsSupported = signal<boolean | undefined>(undefined);
+
+export function canOpenSettings(): boolean {
+  return (
+    settingsSupported.value !== false &&
+    typeof $metrix !== "undefined" &&
+    typeof $metrix.settings?.open === "function"
+  );
+}
 export const canShare = signal(false);
 export const canShortcut = signal(false);
 export const notchResult = signal<NotchShortenResult | null>(null);
@@ -166,7 +174,7 @@ export async function initCapabilities(): Promise<void> {
     canNotchActivity.value = notchAct;
     canNotchSetState.value = notchState;
     canNotchTransfer.value = notchTransfer;
-    canOpenSettings.value = settingsOpen;
+    settingsSupported.value = settingsOpen;
     canShare.value = shareCap;
     canShortcut.value = shortcutCap;
   });
@@ -175,10 +183,11 @@ export async function initCapabilities(): Promise<void> {
 }
 
 export function openHostSettings(): void {
+  if (!canOpenSettings()) return;
   try {
     void Promise.resolve($metrix.settings?.open?.({ section: "inputs" })).catch(() => {});
   } catch {
-    // Ignore unsupported host settings calls.
+    // Older hosts may reject the request synchronously.
   }
 }
 
@@ -281,6 +290,7 @@ function abortExternalRequest(): void {
 }
 
 export async function stop(): Promise<void> {
+  settingsSupported.value = undefined;
   gen++;
   externalSeq++;
   draftRevision++;

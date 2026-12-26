@@ -388,7 +388,7 @@ function Problem(props: ProblemProps) {
       actionButton("retry", tr("Try again"), ICON.refresh, launchRefresh, {
         busy: loading.value > 0,
       }),
-      canOpenSettings.value
+      canOpenSettings()
         ? actionButton(
             "open-settings",
             tr("Open Settings"),
@@ -1070,7 +1070,7 @@ function Mark(props?: Record<string, unknown>) {
       background: "surfaceHover",
       center: true,
       shrink: 0,
-      alignSelf: "start",
+      alignSelf: "center",
       ...props,
     },
     C(IconEl, { svg: BRAND, size: 26, color: K.accent }),
@@ -1082,27 +1082,32 @@ function ConnectPage() {
     "Scroll",
     {
       key: "setup",
-      grow: 1,
+      shrink: 1,
       minHeight: 0,
       fillWidth: true,
+      maxWidth: PANEL_W,
       gap: 4,
-      padding: [28, GUT, GUT, GUT],
+      padding: [GUT, GUT],
     },
-    C(Mark, { margin: [0, 0, 12, 0] }),
-    TX(tr("Connect to Sink"), { fontSize: 17, fontWeight: 650 }),
+    C(Mark, { margin: [0, 0, 6, 0] }),
+    TX(tr("Connect to Sink"), { textAlign: "center", fontSize: 17, fontWeight: 650 }),
     TX(tr("Add the instance URL and its site token in this dashboard's inputs."), {
+      textAlign: "center",
       fontSize: 12,
       textColor: K.muted,
       lineHeight: 1.4,
     }),
     baseInvalid.value
       ? TX(tr("Instance URL must be an http:// or https:// URL without credentials."), {
+          textAlign: "center",
           fontSize: 12,
           textColor: K.down,
           lineHeight: 1.35,
         })
       : null,
-    canOpenSettings.value ? C("Row", { margin: [10, 0, 0, 0] }, C(SettingsButton)) : null,
+    canOpenSettings()
+      ? C("Row", { alignSelf: "center", margin: [10, 0, 0, 0] }, C(SettingsButton))
+      : null,
   );
 }
 
@@ -1159,8 +1164,23 @@ export function panelTree(): TreeNode {
     children: [
       {
         type: "Column",
-        props: { safeArea: true, fill: true, minWidth: 0, minHeight: 0 },
-        children,
+        props: { safeArea: true, center: true, fill: true, minWidth: 0, minHeight: 0 },
+        children: configured()
+          ? [
+              {
+                type: "Column",
+                props: {
+                  fillWidth: true,
+                  grow: 1,
+                  minWidth: 0,
+                  minHeight: 0,
+                  maxWidth: 560,
+                  maxHeight: 720,
+                },
+                children,
+              },
+            ]
+          : children,
       },
     ],
   };
@@ -1281,7 +1301,7 @@ export function widgetData(): WidgetData {
     title: base ? base.replace(/^https?:\/\//, "") : "Sink",
     ready: configured() && s.statsAvailable,
     message: !configured()
-      ? tr("Open Sink to configure your account.")
+      ? tr("Set up your account in settings.")
       : s.err || tr("Loading statistics…"),
     metrics: siteMetrics.value,
     values: s.visits,
@@ -1304,13 +1324,15 @@ export function widgetSummary(family: "small" | "medium" | "large", d: WidgetDat
     "Row",
     { gap: 6, alignItems: "center" },
     widgetNode("Icon", { svg: BRAND, size: 14, color: K.accent }),
-    widgetText(square ? "Sink" : compactLabel(d.title, 25), {
+    widgetText(square || !d.ready ? "Sink" : compactLabel(d.title, 25), {
       fontSize: 13,
       fontWeight: 600,
       maxLines: 1,
     }),
     widgetNode("Spacer"),
-    widgetText(rangeCaption, { fontSize: 11, fontWeight: 600, color: "secondary" }),
+    d.ready
+      ? widgetText(rangeCaption, { fontSize: 11, fontWeight: 600, color: "secondary" })
+      : null,
   );
   if (!d.ready) {
     return widgetNode(
@@ -1475,7 +1497,7 @@ function notchExpanded(res: NotchShortenResult | null): TreeNode {
   const day = site.value.day;
   const ready = configured();
   const hint = !ready
-    ? tr("Open Sink to configure your account.")
+    ? tr("Set up your account in settings.")
     : canNotchTransfer.value
       ? tr("Drop a URL here to shorten")
       : tr("Open Sink to shorten links.");
@@ -1575,9 +1597,15 @@ export function trayTree() {
       ? fill(tr(day === 1 ? "{n} visit in 24 hours" : "{n} visits in 24 hours"), { n: count(day) })
       : "Sink",
     error: site.value.err,
+    hideDefaultRefresh: true,
     menu: [
-      { label: tr("Open Sink"), onClick: () => $metrix.togglePanel() },
-      { label: tr("Refresh"), onClick: launchRefresh },
+      {
+        id: "open-panel",
+        icon: "ri:window-line",
+        label: tr("Open Sink"),
+        onClick: () => $metrix.togglePanel(),
+      },
+      { id: "refresh", icon: "ri:refresh-line", label: tr("Refresh"), onClick: launchRefresh },
     ],
   };
 }

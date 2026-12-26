@@ -124,6 +124,22 @@ test("renders connect state and follows app.locale", async () => {
   host.system.mockResolvedValue("en-US");
   await event("lifecycle", { type: "start" });
   const enView = render({ inputs: { baseURL: "https://sink.cool" } });
+  for (const { tray } of [zhView, enView]) {
+    assert.equal(tray.hideDefaultRefresh, true);
+    assert.deepEqual(
+      tray.menu.map((item) => item.id),
+      ["open-panel", "refresh"],
+    );
+    for (const item of tray.menu) assert.match(item.icon, /^ri:.+/);
+  }
+  assert.deepEqual(
+    zhView.tray.menu.map((item) => item.label),
+    ["打开 Sink", "刷新"],
+  );
+  assert.deepEqual(
+    enView.tray.menu.map((item) => item.label),
+    ["Open Sink", "Refresh"],
+  );
   assert.match(collectText(enView.panel), /Connect to Sink/);
 });
 
@@ -372,6 +388,26 @@ test("keeps extreme counts and changes readable in compact views", () => {
   assert.equal(percent(0.00001), "<0.1%");
   assert.equal(count(Infinity), "—");
   assert.equal(percent(NaN), "—");
+});
+
+test("centers setup and respects host support for dashboard inputs", async () => {
+  setupHost();
+  const open = vi.fn<() => Promise<void>>(async () => {});
+  Object.assign($metrix, { settings: { open }, caniuse: async () => false });
+  await event("lifecycle", { type: "stop" });
+  const env = { inputs: {} };
+  const panel = () => render(env).panel;
+  const action = () => findNode(panel(), (node) => node.key === "connect-open-settings");
+  assert.ok(
+    findNode(panel(), (node) => node.props.safeArea === true && node.props.center === true),
+  );
+  assert.equal(findNode(panel(), (node) => node.key === "setup")?.props.maxWidth, 400);
+  const button = action();
+  assert.ok(button && typeof button.props.onClick === "function");
+  button.props.onClick();
+  assert.deepEqual(open.mock.calls, [[{ section: "inputs" }]]);
+  await event("lifecycle", { type: "start" });
+  assert.ok(!action());
 });
 
 test("opens settings from setup and recovers from an analytics failure with retry", async () => {
@@ -710,7 +746,7 @@ test("round-trips light -> dark -> light, hides notch on Linux, and renders comp
     // Unconfigured notch shows account configuration hint.
     Object.assign($metrix, { secret: () => "" });
     const unconfNotch = render({ inputs: { baseURL: "https://sink.cool" } }).notch!;
-    assert.match(collectText(unconfNotch.expanded), /Open Sink to configure your account\./);
+    assert.match(collectText(unconfNotch.expanded), /Set up your account in settings\./);
     assert.equal("onTransferDrop" in unconfNotch, false);
 
     // Configured without transfer capability shows non-drop hint.
